@@ -367,3 +367,38 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    server"); and eventually a reader that flattens `matches/*_matchcentre.json`
    into one events table (match, team, player, type, outcome, x, y, endX, endY,
    qualifiers, satisfiedEventsTypes) — the user's actual target.
+
+## In-flight run (20 Sep 2026) — read this first if resuming
+
+A 40-season batch (Bundesliga, LaLiga, Ligue 1, Serie A, 2015/16–2024/25)
+is running detached on the home server; it needs nothing from anyone until
+it finishes (~08:00 on 21 Sep at 34 min/season).
+
+* **Batch process:** `run_batch.sh batches/big4-2015-2024.txt`, pid 1926492,
+  started with nohup. Check it with `kill -0 1926492 && echo alive` or
+  `pgrep -f run_batch.sh`. It runs `dump-stage` once per line of the list,
+  in order; each season is a fresh `python3` child.
+* **Verifier:** pid 1927060 (`verify_loop.sh`, in the session scratchpad),
+  tails the batch log and runs `check_dump.py` on each season as it finishes.
+  If it is gone, just run `python3 check_dump.py data` at the end instead.
+* **Logs (all in the project dir):**
+  * `batches/big4-2015-2024.log` — one `start`/`done <label>` line per season
+    (`done seriea-2015` = the whole batch is finished)
+  * `batches/big4-verify.log` — `OK`/`BAD` line per finished season; act only
+    on `BAD` (delete the corrupt files it names, re-run that season's
+    `dump-stage` command from the list, it resumes)
+  * `run-<league>-<year>.log` — per-season stderr (`WARNING` backoffs are
+    normal; `ERROR` = skipped match, re-run fills it). Moved into each
+    season folder as `run.log` at wrap-up.
+* **Known and expected:** `no match data … skipping` warnings (WhoScored has
+  no data; recorded under `no_data` in that season's `summary.json`);
+  Bundesliga 2024/25 match 1834391 has only 22 events (truncated on the
+  site, player stats complete); Ligue 1 2019/20 has fewer than 380 matches
+  (season abandoned March 2020).
+* **Wrap-up when `done seriea-2015` appears:** move each `run-*.log` into
+  its season folder as `run.log`; `python3 check_dump.py data` must report
+  every season OK; add the 40 rows to "Runs so far"; commit and push
+  (`whoscored.py` has an uncommitted `stage_dir` fix for the "1. Bundesliga"
+  stage name — include it).
+* Re-arm a watch with `tail -F batches/big4-verify.log` filtered to
+  `BAD|ERROR`; do **not** start any other dump in parallel.

@@ -229,6 +229,10 @@ class HarReplay:
 # --------------------------------------------------------------------------
 # Client
 # --------------------------------------------------------------------------
+# stage-name slug -> tournament slug, for seasons whose only stage is named differently
+MAIN_STAGE_ALIASES = {"primera-division": "laliga", "primera-divisi-n": "laliga", "1-bundesliga": "bundesliga"}
+
+
 class WhoScoredError(RuntimeError):
     pass
 
@@ -867,7 +871,14 @@ class WhoScored:
         d = Path(root) / slug(meta.get("regionCode") or meta.get("regionId")) \
             / slug(meta.get("tournamentName") or meta.get("tournamentId")) \
             / slug(meta.get("seasonName") or meta.get("seasonId"))
-        if meta.get("stageName") and meta.get("stageName") != meta.get("tournamentName"):
+        def main_stage(stage, tournament):
+            # Older seasons name the single league stage differently from the tournament
+            # ("1. Bundesliga" 2021/22, "Primera División" LaLiga 2015/16): still the main
+            # stage, so no stage level.  Real sub-stages (play-offs, Apertura, groups) keep it.
+            strip = lambda v: re.sub(r"^\d+[.\s-]*", "", slug(v))
+            st, tn = slug(stage), slug(tournament)
+            return st == tn or strip(stage) == tn or MAIN_STAGE_ALIASES.get(st) == tn
+        if meta.get("stageName") and not main_stage(meta["stageName"], meta.get("tournamentName") or ""):
             d = d / slug(meta["stageName"])
         return d
 
