@@ -29,10 +29,13 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   change). If Cloudflare ever does challenge: copy `__cf_bm`/`cf_clearance`
   cookies from a browser session into the transport, or route through a proxy
   (`HttpTransport(proxies=...)`).
-* **Corpus so far (all on the Mac, 19 Sep 2026):** Premier League 2025/26 and
-  LaLiga 2025/26, 380 matches each, ~1.15 M events, 1.1 GB. Further bulk runs
-  are planned for the home server (more disk) — see "Running on the home
-  server" below.
+* **Corpus so far:** the five big leagues 2025/26 — Premier League and LaLiga
+  (Mac, 19 Sep 2026), Bundesliga, Ligue 1 and Serie A (home server, 20 Sep
+  2026). 1,752 matches, ~2.66 M events, 2.4 GB, all `check_dump.py` clean.
+* **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
+  0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
+  in 90 min with 2 × 502 in total. `run_batch_2025.sh` is the sequential batch
+  script used (edit the id list to reuse).
 
 ### Token rule (`Model-last-Mode`) — established live
 
@@ -229,9 +232,13 @@ incidents but no match centre / player stats.
 |---|---|---|---|---|
 | Premier League 2025/26 | 24533 / 10743 / 252 / 2 | `data/gb-eng/premier-league/2025-2026` | 380/380, 577,884 events, 15,189 player rows, 542 MB, ~55 min | 24 × 502 in bursts before the 5xx backoff existed → 6 matches skipped, one restart, then clean |
 | LaLiga 2025/26 | 24622 / 10803 / 206 / 4 | `data/es/laliga/2025-2026` | 380/380, 577,205 events, 16,939 player rows, 552 MB, ~42 min | 4 backoffs, 0 errors, no restart |
+| Bundesliga 2025/26 | 24478 / 10720 / 81 / 3 | `data/de/bundesliga/2025-2026` | 306/306, 478,270 events, 12,219 player rows, 450 MB, 28 min | home server; 0 backoffs, 0 errors |
+| Ligue 1 2025/26 | 24609 / 10792 / 74 / 22 | `data/fr/ligue-1/2025-2026` | 306/306, 467,318 events, 12,199 player rows, 440 MB, 28 min | home server; 0 backoffs, 0 errors. Match 1911525 (Nantes–Toulouse, 17 May 2026) has only 410 events: abandoned at 21', recorded as 0-0 FT with `secondHalfStartedAtUtc: null` — filter on that when analysing |
+| Serie A 2025/26 | 24500 / 10732 / 108 / 5 | `data/it/serie-a/2025-2026` | 380/380, 562,672 events, 17,773 player rows, 546 MB, 35 min | home server; 2 backoffs (one 502 pair on `matchesfeed/1901345`), 0 errors |
 
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
-needed). The only failure mode seen is **the origin answering 502 in bursts**
+needed; on the home server three consecutive runs each minted their own and
+none was refreshed). The only failure mode seen is **the origin answering 502 in bursts**
 (~2–4% of requests on a Saturday evening; `/tournaments/24533/data/?d=202510`
 did it on three separate occasions, so some month feeds are just slow) — not
 Cloudflare, not a block; the client now backs off 5/10/15 s on any 5xx and
@@ -239,7 +246,10 @@ keeps the token. Zero matches were lost after that change.
 
 ## Running on the home server
 
-Everything below was worked out on the Mac; nothing is Mac-specific.
+Everything below was worked out on the Mac and then confirmed on the home
+server (20 Sep 2026, see "Runs so far"). Note the shell there is zsh: unquoted
+`$var` does **not** word-split, so `for r t in 81 3 74 22` style loops or a
+`while read` (as in `run_batch_2025.sh`) are the safe way to iterate id tuples.
 
 **Install.** Copy `whoscored.py`, `jsliteral.py`, `check_dump.py` (and
 `test_offline.py` + the HAR if you want the offline tests). Python 3.9+
