@@ -1,0 +1,4 @@
+# stage region tournament season label   (2025/26, run 20 Sep 2026 on the home server)
+24478 81 3 10720 bundesliga-2025
+24609 74 22 10792 ligue1-2025
+24500 108 5 10732 seriea-2025

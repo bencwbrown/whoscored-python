@@ -31,11 +31,15 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   (`HttpTransport(proxies=...)`).
 * **Corpus so far:** the five big leagues 2025/26 — Premier League and LaLiga
   (Mac, 19 Sep 2026), Bundesliga, Ligue 1 and Serie A (home server, 20 Sep
-  2026). 1,752 matches, ~2.66 M events, 2.4 GB, all `check_dump.py` clean.
+  2026) — plus **Premier League 2015/16–2024/25** (home server, 20 Sep 2026,
+  ten seasons back to back in 5 h 40 min). 15 seasons, 5,548 matches, ~8.66 M
+  events, 7.7 GB, all `check_dump.py` clean (4 matches have no data on the
+  site, see "Matches with no data at all").
 * **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
   0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
-  in 90 min with 2 × 502 in total. `run_batch_2025.sh` is the sequential batch
-  script used (edit the id list to reuse).
+  in 90 min with 2 × 502 in total. `run_batch.sh batches/<list>.txt` is the
+  sequential batch runner (one `stage region tournament season label` per
+  line; `batches/` holds the lists used so far).
 
 ### Token rule (`Model-last-Mode`) — established live
 
@@ -220,11 +224,26 @@ all slugged lowercase, e.g. `data/gb-eng/premier-league/2025-2026/`; the stage
 level is added only when the stage name differs from the tournament name
 (Apertura/Clausura, group vs knockout). Inside: `meta.json` (the stage's
 `_tournament` block: ids, names, `isOpta`), `fixtures.json`, `teams_*.json`,
-`players_summary_*.json`, `summary.json`, `matches/{matchId}_matchcentre.json`
-and `matches/{matchId}_{teamId}_players.json`. Rate limit is
+`players_summary_*.json`, `summary.json` (counts, `no_data` matches — see
+below — and `errors`), `matches/{matchId}_matchcentre.json` and
+`matches/{matchId}_{teamId}_players.json`. Rate limit is
 1–2.5 s between requests; a 380-match season ≈ 3 × 380 feeds ≈ 40 min.
 Non-Opta stages (`isOpta: false`, e.g. USL, French National) have scores and
 incidents but no match centre / player stats.
+
+**Matches with no data at all.** A few finished matches in Opta stages have no
+match centre and no player stats on WhoScored: `matchcentre2` and both team
+player-stat feeds answer a bare `null` (HTTP 200), and the `/live` and `/show`
+pages embed `matchCentreData: null` — persistently, not a transient 502. Seen
+3× in PL 2021/22 (1549586 Tottenham–Chelsea, 1549627 Southampton–Burnley,
+1549733 Crystal Palace–Norwich), 0× in the six other seasons dumped so far.
+Nothing in the fixture row predicts it (`matchIsOpta` is `false` on **every**
+match in every season, so ignore that flag). `dump_stage` writes nothing for
+such a match and lists it in `summary.json` `no_data`; `check_dump.py` reads
+that list and treats those as expected gaps. A resumed run re-requests them
+(one feed call each) and re-records them. Before this guard the dump wrote the
+literal `null` to disk and `check_dump.py` crashed on it, so any 4-byte file
+under `matches/` is a leftover from that and should be deleted.
 
 ### Runs so far
 
@@ -235,6 +254,16 @@ incidents but no match centre / player stats.
 | Bundesliga 2025/26 | 24478 / 10720 / 81 / 3 | `data/de/bundesliga/2025-2026` | 306/306, 478,270 events, 12,219 player rows, 450 MB, 28 min | home server; 0 backoffs, 0 errors |
 | Ligue 1 2025/26 | 24609 / 10792 / 74 / 22 | `data/fr/ligue-1/2025-2026` | 306/306, 467,318 events, 12,199 player rows, 440 MB, 28 min | home server; 0 backoffs, 0 errors. Match 1911525 (Nantes–Toulouse, 17 May 2026) has only 410 events: abandoned at 21', recorded as 0-0 FT with `secondHalfStartedAtUtc: null` — filter on that when analysing |
 | Serie A 2025/26 | 24500 / 10732 / 108 / 5 | `data/it/serie-a/2025-2026` | 380/380, 562,672 events, 17,773 player rows, 546 MB, 35 min | home server; 2 backoffs (one 502 pair on `matchesfeed/1901345`), 0 errors |
+| Premier League 2024/25 | 23400 / 10316 / 252 / 2 | `data/gb-eng/premier-league/2024-2025` | 380/380, 579,473 events, 15,188 player rows, 569 MB, 34 min | home server; clean |
+| Premier League 2023/24 | 22076 / 9618 / 252 / 2 | `.../2023-2024` | 380/380, 606,065 events, 15,180 player rows, 589 MB, 34 min | clean |
+| Premier League 2022/23 | 20934 / 9075 / 252 / 2 | `.../2022-2023` | 380/380, 593,560 events, 15,185 player rows, 574 MB, 34 min | clean |
+| Premier League 2021/22 | 19793 / 8618 / 252 / 2 | `.../2021-2022` | 377/380 + 3 no-data, 589,026 events, 15,045 player rows, 565 MB, 34 min | the run that exposed the `null` feeds (see "Matches with no data at all"); re-run once on the fixed code (`run2.log`) to record `no_data` |
+| Premier League 2020/21 | 18685 / 8228 / 252 / 2 | `.../2020-2021` | 380/380, 606,820 events, 14,643 player rows, 577 MB, 34 min | clean |
+| Premier League 2019/20 | 17590 / 7811 / 252 / 2 | `.../2019-2020` | 379/380 + 1 no-data (1376255 Burnley–Sheffield Utd, 5 Jul 2020), 608,641 events, 13,995 player rows, 549 MB, 34 min | 3 backoffs on one match centre (recovered on the 4th try) |
+| Premier League 2018/19 | 16368 / 7361 / 252 / 2 | `.../2018-2019` | 380/380, 611,586 events, 13,679 player rows, 549 MB, 34 min | 3 backoffs on the `?d=201903` month feed (recovered) |
+| Premier League 2017/18 | 15151 / 6829 / 252 / 2 | `.../2017-2018` | 380/380, 607,856 events, 13,675 player rows, 547 MB, 34 min | clean |
+| Premier League 2016/17 | 13796 / 6335 / 252 / 2 | `.../2016-2017` | 380/380, 597,970 events, 13,679 player rows, 541 MB, 34 min | clean |
+| Premier League 2015/16 | 12496 / 5826 / 252 / 2 | `.../2015-2016` | 380/380, 599,445 events, 13,678 player rows, 540 MB, 34 min | clean |
 
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
 needed; on the home server three consecutive runs each minted their own and
@@ -328,9 +357,12 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    (`periodMinuteLimits`, `expandedMinutes`); the shot/pass event stream gives
    the same by `period.value`. This is the route to period-level data that
    FootyStats/AiScore don't give cleanly.
-5. Historical depth: the seasons dropdown for the Premier League goes back 28
-   seasons; match centre availability for old seasons is untested — check one
-   old match by hand before queuing a decade.
+5. ~~Historical depth~~: Premier League 2015/16–2024/25 dumped in full; every
+   season has complete match centres (median ~1,550–1,610 events/match, x/y and
+   endX/endY present) and player stats. The dropdown goes back 28 seasons, so
+   2014/15 and earlier are the next test (check one match by hand first — the
+   event stream may thin out at some point). Other leagues' back catalogues
+   are untested but presumably the same.
 6. `--gzip` output option for dump-stage (12× smaller, see "Running on the home
    server"); and eventually a reader that flattens `matches/*_matchcentre.json`
    into one events table (match, team, player, type, outcome, x, y, endX, endY,

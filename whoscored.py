@@ -871,6 +871,14 @@ class WhoScored:
             d = d / slug(meta["stageName"])
         return d
 
+    @staticmethod
+    def _require(obj, what: str) -> dict:
+        """Feeds answer a bare ``null`` (or an HTML error page) when something is off;
+        never persist anything but the expected object."""
+        if not isinstance(obj, dict):
+            raise ValueError(f"{what} returned {obj!r}")
+        return obj
+
     def dump_stage(self, stage_id: int, out_dir: str, region_id: Optional[int] = None,
                    tournament_id: Optional[int] = None, season_id: Optional[int] = None,
                    with_events: bool = True, with_player_stats: bool = True,
@@ -884,7 +892,8 @@ class WhoScored:
         out.mkdir(parents=True, exist_ok=True)
         (out / "meta.json").write_text(json.dumps(meta, indent=1))
         (out / "fixtures.json").write_text(json.dumps(fixtures, indent=1))
-        summary = {"stageId": stage_id, "dir": str(out), "matches": len(fixtures), "events": 0, "player_stats": 0, "errors": []}
+        summary = {"stageId": stage_id, "dir": str(out), "matches": len(fixtures), "events": 0, "player_stats": 0,
+                   "no_data": [], "errors": []}
         for cat, sub in (("summaryteam", "all"), ("summaryteam", "offensive"), ("summaryteam", "defensive"),
                          ("xg-teamstats", "summary")):
             try:
@@ -907,13 +916,21 @@ class WhoScored:
                 if with_events:
                     p = mdir / f"{mid}_matchcentre.json"
                     if not p.exists():
-                        p.write_text(json.dumps(self.match_centre(mid)))
+                        mc = self.match_centre(mid)
+                        if mc is None:
+                            # WhoScored has no data for this match (3 of 380 in PL 2021/22): the
+                            # feed and the match pages all answer a bare ``null``, persistently.
+                            # Nothing in the fixture row predicts it. Record it, write nothing.
+                            summary["no_data"].append(mid)
+                            log.warning("match %s: no match data on WhoScored (feed returned null), skipping", mid)
+                            continue
+                        p.write_text(json.dumps(self._require(mc, "matchcentre2")))
                     summary["events"] += 1
                 if with_player_stats:
                     for tid in (f["homeTeamId"], f["awayTeamId"]):
                         p = mdir / f"{mid}_{tid}_players.json"
                         if not p.exists():
-                            p.write_text(json.dumps(self.match_player_stats(mid, tid)))
+                            p.write_text(json.dumps(self._require(self.match_player_stats(mid, tid), "player stats")))
                     summary["player_stats"] += 1
             except Exception as ex:
                 summary["errors"].append(f"match {mid}: {ex}")
