@@ -29,15 +29,17 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   change). If Cloudflare ever does challenge: copy `__cf_bm`/`cf_clearance`
   cookies from a browser session into the transport, or route through a proxy
   (`HttpTransport(proxies=...)`).
-* **Corpus so far:** the five big leagues 2025/26 — Premier League and LaLiga
-  (Mac, 19 Sep 2026), Bundesliga, Ligue 1 and Serie A (home server, 20 Sep
-  2026) — plus **Premier League 2015/16–2024/25** (home server, 20 Sep 2026,
-  ten seasons back to back in 5 h 40 min). 15 seasons, 5,548 matches, ~8.66 M
-  events, 7.7 GB, all `check_dump.py` clean (4 matches have no data on the
-  site, see "Matches with no data at all").
+* **Corpus so far: the five big leagues, every season 2015/16–2025/26** — 55
+  seasons, 19,736 match centres (+26 matches with no data on the site),
+  ~30.8 M events, 28G uncompressed, all `check_dump.py` clean. Premier League
+  and LaLiga 2025/26 came from the Mac (19 Sep 2026); everything else from the
+  home server on 20–21 Sep 2026 (PL back catalogue 5 h 40 min, then the other
+  four leagues' 40 seasons in one 21-hour batch, `batches/big4-2015-2024.txt`).
 * **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
   0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
-  in 90 min with 2 × 502 in total. `run_batch.sh batches/<list>.txt` is the
+  in 90 min with 2 × 502 in total; the 40-season batch then ran 21 h
+  unattended with one lost match (502 × 4, filled by a re-run) and ~30 backoffs.
+  `run_batch.sh batches/<list>.txt` is the
   sequential batch runner (one `stage region tournament season label` per
   line; `batches/` holds the lists used so far).
 
@@ -115,8 +117,13 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
 | `GET /matchesfeed/{matchId}/incidentssummary/` | `incidents_summary()` | goals/cards rows (columns partly unverified, see `INCIDENT_ROW`) |
 | `GET /teams/{id}/fixtures/{slug}` args `fixtureMatches` | `team_fixtures_page()` | same rows as teamsfeed |
 
-`status` in livescores/tournaments JSON: `1` scheduled, `3` in play, `6` finished
-(others unseen — postponed/abandoned likely 4/5/7). `status` in positional
+`status` in livescores/tournaments JSON: `1` scheduled, `2` postponed (`elapsed:
+"Post"`), `3` in play, `5` abandoned (`elapsed: "Abd"`, score kept), `6` finished
+(4 and 7 unseen; 2 and 5 seen on Metz–Lyon / Bastia–Lyon in Ligue 1 2016/17,
+5 again on Nice–Nantes 3 Oct 2015 in Ligue 1 2015/16 — abandoned matches keep
+their score at abandonment and the season then lists 381 fixture rows).
+`dump_stage` only pulls `status == 6`, so a postponed match that was later
+replayed under a new id is picked up via the new id. `status` in positional
 fixture rows: `1` finished, `2` in play, `4` scheduled. Incidents `(type,subType)`:
 `(1,1)` goal, `(1,2)` penalty, `(1,3)` own goal, `(2,2)` red, `(2,3)` yellow.
 
@@ -222,7 +229,12 @@ does the above (skips files already on disk, so it is resumable). Output layout
 (`WhoScored.stage_dir`): `data/<regionCode>/<tournament>/<season>[/<stage>]/`,
 all slugged lowercase, e.g. `data/gb-eng/premier-league/2025-2026/`; the stage
 level is added only when the stage name differs from the tournament name
-(Apertura/Clausura, group vs knockout). Inside: `meta.json` (the stage's
+(Apertura/Clausura, group vs knockout). Some old seasons name their single
+league stage differently ("1. Bundesliga" 2021/22, "Primera Division" LaLiga
+2015/16): `stage_dir` strips a leading ordinal and consults
+`MAIN_STAGE_ALIASES` so those still land at the season level — extend the
+table if a new league shows the same quirk (a stray `<season>/<stage>/` folder
+with `fixtures.json` in it is the symptom; move its contents up). Inside: `meta.json` (the stage's
 `_tournament` block: ids, names, `isOpta`), `fixtures.json`, `teams_*.json`,
 `players_summary_*.json`, `summary.json` (counts, `no_data` matches — see
 below — and `errors`), `matches/{matchId}_matchcentre.json` and
@@ -234,9 +246,18 @@ incidents but no match centre / player stats.
 **Matches with no data at all.** A few finished matches in Opta stages have no
 match centre and no player stats on WhoScored: `matchcentre2` and both team
 player-stat feeds answer a bare `null` (HTTP 200), and the `/live` and `/show`
-pages embed `matchCentreData: null` — persistently, not a transient 502. Seen
-3× in PL 2021/22 (1549586 Tottenham–Chelsea, 1549627 Southampton–Burnley,
-1549733 Crystal Palace–Norwich), 0× in the six other seasons dumped so far.
+pages embed `matchCentreData: null` — persistently, not a transient 502. 26
+such matches across the 55 seasons, all in 2019/20–2023/24 and clustered in
+2021/22 and 2022/23 (per-season ids live in each `summary.json`):
+  bundesliga 2022-2023: [1643097, 1643214]
+  laliga 2021-2022: [1559829]
+  ligue-1 2021-2022: [1558343, 1558484, 1558514, 1558457, 1558548]
+  ligue-1 2022-2023: [1643925]
+  ligue-1 2023-2024: [1741059]
+  premier-league 2019-2020: [1376255]
+  premier-league 2021-2022: [1549586, 1549627, 1549733]
+  serie-a 2021-2022: [1575817, 1575876, 1575881, 1575889, 1575891, 1575896]
+  serie-a 2022-2023: [1651789, 1651493, 1651573, 1651673, 1651695, 1651772]
 Nothing in the fixture row predicts it (`matchIsOpta` is `false` on **every**
 match in every season, so ignore that flag). `dump_stage` writes nothing for
 such a match and lists it in `summary.json` `no_data`; `check_dump.py` reads
@@ -244,6 +265,13 @@ that list and treats those as expected gaps. A resumed run re-requests them
 (one feed call each) and re-records them. Before this guard the dump wrote the
 literal `null` to disk and `check_dump.py` crashed on it, so any 4-byte file
 under `matches/` is a leftover from that and should be deleted.
+
+Related but different: a handful of matches have a match centre whose event
+stream is truncated (Bundesliga 2024/25 1834391 Holstein Kiel–Bochum: 22
+events, all at minute 0, player stats complete; Ligue 1 2025/26 1911525: 410
+events because the match was abandoned at 21'). `check_dump.py` prints the
+per-season minimum event count so these stand out; filter on event count or
+`secondHalfStartedAtUtc` when analysing.
 
 ### Runs so far
 
@@ -264,6 +292,46 @@ under `matches/` is a leftover from that and should be deleted.
 | Premier League 2017/18 | 15151 / 6829 / 252 / 2 | `.../2017-2018` | 380/380, 607,856 events, 13,675 player rows, 547 MB, 34 min | clean |
 | Premier League 2016/17 | 13796 / 6335 / 252 / 2 | `.../2016-2017` | 380/380, 597,970 events, 13,679 player rows, 541 MB, 34 min | clean |
 | Premier League 2015/16 | 12496 / 5826 / 252 / 2 | `.../2015-2016` | 380/380, 599,445 events, 13,678 player rows, 540 MB, 34 min | clean |
+| Bundesliga 2024/25 | 23471 / 10365 / 81 / 3 | `data/de/bundesliga/2024-2025` | 306/306, 479,962 events, 12,208 player rows, 469 MB, 27 min | clean |
+| Bundesliga 2023/24 | 22128 / 9649 / 81 / 3 | `data/de/bundesliga/2023-2024` | 306/306, 492,738 events, 12,152 player rows, 479 MB, 27 min | clean |
+| Bundesliga 2022/23 | 21026 / 9120 / 81 / 3 | `data/de/bundesliga/2022-2023` | 304/306 + 2 no-data, 476,937 events, 12,092 player rows, 461 MB, 26 min | no_data: [1643097, 1643214] |
+| Bundesliga 2021/22 | 19862 / 8667 / 81 / 3 | `data/de/bundesliga/2021-2022` | 306/306, 486,860 events, 12,125 player rows, 467 MB, 27 min | 1 backoff(s) |
+| Bundesliga 2020/21 | 18762 / 8279 / 81 / 3 | `data/de/bundesliga/2020-2021` | 306/306, 496,948 events, 12,152 player rows, 474 MB, 27 min | clean |
+| Bundesliga 2019/20 | 17682 / 7872 / 81 / 3 | `data/de/bundesliga/2019-2020` | 306/306, 493,381 events, 12,102 player rows, 451 MB, 27 min | clean |
+| Bundesliga 2018/19 | 16427 / 7405 / 81 / 3 | `data/de/bundesliga/2018-2019` | 306/306, 489,736 events, 11,012 player rows, 442 MB, 27 min | clean |
+| Bundesliga 2017/18 | 15243 / 6902 / 81 / 3 | `data/de/bundesliga/2017-2018` | 306/306, 479,619 events, 11,007 player rows, 437 MB, 26 min | clean |
+| Bundesliga 2016/17 | 13872 / 6392 / 81 / 3 | `data/de/bundesliga/2016-2017` | 306/306, 481,741 events, 11,012 player rows, 438 MB, 27 min | clean |
+| Bundesliga 2015/16 | 12559 / 5870 / 81 / 3 | `data/de/bundesliga/2015-2016` | 306/306, 483,420 events, 10,987 player rows, 440 MB, 27 min | clean |
+| LaLiga 2024/25 | 23401 / 10317 / 206 / 4 | `data/es/laliga/2024-2025` | 380/380, 572,998 events, 16,925 player rows, 571 MB, 34 min | clean |
+| LaLiga 2023/24 | 22176 / 9682 / 206 / 4 | `data/es/laliga/2023-2024` | 380/380, 586,770 events, 16,688 player rows, 579 MB, 33 min | clean |
+| LaLiga 2022/23 | 21073 / 9149 / 206 / 4 | `data/es/laliga/2022-2023` | 380/380, 575,428 events, 16,726 player rows, 568 MB, 33 min | clean |
+| LaLiga 2021/22 | 19895 / 8681 / 206 / 4 | `data/es/laliga/2021-2022` | 379/380 + 1 no-data, 577,728 events, 16,717 player rows, 568 MB, 34 min | no_data: [1559829]; 4 backoff(s) |
+| LaLiga 2020/21 | 18851 / 8321 / 206 / 4 | `data/es/laliga/2020-2021` | 380/380, 576,851 events, 16,572 player rows, 563 MB, 33 min | clean |
+| LaLiga 2019/20 | 17702 / 7889 / 206 / 4 | `data/es/laliga/2019-2020` | 380/380, 577,880 events, 14,687 player rows, 536 MB, 33 min | clean |
+| LaLiga 2018/19 | 16546 / 7466 / 206 / 4 | `data/es/laliga/2018-2019` | 380/380, 585,500 events, 13,680 player rows, 530 MB, 33 min | clean |
+| LaLiga 2017/18 | 15375 / 6960 / 206 / 4 | `data/es/laliga/2017-2018` | 380/380, 590,695 events, 13,679 player rows, 535 MB, 33 min | clean |
+| LaLiga 2016/17 | 13955 / 6436 / 206 / 4 | `data/es/laliga/2016-2017` | 380/380, 589,137 events, 13,676 player rows, 533 MB, 34 min | clean |
+| LaLiga 2015/16 | 12647 / 5933 / 206 / 4 | `data/es/laliga/2015-2016` | 380/380, 587,098 events, 13,679 player rows, 531 MB, 33 min | clean |
+| Ligue 1 2024/25 | 23414 / 10329 / 74 / 22 | `data/fr/ligue-1/2024-2025` | 306/306, 476,172 events, 12,215 player rows, 466 MB, 27 min | clean |
+| Ligue 1 2023/24 | 22105 / 9635 / 74 / 22 | `data/fr/ligue-1/2023-2024` | 305/306 + 1 no-data, 479,246 events, 12,185 player rows, 466 MB, 27 min | no_data: [1741059] |
+| Ligue 1 2022/23 | 21037 / 9129 / 74 / 22 | `data/fr/ligue-1/2022-2023` | 379/380 + 1 no-data, 596,859 events, 15,027 player rows, 575 MB, 34 min | no_data: [1643925] |
+| Ligue 1 2021/22 | 19866 / 8671 / 74 / 22 | `data/fr/ligue-1/2021-2022` | 375/380 + 5 no-data, 591,347 events, 14,889 player rows, 570 MB, 33 min | no_data: [1558343, 1558484, 1558514, 1558457, 1558548] |
+| Ligue 1 2020/21 | 18594 / 8185 / 74 / 22 | `data/fr/ligue-1/2020-2021` | 380/380, 608,465 events, 15,140 player rows, 583 MB, 34 min | 1 backoff(s) |
+| Ligue 1 2019/20 | 17593 / 7814 / 74 / 22 | `data/fr/ligue-1/2019-2020` | 279/279, 444,564 events, 10,041 player rows, 399 MB, 26 min | 21 fixture(s) not finished (abandoned/postponed) |
+| Ligue 1 2018/19 | 16348 / 7344 / 74 / 22 | `data/fr/ligue-1/2018-2019` | 380/380, 591,669 events, 13,658 player rows, 533 MB, 34 min | clean |
+| Ligue 1 2017/18 | 15155 / 6833 / 74 / 22 | `data/fr/ligue-1/2017-2018` | 380/380, 600,665 events, 13,669 player rows, 541 MB, 33 min | clean |
+| Ligue 1 2016/17 | 13768 / 6318 / 74 / 22 | `data/fr/ligue-1/2016-2017` | 379/379, 604,964 events, 13,617 player rows, 543 MB, 34 min | 2 fixture(s) not finished (abandoned/postponed); 3 backoff(s) |
+| Ligue 1 2015/16 | 12501 / 5830 / 74 / 22 | `data/fr/ligue-1/2015-2016` | 380/380, 608,756 events, 13,670 player rows, 546 MB, 34 min | 1 fixture(s) not finished (abandoned/postponed) |
+| Serie A 2024/25 | 23490 / 10375 / 108 / 5 | `data/it/serie-a/2024-2025` | 380/380, 556,652 events, 17,704 player rows, 563 MB, 34 min | clean |
+| Serie A 2023/24 | 22143 / 9659 / 108 / 5 | `data/it/serie-a/2023-2024` | 380/380, 568,200 events, 17,698 player rows, 572 MB, 33 min | clean |
+| Serie A 2022/23 | 21087 / 9159 / 108 / 5 | `data/it/serie-a/2022-2023` | 374/380 + 6 no-data, 573,355 events, 17,559 player rows, 570 MB, 33 min | no_data: [1651789, 1651493, 1651573, 1651673, 1651695, 1651772] |
+| Serie A 2021/22 | 19982 / 8735 / 108 / 5 | `data/it/serie-a/2021-2022` | 374/380 + 6 no-data, 576,928 events, 16,666 player rows, 568 MB, 33 min | no_data: [1575817, 1575876, 1575881, 1575889, 1575891, 1575896] |
+| Serie A 2020/21 | 18873 / 8330 / 108 / 5 | `data/it/serie-a/2020-2021` | 380/380, 601,138 events, 17,065 player rows, 589 MB, 33 min | clean |
+| Serie A 2019/20 | 17835 / 7928 / 108 / 5 | `data/it/serie-a/2019-2020` | 380/380, 590,346 events, 16,804 player rows, 553 MB, 34 min | clean |
+| Serie A 2018/19 | 16548 / 7468 / 108 / 5 | `data/it/serie-a/2018-2019` | 380/380, 595,755 events, 16,739 player rows, 554 MB, 33 min | clean |
+| Serie A 2017/18 | 15404 / 6974 / 108 / 5 | `data/it/serie-a/2017-2018` | 380/380, 606,310 events, 16,899 player rows, 564 MB, 35 min | 7 backoff(s); 1 ERROR(s) in first pass, re-run filled them |
+| Serie A 2016/17 | 14014 / 6461 / 108 / 5 | `data/it/serie-a/2016-2017` | 380/380, 605,581 events, 16,911 player rows, 564 MB, 34 min | clean |
+| Serie A 2015/16 | 12770 / 5970 / 108 / 5 | `data/it/serie-a/2015-2016` | 380/380, 597,923 events, 16,746 player rows, 555 MB, 35 min | clean |
 
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
 needed; on the home server three consecutive runs each minted their own and
@@ -361,44 +429,9 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    season has complete match centres (median ~1,550–1,610 events/match, x/y and
    endX/endY present) and player stats. The dropdown goes back 28 seasons, so
    2014/15 and earlier are the next test (check one match by hand first — the
-   event stream may thin out at some point). Other leagues' back catalogues
-   are untested but presumably the same.
+   event stream may thin out at some point). Bundesliga, LaLiga, Ligue 1 and
+   Serie A 2015/16–2024/25 are done too (21 Sep 2026) — same completeness.
 6. `--gzip` output option for dump-stage (12× smaller, see "Running on the home
    server"); and eventually a reader that flattens `matches/*_matchcentre.json`
    into one events table (match, team, player, type, outcome, x, y, endX, endY,
    qualifiers, satisfiedEventsTypes) — the user's actual target.
-
-## In-flight run (20 Sep 2026) — read this first if resuming
-
-A 40-season batch (Bundesliga, LaLiga, Ligue 1, Serie A, 2015/16–2024/25)
-is running detached on the home server; it needs nothing from anyone until
-it finishes (~08:00 on 21 Sep at 34 min/season).
-
-* **Batch process:** `run_batch.sh batches/big4-2015-2024.txt`, pid 1926492,
-  started with nohup. Check it with `kill -0 1926492 && echo alive` or
-  `pgrep -f run_batch.sh`. It runs `dump-stage` once per line of the list,
-  in order; each season is a fresh `python3` child.
-* **Verifier:** pid 1927060 (`verify_loop.sh`, in the session scratchpad),
-  tails the batch log and runs `check_dump.py` on each season as it finishes.
-  If it is gone, just run `python3 check_dump.py data` at the end instead.
-* **Logs (all in the project dir):**
-  * `batches/big4-2015-2024.log` — one `start`/`done <label>` line per season
-    (`done seriea-2015` = the whole batch is finished)
-  * `batches/big4-verify.log` — `OK`/`BAD` line per finished season; act only
-    on `BAD` (delete the corrupt files it names, re-run that season's
-    `dump-stage` command from the list, it resumes)
-  * `run-<league>-<year>.log` — per-season stderr (`WARNING` backoffs are
-    normal; `ERROR` = skipped match, re-run fills it). Moved into each
-    season folder as `run.log` at wrap-up.
-* **Known and expected:** `no match data … skipping` warnings (WhoScored has
-  no data; recorded under `no_data` in that season's `summary.json`);
-  Bundesliga 2024/25 match 1834391 has only 22 events (truncated on the
-  site, player stats complete); Ligue 1 2019/20 has fewer than 380 matches
-  (season abandoned March 2020).
-* **Wrap-up when `done seriea-2015` appears:** move each `run-*.log` into
-  its season folder as `run.log`; `python3 check_dump.py data` must report
-  every season OK; add the 40 rows to "Runs so far"; commit and push
-  (`whoscored.py` has an uncommitted `stage_dir` fix for the "1. Bundesliga"
-  stage name — include it).
-* Re-arm a watch with `tail -F batches/big4-verify.log` filtered to
-  `BAD|ERROR`; do **not** start any other dump in parallel.
