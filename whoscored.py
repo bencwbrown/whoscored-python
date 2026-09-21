@@ -930,13 +930,21 @@ class WhoScored:
                 if with_events:
                     p = mdir / f"{mid}_matchcentre.json"
                     if not p.exists():
-                        mc = self.match_centre(mid)
+                        try:
+                            mc = self.match_centre(mid)
+                        except WhoScoredError as ex:
+                            # Second no-data signature (Belgium 2021/22 1547045): every feed for the
+                            # match redirects to /404.html even with a fresh token, and the live page
+                            # embeds no matchCentreData at all. Confirm via the page before giving up.
+                            if "(html body)" not in str(ex) or self.match_page(mid, "live").get("matchCentreData") is not None:
+                                raise
+                            mc = None
                         if mc is None:
                             # WhoScored has no data for this match (3 of 380 in PL 2021/22): the
                             # feed and the match pages all answer a bare ``null``, persistently.
                             # Nothing in the fixture row predicts it. Record it, write nothing.
                             summary["no_data"].append(mid)
-                            log.warning("match %s: no match data on WhoScored (feed returned null), skipping", mid)
+                            log.warning("match %s: no match data on WhoScored (feed returned null or 404), skipping", mid)
                             continue
                         p.write_text(json.dumps(self._require(mc, "matchcentre2")))
                     summary["events"] += 1
