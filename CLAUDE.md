@@ -29,6 +29,11 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   change). If Cloudflare ever does challenge: copy `__cf_bm`/`cf_clearance`
   cookies from a browser session into the transport, or route through a proxy
   (`HttpTransport(proxies=...)`).
+* **VPN = 403.** With the Mac on Mullvad every page answered HTTP 403 (a flat
+  block, not a challenge page) while the home server got 200 at the same
+  moment (20 Sep 2026, confirmed by switching the VPN off). Cloudflare scores
+  VPN/datacenter exit IPs badly, so on a 403 check the VPN before suspecting
+  the client, the token or `curl_cffi`.
 * **Corpus so far: the five big leagues, every season 2015/16–2025/26** — 55
   seasons, 19,736 match centres (+26 matches with no data on the site),
   ~30.8 M events, 28G uncompressed, all `check_dump.py` clean. Premier League
@@ -357,7 +362,8 @@ exist; it is what makes Cloudflare happy). Smoke test:
 **IP.** A residential home connection behaves like the Mac did (no challenge
 at all). If the server sits behind a VPS/datacenter IP, Cloudflare may score it
 worse — watch the first run; the fallback is proxies or browser cookies (see
-Status). Do **not** run several dumps in parallel from one IP: keep one process
+Status). A VPN (Mullvad) gets a flat 403 on every page — see "VPN = 403" under
+Status. Do **not** run several dumps in parallel from one IP: keep one process
 and the built-in 1–2.5 s spacing.
 
 **Disk budget** (uncompressed JSON, per 380-match season):
