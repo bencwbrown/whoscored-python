@@ -1,0 +1,55 @@
+# Eredivisie 2015/16-2025/26, Belgian Pro League and Scottish Premiership 2020/21-2025/26 (every stage with
+# Opta data; the flag is wrong on Eredivisie 2022/23 ECL playoff 22045 which does have events). Queued 21 Sep 2026.
+# stage region tournament season label
+24542 155 13 10752 eredivisie-2025                  # eredivisie
+23405 155 13 10321 eredivisie-2024                  # eredivisie
+22225 155 13 9705 eredivisie-2023                  # eredivisie
+21021 155 13 9112 eredivisie-2022                  # eredivisie
+22045 155 13 9112 eredivisie-2022-ecl-playoff      # eredivisie ecl playoff
+19802 155 13 8625 eredivisie-2021                  # eredivisie
+20892 155 13 8625 eredivisie-2021-ecl-playoff      # eredivisie ecl playoff
+18596 155 13 8187 eredivisie-2020                  # eredivisie
+19720 155 13 8187 eredivisie-2020-ecl-playoff      # eredivisie ecl playoff
+17594 155 13 7815 eredivisie-2019                  # (single stage)
+17382 155 13 7354 eredivisie-2018-el-playoff       # europa league playoff
+16360 155 13 7354 eredivisie-2018                  # eredivisie
+16192 155 13 6826 eredivisie-2017-el-playoff       # europa league playoff
+15148 155 13 6826 eredivisie-2017                  # eredivisie
+13792 155 13 6331 eredivisie-2016                  # eredivisie
+15035 155 13 6331 eredivisie-2016-el-playoff       # europa league playoff
+12467 155 13 5810 eredivisie-2015                  # eredivisie
+13622 155 13 5810 eredivisie-2015-el-playoff       # europa league playoff
+24549 22 18 10759 proleague-2025                   # jupiler league
+23382 22 18 10304 proleague-2024                   # jupiler league
+24242 22 18 10304 proleague-2024-champ-playoff     # playoff championship
+24241 22 18 10304 proleague-2024-ecl-grp-a         # playoff ecl grp. a
+24207 22 18 10304 proleague-2024-relegation        # belgian pro league playoff relegation group
+22144 22 18 9660 proleague-2023                   # jupiler league
+23041 22 18 9660 proleague-2023-champ-playoff     # playoff championship
+23042 22 18 9660 proleague-2023-ecl-grp-a         # playoff ecl grp. a
+23040 22 18 9660 proleague-2023-relegation        # belgian pro league playoff relegation group
+21083 22 18 9156 proleague-2022                   # jupiler league
+21942 22 18 9156 proleague-2022-champ-playoff     # playoff championship
+21943 22 18 9156 proleague-2022-ecl-grp-a         # playoff ecl grp. a
+19808 22 18 8627 proleague-2021                   # jupiler league
+20788 22 18 8627 proleague-2021-champ-playoff     # playoff championship
+20789 22 18 8627 proleague-2021-ecl-grp-a         # playoff ecl grp. a
+19624 22 18 8197 proleague-2020-champ-playoff     # playoff championship
+19625 22 18 8197 proleague-2020-ecl-grp-a         # playoff ecl grp. a
+18620 22 18 8197 proleague-2020                   # jupiler league
+24550 253 20 10760 premiership-2025                 # premiership
+23451 253 20 10351 premiership-2024                 # premiership
+24295 253 20 10351 premiership-2024-champ-group     # premiership championship group
+24296 253 20 10351 premiership-2024-releg-group     # premiership relegation group
+23124 253 20 9713 premiership-2023-champ-group     # premiership championship group
+23125 253 20 9713 premiership-2023-releg-group     # premiership relegation group
+22235 253 20 9713 premiership-2023                 # premiership
+21947 253 20 9125 premiership-2022-champ-group     # premiership championship group
+21948 253 20 9125 premiership-2022-releg-group     # premiership relegation group
+21031 253 20 9125 premiership-2022                 # premiership
+19821 253 20 8636 premiership-2021                 # premiership
+20784 253 20 8636 premiership-2021-champ-group     # premiership championship group
+20785 253 20 8636 premiership-2021-releg-group     # premiership relegation group
+19535 253 20 8191 premiership-2020-champ-group     # premiership championship group
+19536 253 20 8191 premiership-2020-releg-group     # premiership relegation group
+18606 253 20 8191 premiership-2020                 # premiership

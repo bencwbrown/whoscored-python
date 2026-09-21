@@ -230,7 +230,10 @@ class HarReplay:
 # Client
 # --------------------------------------------------------------------------
 # stage-name slug -> tournament slug, for seasons whose only stage is named differently
-MAIN_STAGE_ALIASES = {"primera-division": "laliga", "primera-divisi-n": "laliga", "1-bundesliga": "bundesliga"}
+MAIN_STAGE_ALIASES = {"primera-division": "laliga", "primera-divisi-n": "laliga", "1-bundesliga": "bundesliga",
+                      # Belgium: tournament "Jupiler Pro League", main stage named per era
+                      "jupiler-league": "jupiler-pro-league", "first-division-a": "jupiler-pro-league",
+                      "pro-league": "jupiler-pro-league"}
 
 
 class WhoScoredError(RuntimeError):
