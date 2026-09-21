@@ -13,6 +13,9 @@ CLI + this file).
 | `jsliteral.py` | tolerant parser for the JS object literals WhoScored embeds in its HTML (`require.config.params[...]`, `var allRegions`, `tables.push(...)`, `JSON.parse('...')`, elided array elements `[1,,2]`) |
 | `test_offline.py` | replays the HAR through every client method — `python3 test_offline.py path/to.har` (all pass as of writing; the HAR lives at `~/Downloads/whoscored-web-filtered.har` on the Mac, 62 MB, not needed for live use) |
 | `check_dump.py` | verifies dump output: `python3 check_dump.py data` (every season) or one season dir; exit 1 if anything is missing/corrupt |
+| `run_batch.sh` / `verify_batch.sh` | sequential batch runner (`nohup ./run_batch.sh batches/<list>.txt > batches/<list>.log &`) and its companion that runs `check_dump.py` on each season as it finishes (`./verify_batch.sh batches/<list>.log <batch pid>`); list lines are `stage region tournament season label`, `#` comments allowed anywhere |
+| `list_stages.py` | `python3 list_stages.py REGION TOURNAMENT --label x [--from 2015/2016 --to 2025/2026]` prints one batch-list line per stage of every season with its Opta flag and date range — the way to build a new list (non-Opta stages come out commented) |
+| `batches/` | the lists used so far and their logs |
 | `cache/` | on-disk response cache for ad-hoc calls (created on first live run; `--no-cache` to bypass — always for bulk dumps) |
 | `data/<region>/<tournament>/<season>/` | dump-stage output (see "Corpus-building recipe"); **not** part of the code, ~550 MB per 380-match season |
 
@@ -40,6 +43,13 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   and LaLiga 2025/26 came from the Mac (19 Sep 2026); everything else from the
   home server on 20–21 Sep 2026 (PL back catalogue 5 h 40 min, then the other
   four leagues' 40 seasons in one 21-hour batch, `batches/big4-2015-2024.txt`).
+* **Plus (21 Sep 2026, home server, `batches/nl-be-sct.txt`, 9.9 h):** Eredivisie
+  2015/16–2025/26 and Belgian Pro League + Scottish Premiership 2020/21–2025/26,
+  every post-season playoff/split stage included as its own run — 52 stage
+  runs, 6,495 match centres (+27 no-data), ~10.0 M events, 10 GB. Belgium and
+  Scotland have no event data on the site before 2020/21 (checked one match
+  per season, all `null`). Grand total: 8 leagues, 26,231 match centres, ~40.8 M
+  events, 39 GB, `check_dump.py data` 107/107 OK (21 Sep 2026).
 * **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
   0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
   in 90 min with 2 × 502 in total; the 40-season batch then ran 21 h
@@ -246,7 +256,16 @@ below — and `errors`), `matches/{matchId}_matchcentre.json` and
 `matches/{matchId}_{teamId}_players.json`. Rate limit is
 1–2.5 s between requests; a 380-match season ≈ 3 × 380 feeds ≈ 40 min.
 Non-Opta stages (`isOpta: false`, e.g. USL, French National) have scores and
-incidents but no match centre / player stats.
+incidents but no match centre / player stats. Coverage starts at different
+seasons per league (big five and Eredivisie: 2015/16 and earlier; Belgium and
+Scotland: 2020/21), and the season page's `isOptaStage` is *usually* right but
+not always — the Eredivisie 2022/23 ECL playoff (stage 22045) is flagged false
+yet has full event streams, while every other false-flagged stage probed
+(Belgium/Scotland ≤ 2019/20, all 2025/26 post-split stages) really is empty.
+`list_stages.py` prints the flag per stage; spot-check one match of a
+false-flagged stage with `match <id>` before excluding it. Note the season page
+defaults to the *last* stage of the season (a playoff group), so read its
+`stages` list for the main stage id.
 
 **Matches with no data at all.** A few finished matches in Opta stages have no
 match centre and no player stats on WhoScored: `matchcentre2` and both team
@@ -263,6 +282,14 @@ such matches across the 55 seasons, all in 2019/20–2023/24 and clustered in
   premier-league 2021-2022: [1549586, 1549627, 1549733]
   serie-a 2021-2022: [1575817, 1575876, 1575881, 1575889, 1575891, 1575896]
   serie-a 2022-2023: [1651789, 1651493, 1651573, 1651673, 1651695, 1651772]
+  eredivisie 2022-2023/eredivisie-ecl-playoff: [1727111]
+  jupiler-pro-league 2024-2025: [1869120]; 2023-2024: [1735506]; 2021-2022: [1547045] (404 kind, below)
+  jupiler-pro-league 2023-2024 playoffs: 23 of 72 matches, almost all rounds 1–3 (29 Mar–14 Apr 2024)
+    in all three groups — ids in the three `summary.json` files
+A second signature (Belgium 2021/22 1547045, OH Leuven–KV Mechelen 15 Jan 2022,
+recorded 0-0 FT): the feeds redirect to `/404.html` even with a fresh token and
+the `/live` page has no data blocks at all. `dump_stage` confirms via the page
+(`matchCentreData` absent) and records it under `no_data` too.
 Nothing in the fixture row predicts it (`matchIsOpta` is `false` on **every**
 match in every season, so ignore that flag). `dump_stage` writes nothing for
 such a match and lists it in `summary.json` `no_data`; `check_dump.py` reads
@@ -338,13 +365,68 @@ per-season minimum event count so these stand out; filter on event count or
 | Serie A 2016/17 | 14014 / 6461 / 108 / 5 | `data/it/serie-a/2016-2017` | 380/380, 605,581 events, 16,911 player rows, 564 MB, 34 min | clean |
 | Serie A 2015/16 | 12770 / 5970 / 108 / 5 | `data/it/serie-a/2015-2016` | 380/380, 597,923 events, 16,746 player rows, 555 MB, 35 min | clean |
 
+| Eredivisie 2025/26 | 24542 / 10752 / 155 / 13 | `data/nl/eredivisie/2025-2026` | 306/306, 457,615 events, 13,453 player rows, 438 MB, 27 min | clean |
+| Eredivisie 2024/25 | 23405 / 10321 / 155 / 13 | `data/nl/eredivisie/2024-2025` | 306/306, 468,310 events, 13,463 player rows, 446 MB, 27 min | clean |
+| Eredivisie 2023/24 | 22225 / 9705 / 155 / 13 | `data/nl/eredivisie/2023-2024` | 306/306, 471,953 events, 13,229 player rows, 465 MB, 28 min | clean |
+| Eredivisie 2022/23 | 21021 / 9112 / 155 / 13 | `data/nl/eredivisie/2022-2023` | 306/306, 477,024 events, 13,264 player rows, 474 MB, 28 min | clean |
+| Eredivisie 2022/23 — Eredivisie ECL Playoff | 22045 / 9112 / 155 / 13 | `data/nl/eredivisie/2022-2023/eredivisie-ecl-playoff` | 5/6 + 1 no-data, 8,333 events, 222 player rows, 8 MB, 1 min | no data: 1727111 |
+| Eredivisie 2021/22 | 19802 / 8625 / 155 / 13 | `data/nl/eredivisie/2021-2022` | 306/306, 488,248 events, 13,165 player rows, 482 MB, 28 min | clean |
+| Eredivisie 2021/22 — Eredivisie ECL Playoff | 20892 / 8625 / 155 / 13 | `data/nl/eredivisie/2021-2022/eredivisie-ecl-playoff` | 6/6, 9,900 events, 267 player rows, 12 MB, 1 min | clean |
+| Eredivisie 2020/21 | 18596 / 8187 / 155 / 13 | `data/nl/eredivisie/2020-2021` | 306/306, 489,013 events, 13,069 player rows, 475 MB, 27 min | clean |
+| Eredivisie 2020/21 — Eredivisie ECL Playoff | 19720 / 8187 / 155 / 13 | `data/nl/eredivisie/2020-2021/eredivisie-ecl-playoff` | 3/3, 4,769 events, 131 player rows, 7 MB, 1 min | clean |
+| Eredivisie 2019/20 | 17594 / 7815 / 155 / 13 | `data/nl/eredivisie/2019-2020` | 232/232, 372,170 events, 9,595 player rows, 341 MB, 21 min | 250 fixture rows (18 abandoned/postponed) |
+| Eredivisie 2018/19 — Europa League Playoff | 17382 / 7354 / 155 / 13 | `data/nl/eredivisie/2018-2019/europa-league-playoff` | 6/6, 9,280 events, 232 player rows, 10 MB, 1 min | clean |
+| Eredivisie 2018/19 | 16360 / 7354 / 155 / 13 | `data/nl/eredivisie/2018-2019` | 306/306, 477,935 events, 12,521 player rows, 450 MB, 28 min | 5 backoffs; 307 fixture rows (1 abandoned/postponed) |
+| Eredivisie 2017/18 — Europa League Playoff | 16192 / 6826 / 155 / 13 | `data/nl/eredivisie/2017-2018/europa-league-playoff` | 6/6, 8,736 events, 245 player rows, 10 MB, 1 min | clean |
+| Eredivisie 2017/18 | 15148 / 6826 / 155 / 13 | `data/nl/eredivisie/2017-2018` | 306/306, 471,947 events, 12,452 player rows, 446 MB, 27 min | clean |
+| Eredivisie 2016/17 | 13792 / 6331 / 155 / 13 | `data/nl/eredivisie/2016-2017` | 306/306, 468,508 events, 12,432 player rows, 444 MB, 27 min | clean |
+| Eredivisie 2016/17 — Europa League Playoff | 15035 / 6331 / 155 / 13 | `data/nl/eredivisie/2016-2017/europa-league-playoff` | 6/6, 9,392 events, 247 player rows, 11 MB, 1 min | clean |
+| Eredivisie 2015/16 | 12467 / 5810 / 155 / 13 | `data/nl/eredivisie/2015-2016` | 306/306, 463,292 events, 11,012 player rows, 432 MB, 27 min | clean |
+| Eredivisie 2015/16 — Europa League Playoff | 13622 / 5810 / 155 / 13 | `data/nl/eredivisie/2015-2016/europa-league-playoff` | 6/6, 9,306 events, 216 player rows, 10 MB, 1 min | clean |
+| Pro League 2025/26 | 24549 / 10759 / 22 / 18 | `data/be/jupiler-pro-league/2025-2026` | 240/240, 360,904 events, 9,591 player rows, 339 MB, 21 min | clean |
+| Pro League 2024/25 | 23382 / 10304 / 22 / 18 | `data/be/jupiler-pro-league/2024-2025` | 239/240 + 1 no-data, 370,185 events, 9,523 player rows, 474 MB, 21 min | no data: 1869120; 241 fixture rows (1 abandoned/postponed) |
+| Pro League 2024/25 — Playoff Championship | 24242 / 10304 / 22 / 18 | `data/be/jupiler-pro-league/2024-2025/playoff-championship` | 30/30, 45,330 events, 1,190 player rows, 47 MB, 3 min | clean |
+| Pro League 2024/25 — Playoff ECL grp. A | 24241 / 10304 / 22 / 18 | `data/be/jupiler-pro-league/2024-2025/playoff-ecl-grp-a` | 30/30, 45,248 events, 1,186 player rows, 46 MB, 3 min | clean |
+| Pro League 2024/25 — Belgian Pro League Playoff Relegation Group | 24207 / 10304 / 22 / 18 | `data/be/jupiler-pro-league/2024-2025/belgian-pro-league-playoff-relegation-group` | 12/12, 18,370 events, 478 player rows, 20 MB, 1 min | clean |
+| Pro League 2023/24 | 22144 / 9660 / 22 / 18 | `data/be/jupiler-pro-league/2023-2024` | 239/240 + 1 no-data, 381,667 events, 8,897 player rows, 442 MB, 21 min | no data: 1735506 |
+| Pro League 2023/24 — Playoff Championship | 23041 / 9660 / 22 / 18 | `data/be/jupiler-pro-league/2023-2024/playoff-championship` | 21/30 + 9 no-data, 32,702 events, 837 player rows, 34 MB, 2 min | no data: 1811301, 1811283, 1811288, 1811294, 1811293, 1811292, 1811291, 1811290, 1811289 |
+| Pro League 2023/24 — Playoff ECL grp. A | 23042 / 9660 / 22 / 18 | `data/be/jupiler-pro-league/2023-2024/playoff-ecl-grp-a` | 21/30 + 9 no-data, 32,005 events, 832 player rows, 32 MB, 2 min | no data: 1811339, 1811337, 1811336, 1811334, 1811332, 1811342, 1811341, 1811340, 1811315 |
+| Pro League 2023/24 — Belgian Pro League Playoff Relegation Group | 23040 / 9660 / 22 / 18 | `data/be/jupiler-pro-league/2023-2024/belgian-pro-league-playoff-relegation-group` | 7/12 + 5 no-data, 11,250 events, 280 player rows, 11 MB, 1 min | no data: 1811305, 1811306, 1811307, 1811308, 1811309 |
+| Pro League 2022/23 | 21083 / 9156 / 22 / 18 | `data/be/jupiler-pro-league/2022-2023` | 305/305, 466,215 events, 10,982 player rows, 482 MB, 27 min | 1 backoff; 306 fixture rows (1 abandoned/postponed) |
+| Pro League 2022/23 — Playoff Championship | 21942 / 9156 / 22 / 18 | `data/be/jupiler-pro-league/2022-2023/playoff-championship` | 12/12, 17,630 events, 432 player rows, 19 MB, 1 min | clean |
+| Pro League 2022/23 — Playoff ECL grp. A | 21943 / 9156 / 22 / 18 | `data/be/jupiler-pro-league/2022-2023/playoff-ecl-grp-a` | 12/12, 18,882 events, 432 player rows, 18 MB, 1 min | clean |
+| Pro League 2021/22 | 19808 / 8627 / 22 / 18 | `data/be/jupiler-pro-league/2021-2022` | 305/306 + 1 no-data, 469,258 events, 10,983 player rows, 487 MB, 28 min | 3 backoffs; 1 match answered the 404 page (see 'Matches with no data'), re-run recorded it as no-data; no data: 1547045 |
+| Pro League 2021/22 — Playoff Championship | 20788 / 8627 / 22 / 18 | `data/be/jupiler-pro-league/2021-2022/playoff-championship` | 12/12, 17,926 events, 433 player rows, 19 MB, 1 min | clean |
+| Pro League 2021/22 — Playoff ECL grp. A | 20789 / 8627 / 22 / 18 | `data/be/jupiler-pro-league/2021-2022/playoff-ecl-grp-a` | 12/12, 18,371 events, 432 player rows, 20 MB, 1 min | clean |
+| Pro League 2020/21 — Playoff Championship | 19624 / 8197 / 22 / 18 | `data/be/jupiler-pro-league/2020-2021/playoff-championship` | 12/12, 18,874 events, 432 player rows, 20 MB, 1 min | clean |
+| Pro League 2020/21 — Playoff ECL grp. A | 19625 / 8197 / 22 / 18 | `data/be/jupiler-pro-league/2020-2021/playoff-ecl-grp-a` | 12/12, 18,980 events, 432 player rows, 20 MB, 1 min | clean |
+| Pro League 2020/21 | 18620 / 8197 / 22 / 18 | `data/be/jupiler-pro-league/2020-2021` | 306/306, 472,373 events, 11,015 player rows, 492 MB, 27 min | clean |
+| Premiership 2025/26 | 24550 / 10760 / 253 / 20 | `data/gb-sct/premiership/2025-2026` | 198/198, 300,730 events, 7,912 player rows, 283 MB, 18 min | clean |
+| Premiership 2024/25 | 23451 / 10351 / 253 / 20 | `data/gb-sct/premiership/2024-2025` | 198/198, 295,564 events, 7,900 player rows, 322 MB, 18 min | clean |
+| Premiership 2024/25 — Premiership Championship Group | 24295 / 10351 / 253 / 20 | `data/gb-sct/premiership/2024-2025/premiership-championship-group` | 15/15, 22,032 events, 593 player rows, 22 MB, 2 min | clean |
+| Premiership 2024/25 — Premiership Relegation Group | 24296 / 10351 / 253 / 20 | `data/gb-sct/premiership/2024-2025/premiership-relegation-group` | 15/15, 21,067 events, 597 player rows, 21 MB, 2 min | clean |
+| Premiership 2023/24 — Premiership Championship Group | 23124 / 9713 / 253 / 20 | `data/gb-sct/premiership/2023-2024/premiership-championship-group` | 15/15, 22,163 events, 600 player rows, 23 MB, 2 min | clean |
+| Premiership 2023/24 — Premiership Relegation Group | 23125 / 9713 / 253 / 20 | `data/gb-sct/premiership/2023-2024/premiership-relegation-group` | 15/15, 21,241 events, 592 player rows, 21 MB, 2 min | clean |
+| Premiership 2023/24 | 22235 / 9713 / 253 / 20 | `data/gb-sct/premiership/2023-2024` | 198/198, 299,028 events, 7,879 player rows, 334 MB, 18 min | clean |
+| Premiership 2022/23 — Premiership Championship Group | 21947 / 9125 / 253 / 20 | `data/gb-sct/premiership/2022-2023/premiership-championship-group` | 15/15, 22,117 events, 599 player rows, 23 MB, 2 min | clean |
+| Premiership 2022/23 — Premiership Relegation Group | 21948 / 9125 / 253 / 20 | `data/gb-sct/premiership/2022-2023/premiership-relegation-group` | 15/15, 21,048 events, 584 player rows, 21 MB, 2 min | clean |
+| Premiership 2022/23 | 21031 / 9125 / 253 / 20 | `data/gb-sct/premiership/2022-2023` | 198/198, 290,811 events, 7,875 player rows, 327 MB, 18 min | clean |
+| Premiership 2021/22 | 19821 / 8636 / 253 / 20 | `data/gb-sct/premiership/2021-2022` | 198/198, 294,903 events, 7,377 player rows, 327 MB, 18 min | clean |
+| Premiership 2021/22 — Premiership Championship Group | 20784 / 8636 / 253 / 20 | `data/gb-sct/premiership/2021-2022/premiership-championship-group` | 15/15, 22,651 events, 588 player rows, 23 MB, 2 min | clean |
+| Premiership 2021/22 — Premiership Relegation Group | 20785 / 8636 / 253 / 20 | `data/gb-sct/premiership/2021-2022/premiership-relegation-group` | 15/15, 21,634 events, 583 player rows, 22 MB, 2 min | clean |
+| Premiership 2020/21 — Premiership Championship Group | 19535 / 8191 / 253 / 20 | `data/gb-sct/premiership/2020-2021/premiership-championship-group` | 15/15, 23,171 events, 580 player rows, 23 MB, 2 min | clean |
+| Premiership 2020/21 — Premiership Relegation Group | 19536 / 8191 / 253 / 20 | `data/gb-sct/premiership/2020-2021/premiership-relegation-group` | 15/15, 22,419 events, 587 player rows, 22 MB, 2 min | clean |
+| Premiership 2020/21 | 18606 / 8191 / 253 / 20 | `data/gb-sct/premiership/2020-2021` | 198/198, 298,931 events, 7,830 player rows, 331 MB, 18 min | clean |
+
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
 needed; on the home server three consecutive runs each minted their own and
 none was refreshed). The only failure mode seen is **the origin answering 502 in bursts**
 (~2–4% of requests on a Saturday evening; `/tournaments/24533/data/?d=202510`
 did it on three separate occasions, so some month feeds are just slow) — not
 Cloudflare, not a block; the client now backs off 5/10/15 s on any 5xx and
-keeps the token. Zero matches were lost after that change.
+keeps the token. Zero matches were lost after that change. The nl-be-sct batch
+(52 runs, 9.9 h) had 9 backoffs and one skipped match, which turned out to be
+the 404-page no-data kind (now handled).
 
 ## Running on the home server
 
@@ -437,6 +519,8 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    2014/15 and earlier are the next test (check one match by hand first — the
    event stream may thin out at some point). Bundesliga, LaLiga, Ligue 1 and
    Serie A 2015/16–2024/25 are done too (21 Sep 2026) — same completeness.
+   Eredivisie 2015/16–2025/26 and Belgium/Scotland 2020/21–2025/26 (their
+   whole Opta era) followed the same day.
 6. `--gzip` output option for dump-stage (12× smaller, see "Running on the home
    server"); and eventually a reader that flattens `matches/*_matchcentre.json`
    into one events table (match, team, player, type, outcome, x, y, endX, endY,
