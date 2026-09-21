@@ -525,3 +525,32 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    server"); and eventually a reader that flattens `matches/*_matchcentre.json`
    into one events table (match, team, player, type, outcome, x, y, endX, endY,
    qualifiers, satisfiedEventsTypes) — the user's actual target.
+7. **Next batch candidates** (scouted 21 Sep 2026: every one of the 358
+   senior tournaments in `regions()` probed for `isOptaStage` on its current and
+   previous season, then every season 2015–2025 of the 31 that have it; raw
+   result in `batches/opta-coverage-2026-09-21.jsonl`, per-stage ids included).
+   Only these have Opta event data on the site — everything else (Argentina,
+   Mexico, Saudi, Japan, Greece, Switzerland, Austria, the Nordics, Serie B,
+   Segunda, Ligue 2, all domestic cups bar the League Cup, Conference League,
+   Libertadores) is scores-and-incidents only.
+
+   | competition | ids `r / t` | Opta seasons | ≈ matches | notes |
+   |---|---|---|---|---|
+   | England Championship | 252 / 7 | 2015/16– (all 11) | 6,200 | 552 + playoffs per season; the biggest single addition |
+   | Portugal Liga Portugal | 177 / 21 | 2016/17– (10) | 3,060 | 2015/16 empty |
+   | Turkey Süper Lig | 225 / 17 | 2015/16– (11) | 3,600 | 18–20 teams |
+   | Germany 2. Bundesliga | 81 / 6 | 2015/16– (11) | 3,370 | |
+   | Brazil Brasileirão | 31 / 95 | 2015– (11, calendar years) | 4,180 | |
+   | Russia Premier League | 182 / 77 | 2015/16– (11) | 2,640 | |
+   | USA MLS | 233 / 85 | 2015– (11) | ~5,000 | 2 stages/season (regular + playoffs); 2020 has 9 (MLS is Back) |
+   | England League One / League Two | 252 / 8, 252 / 9 | 2019/20– (7 each) | 3,900 each | |
+   | Champions League | 250 / 12 | 2015/16– (11) | 1,500 | 9 stages/season to 2023/24 (each group is a stage), 2 since |
+   | Europa League | 250 / 30 | 2015/16– (11) | 2,000 | 13 stages/season to 2020/21, 9 to 2023/24, 2 since |
+   | Euros / World Cup | 247 / 124, 247 / 36 | 2016, 2020, 2024 / 2018, 2022 | 150 / 130 | groups are stages |
+   | UEFA Nations League A–D | 247 / 683–686 | 2018/19– (4 editions) | ~640 | |
+   | AFCON, Copa América, Club World Cup | 247 / 104, 94, 67 | 2015–2025 (5), 2015/2019/2024, 2025 only | small | Copa 2016 & 2021 and CWC before 2025 empty |
+   | England League Cup, UEFA Super Cup | 252 / 29, 250 / 62 | 2021/22– (5), 2021–2024 | 450, 4 | marginal |
+
+   Sizes: ≈ 1.45 MB and 5.4 s per match (34 min per 380). Build each list with
+   `list_stages.py`, and for the multi-stage competitions expect one
+   sub-folder per group stage.
