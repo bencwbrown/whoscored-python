@@ -1,0 +1,48 @@
+# England Championship, Portugal Liga Portugal, Turkey Süper Lig — every Opta stage 2015/16-2025/26
+# (from batches/opta-coverage-2026-09-21.jsonl). Queued 21 Sep 2026.
+# stage region tournament season label
+24580 252 7 10784 championship-2025  # Championship | 116 match days
+25405 252 7 10784 championship-2025-championship-playoff  # Championship Playoff | 5 match days
+24355 252 7 10343 championship-2024-championship-playoff  # Championship Playoff | 5 match days
+23427 252 7 10343 championship-2024  # Championship | 126 match days
+23160 252 7 9622 championship-2023-championship-playoff  # Championship Playoff | 4 match days
+22080 252 7 9622 championship-2023  # Championship | 112 match days
+21990 252 7 9141 championship-2022-championship-playoff  # Championship Playoff | 5 match days
+21050 252 7 9141 championship-2022  # Championship | 118 match days
+19794 252 7 8619 championship-2021  # Championship | 116 match days
+20802 252 7 8619 championship-2021-championship-playoff  # Championship Playoff | 5 match days
+19661 252 7 8304 championship-2020-championship-playoff  # Championship Playoff | 3 match days
+18825 252 7 8304 championship-2020  # Championship | 110 match days
+17629 252 7 7840 championship-2019  # Championship | 116 match days
+18673 252 7 7840 championship-2019-championship-playoff  # Championship Playoff | 5 match days
+16389 252 7 7379 championship-2018  # Championship | 104 match days
+17369 252 7 7379 championship-2018-championship-playoff  # Championship Playoff | 4 match days
+16231 252 7 6848 championship-2017-championship-playoff  # Championship Playoff | 5 match days
+15177 252 7 6848 championship-2017  # Championship | 105 match days
+13832 252 7 6365 championship-2016  # Championship | 110 match days
+14976 252 7 6365 championship-2016-championship-playoff  # Championship Playoff | 5 match days
+12497 252 7 5827 championship-2015  # Championship | 113 match days
+13644 252 7 5827 championship-2015-championship-playoff  # Championship Playoff | 5 match days
+24568 177 21 10774 portugal-2025  # (single) | 123 match days
+23494 177 21 10378 portugal-2024  # (single) | 125 match days
+22254 177 21 9730 portugal-2023  # (single) | 130 match days
+21149 177 21 9191 portugal-2022  # (single) | 132 match days
+19947 177 21 8714 portugal-2021  # (single) | 128 match days
+18842 177 21 8315 portugal-2020  # Primeira Liga | 123 match days
+# 19754 177 21 8315 portugal-2020  # Primeira Liga Qualification | opta=False | 2 match days
+17710 177 21 7893 portugal-2019  # (single) | 127 match days
+16461 177 21 7429 portugal-2018  # (single) | 120 match days
+15323 177 21 6933 portugal-2017  # (single) | 131 match days
+13957 177 21 6438 portugal-2016  # (single) | 127 match days
+# 12606 177 21 5902 portugal-2015  # (single) | opta=False | 123 match days
+24627 225 17 10807 superlig-2025  # (single) | 123 match days
+23530 225 17 10397 superlig-2024  # (single) | 139 match days
+22331 225 17 9764 superlig-2023  # (single) | 133 match days
+21137 225 17 9183 superlig-2022  # (single) | 127 match days
+19975 225 17 8732 superlig-2021  # (single) | 132 match days
+18838 225 17 8313 superlig-2020  # (single) | 136 match days
+17795 225 17 7912 superlig-2019  # (single) | 128 match days
+16477 225 17 7437 superlig-2018  # (single) | 130 match days
+15334 225 17 6936 superlig-2017  # (single) | 127 match days
+13974 225 17 6447 superlig-2016  # (single) | 120 match days
+12625 225 17 5915 superlig-2015  # (single) | 120 match days

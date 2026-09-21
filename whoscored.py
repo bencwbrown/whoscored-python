@@ -233,7 +233,9 @@ class HarReplay:
 MAIN_STAGE_ALIASES = {"primera-division": "laliga", "primera-divisi-n": "laliga", "1-bundesliga": "bundesliga",
                       # Belgium: tournament "Jupiler Pro League", main stage named per era
                       "jupiler-league": "jupiler-pro-league", "first-division-a": "jupiler-pro-league",
-                      "pro-league": "jupiler-pro-league"}
+                      "pro-league": "jupiler-pro-league",
+                      # Portugal: tournament "Liga Portugal", stage "Primeira Liga" up to 2020/21
+                      "primeira-liga": "liga-portugal", "liga-nos": "liga-portugal"}
 
 
 class WhoScoredError(RuntimeError):
