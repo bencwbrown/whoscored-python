@@ -1,0 +1,13 @@
+# Germany 2. Bundesliga, every Opta stage 2015/16-2025/26 (from batches/opta-coverage-2026-09-21.jsonl). Queued 22 Sep 2026.
+# stage region tournament season label
+24479 81 6 10721 bundesliga2-2025  # (single) | 98 match days
+23472 81 6 10366 bundesliga2-2024  # (single) | 99 match days
+22129 81 6 9650 bundesliga2-2023  # (single) | 100 match days
+21027 81 6 9121 bundesliga2-2022  # (single) | 99 match days
+19863 81 6 8668 bundesliga2-2021  # (single) | 100 match days
+18763 81 6 8280 bundesliga2-2020  # (single) | 129 match days
+17683 81 6 7873 bundesliga2-2019  # (single) | 121 match days
+16428 81 6 7406 bundesliga2-2018  # (single) | 124 match days
+15244 81 6 6903 bundesliga2-2017  # (single) | 123 match days
+13873 81 6 6393 bundesliga2-2016  # (single) | 123 match days
+12560 81 6 5871 bundesliga2-2015  # (single) | 124 match days
