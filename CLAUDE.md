@@ -48,8 +48,14 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   every post-season playoff/split stage included as its own run — 52 stage
   runs, 6,495 match centres (+27 no-data), ~10.0 M events, 10 GB. Belgium and
   Scotland have no event data on the site before 2020/21 (checked one match
-  per season, all `null`). Grand total: 8 leagues, 26,231 match centres, ~40.8 M
-  events, 39 GB, `check_dump.py data` 107/107 OK (21 Sep 2026).
+  per season, all `null`).
+* **Plus (21–22 Sep 2026, home server, `batches/eng2-por-tur.txt`, 19.2 h):**
+  Championship 2015/16–2025/26 (each season's playoff as its own run), Liga
+  Portugal 2016/17–2025/26 (2015/16 has no event data) and Süper Lig
+  2015/16–2025/26 — 43 stage runs, 12,852 match centres (+35 no-data), ~19.2 M
+  events, 18 GB, 18 backoffs, 0 errors, no re-runs. Grand total: 11 leagues,
+  150 season/stage folders, 39,083 match centres, ~60 M events, 57 GB,
+  `check_dump.py data` 150/150 OK (22 Sep 2026).
 * **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
   0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
   in 90 min with 2 × 502 in total; the 40-season batch then ran 21 h
@@ -286,6 +292,11 @@ such matches across the 55 seasons, all in 2019/20–2023/24 and clustered in
   jupiler-pro-league 2024-2025: [1869120]; 2023-2024: [1735506]; 2021-2022: [1547045] (404 kind, below)
   jupiler-pro-league 2023-2024 playoffs: 23 of 72 matches, almost all rounds 1–3 (29 Mar–14 Apr 2024)
     in all three groups — ids in the three `summary.json` files
+  championship 2022-2023: [1648129, 1648159]; 2018-2019: [1290211]
+  super-lig 2021-2022: [1574697, 1574774]
+  super-lig 2022-2023: 30 — 29 are the post-earthquake walkovers (Hatayspor and Gaziantep FK
+    withdrew in Feb 2023; every remaining fixture is listed as a finished 3-0 that was never
+    played) plus Beşiktaş 3-3 Konyaspor on the last day (1693842)
 A second signature (Belgium 2021/22 1547045, OH Leuven–KV Mechelen 15 Jan 2022,
 recorded 0-0 FT): the feeds redirect to `/404.html` even with a fresh token and
 the `/live` page has no data blocks at all. `dump_stage` confirms via the page
@@ -301,7 +312,11 @@ under `matches/` is a leftover from that and should be deleted.
 Related but different: a handful of matches have a match centre whose event
 stream is truncated (Bundesliga 2024/25 1834391 Holstein Kiel–Bochum: 22
 events, all at minute 0, player stats complete; Ligue 1 2025/26 1911525: 410
-events because the match was abandoned at 21'). `check_dump.py` prints the
+events because the match was abandoned at 21'; Liga Portugal 2021/22 1570285
+Belenenses SAD–Benfica: 633 events to minute 47, abandoned with Belenenses
+down to six players, listed 0-0 FT; Süper Lig 2024/25 1843048
+Galatasaray–Adana Demirspor: 460 events to minute 28, Adana walked off,
+listed 3-0 FT). `check_dump.py` prints the
 per-season minimum event count so these stand out; filter on event count or
 `secondHalfStartedAtUtc` when analysing.
 
@@ -418,6 +433,50 @@ per-season minimum event count so these stand out; filter on event count or
 | Premiership 2020/21 — Premiership Relegation Group | 19536 / 8191 / 253 / 20 | `data/gb-sct/premiership/2020-2021/premiership-relegation-group` | 15/15, 22,419 events, 587 player rows, 22 MB, 2 min | clean |
 | Premiership 2020/21 | 18606 / 8191 / 253 / 20 | `data/gb-sct/premiership/2020-2021` | 198/198, 298,931 events, 7,830 player rows, 331 MB, 18 min | clean |
 
+| Championship 2025/26 | 24580 / 10784 / 252 / 7 | `data/gb-eng/championship/2025-2026` | 552/552, 813,541 events, 22,073 player rows, 774 MB, 49 min | clean |
+| Championship 2025/26 — Championship Playoff | 25405 / 10784 / 252 / 7 | `data/gb-eng/championship/2025-2026/championship-playoff` | 5/5, 7,581 events, 200 player rows, 7 MB, 1 min | clean |
+| Championship 2024/25 — Championship Playoff | 24355 / 10343 / 252 / 7 | `data/gb-eng/championship/2024-2025/championship-playoff` | 5/5, 7,648 events, 199 player rows, 10 MB, 1 min | clean |
+| Championship 2024/25 | 23427 / 10343 / 252 / 7 | `data/gb-eng/championship/2024-2025` | 552/552, 815,007 events, 22,070 player rows, 777 MB, 49 min | clean |
+| Championship 2023/24 — Championship Playoff | 23160 / 9622 / 252 / 7 | `data/gb-eng/championship/2023-2024/championship-playoff` | 5/5, 7,113 events, 200 player rows, 10 MB, 1 min | clean |
+| Championship 2023/24 | 22080 / 9622 / 252 / 7 | `data/gb-eng/championship/2023-2024` | 552/552, 861,912 events, 21,996 player rows, 847 MB, 49 min | clean |
+| Championship 2022/23 — Championship Playoff | 21990 / 9141 / 252 / 7 | `data/gb-eng/championship/2022-2023/championship-playoff` | 5/5, 8,083 events, 180 player rows, 11 MB, 1 min | clean |
+| Championship 2022/23 | 21050 / 9141 / 252 / 7 | `data/gb-eng/championship/2022-2023` | 550/552 + 2 no-data, 823,631 events, 19,800 player rows, 794 MB, 49 min | no data: 1648129, 1648159 |
+| Championship 2021/22 | 19794 / 8619 / 252 / 7 | `data/gb-eng/championship/2021-2022` | 552/552, 828,534 events, 19,843 player rows, 793 MB, 49 min | clean |
+| Championship 2021/22 — Championship Playoff | 20802 / 8619 / 252 / 7 | `data/gb-eng/championship/2021-2022/championship-playoff` | 5/5, 7,516 events, 180 player rows, 10 MB, 1 min | clean |
+| Championship 2020/21 — Championship Playoff | 19661 / 8304 / 252 / 7 | `data/gb-eng/championship/2020-2021/championship-playoff` | 5/5, 6,872 events, 199 player rows, 10 MB, 1 min | clean |
+| Championship 2020/21 | 18825 / 8304 / 252 / 7 | `data/gb-eng/championship/2020-2021` | 552/552, 819,598 events, 21,456 player rows, 792 MB, 49 min | 2 backoffs |
+| Championship 2019/20 | 17629 / 7840 / 252 / 7 | `data/gb-eng/championship/2019-2020` | 552/552, 826,438 events, 20,279 player rows, 763 MB, 49 min | clean |
+| Championship 2019/20 — Championship Playoff | 18673 / 7840 / 252 / 7 | `data/gb-eng/championship/2019-2020/championship-playoff` | 5/5, 8,021 events, 200 player rows, 10 MB, 1 min | clean |
+| Championship 2018/19 | 16389 / 7379 / 252 / 7 | `data/gb-eng/championship/2018-2019` | 551/552 + 1 no-data, 840,155 events, 19,823 player rows, 771 MB, 49 min | no data: 1290211 |
+| Championship 2018/19 — Championship Playoff | 17369 / 7379 / 252 / 7 | `data/gb-eng/championship/2018-2019/championship-playoff` | 5/5, 7,690 events, 180 player rows, 10 MB, 1 min | clean |
+| Championship 2017/18 — Championship Playoff | 16231 / 6848 / 252 / 7 | `data/gb-eng/championship/2017-2018/championship-playoff` | 5/5, 7,732 events, 180 player rows, 10 MB, 1 min | clean |
+| Championship 2017/18 | 15177 / 6848 / 252 / 7 | `data/gb-eng/championship/2017-2018` | 552/552, 852,580 events, 19,869 player rows, 780 MB, 48 min | clean |
+| Championship 2016/17 | 13832 / 6365 / 252 / 7 | `data/gb-eng/championship/2016-2017` | 552/552, 842,563 events, 19,864 player rows, 775 MB, 49 min | 2 backoffs |
+| Championship 2016/17 — Championship Playoff | 14976 / 6365 / 252 / 7 | `data/gb-eng/championship/2016-2017/championship-playoff` | 5/5, 8,218 events, 180 player rows, 10 MB, 1 min | clean |
+| Championship 2015/16 | 12497 / 5827 / 252 / 7 | `data/gb-eng/championship/2015-2016` | 552/552, 845,293 events, 19,864 player rows, 776 MB, 50 min | 6 backoffs |
+| Championship 2015/16 — Championship Playoff | 13644 / 5827 / 252 / 7 | `data/gb-eng/championship/2015-2016/championship-playoff` | 5/5, 7,408 events, 180 player rows, 10 MB, 1 min | clean |
+| Liga Portugal 2025/26 | 24568 / 10774 / 177 / 21 | `data/pt/liga-portugal/2025-2026` | 306/306, 443,607 events, 12,221 player rows, 422 MB, 27 min | clean |
+| Liga Portugal 2024/25 | 23494 / 10378 / 177 / 21 | `data/pt/liga-portugal/2024-2025` | 306/306, 447,579 events, 12,217 player rows, 424 MB, 27 min | clean |
+| Liga Portugal 2023/24 | 22254 / 9730 / 177 / 21 | `data/pt/liga-portugal/2023-2024` | 306/306, 461,409 events, 12,224 player rows, 453 MB, 27 min | clean |
+| Liga Portugal 2022/23 | 21149 / 9191 / 177 / 21 | `data/pt/liga-portugal/2022-2023` | 306/306, 467,939 events, 12,215 player rows, 455 MB, 28 min | 2 backoffs |
+| Liga Portugal 2021/22 | 19947 / 8714 / 177 / 21 | `data/pt/liga-portugal/2021-2022` | 306/306, 457,548 events, 12,175 player rows, 446 MB, 27 min | clean |
+| Liga Portugal 2020/21 | 18842 / 8315 / 177 / 21 | `data/pt/liga-portugal/2020-2021` | 306/306, 459,051 events, 12,200 player rows, 441 MB, 27 min | clean |
+| Liga Portugal 2019/20 | 17710 / 7893 / 177 / 21 | `data/pt/liga-portugal/2019-2020` | 306/306, 447,221 events, 11,316 player rows, 416 MB, 27 min | clean |
+| Liga Portugal 2018/19 | 16461 / 7429 / 177 / 21 | `data/pt/liga-portugal/2018-2019` | 306/306, 436,364 events, 11,010 player rows, 402 MB, 27 min | clean |
+| Liga Portugal 2017/18 | 15323 / 6933 / 177 / 21 | `data/pt/liga-portugal/2017-2018` | 306/306, 436,163 events, 11,020 player rows, 402 MB, 28 min | 5 backoffs |
+| Liga Portugal 2016/17 | 13957 / 6438 / 177 / 21 | `data/pt/liga-portugal/2016-2017` | 306/306, 439,147 events, 11,007 player rows, 403 MB, 28 min | clean |
+| Süper Lig 2025/26 | 24627 / 10807 / 225 / 17 | `data/tr/super-lig/2025-2026` | 306/306, 432,786 events, 12,732 player rows, 416 MB, 28 min | 1 backoff |
+| Süper Lig 2024/25 | 23530 / 10397 / 225 / 17 | `data/tr/super-lig/2024-2025` | 342/342, 491,556 events, 14,270 player rows, 471 MB, 31 min | clean |
+| Süper Lig 2023/24 | 22331 / 9764 / 225 / 17 | `data/tr/super-lig/2023-2024` | 380/380, 559,428 events, 15,877 player rows, 530 MB, 34 min | clean |
+| Süper Lig 2022/23 | 21137 / 9183 / 225 / 17 | `data/tr/super-lig/2022-2023` | 312/342 + 30 no-data, 481,570 events, 13,070 player rows, 452 MB, 29 min | no data: 30 matches |
+| Süper Lig 2021/22 | 19975 / 8732 / 225 / 17 | `data/tr/super-lig/2021-2022` | 378/380 + 2 no-data, 577,492 events, 15,779 player rows, 540 MB, 34 min | no data: 1574697, 1574774 |
+| Süper Lig 2020/21 | 18838 / 8313 / 225 / 17 | `data/tr/super-lig/2020-2021` | 420/420, 632,624 events, 17,453 player rows, 593 MB, 38 min | clean |
+| Süper Lig 2019/20 | 17795 / 7912 / 225 / 17 | `data/tr/super-lig/2019-2020` | 306/306, 462,671 events, 12,694 player rows, 431 MB, 28 min | clean |
+| Süper Lig 2018/19 | 16477 / 7437 / 225 / 17 | `data/tr/super-lig/2018-2019` | 306/306, 467,203 events, 12,472 player rows, 432 MB, 27 min | clean |
+| Süper Lig 2017/18 | 15334 / 6936 / 225 / 17 | `data/tr/super-lig/2017-2018` | 306/306, 471,922 events, 12,570 player rows, 436 MB, 27 min | clean |
+| Süper Lig 2016/17 | 13974 / 6447 / 225 / 17 | `data/tr/super-lig/2016-2017` | 306/306, 462,809 events, 10,998 player rows, 421 MB, 27 min | clean |
+| Süper Lig 2015/16 | 12625 / 5915 / 225 / 17 | `data/tr/super-lig/2015-2016` | 306/306, 450,035 events, 10,999 player rows, 412 MB, 27 min | clean |
+
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
 needed; on the home server three consecutive runs each minted their own and
 none was refreshed). The only failure mode seen is **the origin answering 502 in bursts**
@@ -426,7 +485,8 @@ did it on three separate occasions, so some month feeds are just slow) — not
 Cloudflare, not a block; the client now backs off 5/10/15 s on any 5xx and
 keeps the token. Zero matches were lost after that change. The nl-be-sct batch
 (52 runs, 9.9 h) had 9 backoffs and one skipped match, which turned out to be
-the 404-page no-data kind (now handled).
+the 404-page no-data kind (now handled). The eng2-por-tur batch (43 runs,
+19.2 h, 12,852 matches) had 18 backoffs and nothing else.
 
 ## Running on the home server
 
@@ -520,7 +580,8 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    event stream may thin out at some point). Bundesliga, LaLiga, Ligue 1 and
    Serie A 2015/16–2024/25 are done too (21 Sep 2026) — same completeness.
    Eredivisie 2015/16–2025/26 and Belgium/Scotland 2020/21–2025/26 (their
-   whole Opta era) followed the same day.
+   whole Opta era) followed the same day, then Championship, Liga Portugal and
+   Süper Lig on 22 Sep.
 6. `--gzip` output option for dump-stage (12× smaller, see "Running on the home
    server"); and eventually a reader that flattens `matches/*_matchcentre.json`
    into one events table (match, team, player, type, outcome, x, y, endX, endY,
@@ -536,9 +597,9 @@ dump-stage). Move the nohup log into the season folder to keep runs together
 
    | competition | ids `r / t` | Opta seasons | ≈ matches | notes |
    |---|---|---|---|---|
-   | England Championship | 252 / 7 | 2015/16– (all 11) | 6,200 | 552 + playoffs per season; the biggest single addition |
-   | Portugal Liga Portugal | 177 / 21 | 2016/17– (10) | 3,060 | 2015/16 empty |
-   | Turkey Süper Lig | 225 / 17 | 2015/16– (11) | 3,600 | 18–20 teams |
+   | ~~England Championship~~ | 252 / 7 | 2015/16– (all 11) | 6,200 | **done 22 Sep 2026** |
+   | ~~Portugal Liga Portugal~~ | 177 / 21 | 2016/17– (10) | 3,060 | **done 22 Sep 2026**; 2015/16 empty |
+   | ~~Turkey Süper Lig~~ | 225 / 17 | 2015/16– (11) | 3,600 | **done 22 Sep 2026** |
    | Germany 2. Bundesliga | 81 / 6 | 2015/16– (11) | 3,370 | |
    | Brazil Brasileirão | 31 / 95 | 2015– (11, calendar years) | 4,180 | |
    | Russia Premier League | 182 / 77 | 2015/16– (11) | 2,640 | |
