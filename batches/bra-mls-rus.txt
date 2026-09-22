@@ -1,0 +1,54 @@
+# Brazil Série A 2015-2025, USA MLS 2015-2025 (regular season + playoffs, 2020 MLS-is-Back groups), Russia Premier League 2015/16-2025/26
+# every Opta stage, from batches/opta-coverage-2026-09-21.jsonl. Queued 23 Sep 2026.
+# stage region tournament season label
+24121 31 95 10621 brasileirao-2025  # (single) | 136 match days
+22961 31 95 10003 brasileirao-2024  # (single) | 125 match days
+21743 31 95 9428 brasileirao-2023  # (single) | 110 match days
+20566 31 95 8984 brasileirao-2022  # (single) | 112 match days
+19551 31 95 8555 brasileirao-2021  # (single) | 134 match days
+18472 31 95 8158 brasileirao-2020  # (single) | 129 match days
+17175 31 95 7683 brasileirao-2019  # (single) | 104 match days
+15996 31 95 7243 brasileirao-2018  # (single) | 114 match days
+14746 31 95 6700 brasileirao-2017  # (single) | 111 match days
+13492 31 95 6242 brasileirao-2016  # (single) | 106 match days
+12121 31 95 5713 brasileirao-2015  # (single) | 89 match days
+24891 233 85 10568 mls-2025-playoff  # Major League Soccer Playoff | 19 match days
+24001 233 85 10568 mls-2025  # Major League Soccer | 89 match days
+23794 233 85 9927 mls-2024-playoff  # Major League Soccer Playoff | 17 match days
+22796 233 85 9927 mls-2024  # Major League Soccer | 64 match days
+22666 233 85 9365 mls-2023-playoff  # Major League Soccer Playoff | 20 match days
+21622 233 85 9365 mls-2023  # Major League Soccer | 69 match days
+21419 233 85 8883 mls-2022-playoff  # Major League Soccer Playoff | 10 match days
+20434 233 85 8883 mls-2022  # Major League Soccer | 97 match days
+20272 233 85 8545 mls-2021-playoff  # Major League Soccer Playoff | 9 match days
+19513 233 85 8545 mls-2021  # Major League Soccer | 98 match days
+19087 233 85 8055 mls-2020-playoff  # Major League Soccer Playoff | 13 match days
+18171 233 85 8055 mls-2020  # Major League Soccer | 118 match days
+18541 233 85 8055 mls-2020-grp-a  # Major League Soccer Grp. A | 5 match days
+18542 233 85 8055 mls-2020-grp-b  # Major League Soccer Grp. B | 8 match days
+18543 233 85 8055 mls-2020-grp-c  # Major League Soccer Grp. C | 6 match days
+18544 233 85 8055 mls-2020-grp-d  # Major League Soccer Grp. D | 4 match days
+18545 233 85 8055 mls-2020-grp-e  # Major League Soccer Grp. E | 5 match days
+18546 233 85 8055 mls-2020-grp-f  # Major League Soccer Grp. F | 3 match days
+18547 233 85 8055 mls-2020-champ-playoff  # Major League Soccer Championship Playoff | 10 match days
+18006 233 85 7609 mls-2019-playoff  # Major League Soccer Playoff | 8 match days
+17011 233 85 7609 mls-2019  # Major League Soccer | 101 match days
+16768 233 85 7172 mls-2018-playoff  # Major League Soccer Playoff | 12 match days
+15823 233 85 7172 mls-2018  # Major League Soccer | 100 match days
+14550 233 85 6620 mls-2017  # Major League Soccer | 96 match days
+15593 233 85 6620 mls-2017-playoff  # Major League Soccer Playoff | 12 match days
+13276 233 85 6137 mls-2016  # Major League Soccer | 99 match days
+14288 233 85 6137 mls-2016-playoff  # Major League Soccer Playoff | 10 match days
+11890 233 85 5607 mls-2015  # Major League Soccer | 114 match days
+12994 233 85 5607 mls-2015-playoff  # Major League Soccer Playoff | 12 match days
+24555 182 77 10764 rpl-2025  # (single) | 85 match days
+23417 182 77 10332 rpl-2024  # (single) | 84 match days
+22201 182 77 9693 rpl-2023  # (single) | 81 match days
+21079 182 77 9153 rpl-2022  # (single) | 81 match days
+19826 182 77 8639 rpl-2021  # (single) | 87 match days
+18707 182 77 8242 rpl-2020  # (single) | 79 match days
+17565 182 77 7802 rpl-2019  # (single) | 89 match days
+16400 182 77 7389 rpl-2018  # (single) | 96 match days
+15139 182 77 6819 rpl-2017  # (single) | 94 match days
+13823 182 77 6357 rpl-2016  # (single) | 92 match days
+12537 182 77 5859 rpl-2015  # (single) | 97 match days

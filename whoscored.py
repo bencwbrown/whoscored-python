@@ -235,7 +235,9 @@ MAIN_STAGE_ALIASES = {"primera-division": "laliga", "primera-divisi-n": "laliga"
                       "jupiler-league": "jupiler-pro-league", "first-division-a": "jupiler-pro-league",
                       "pro-league": "jupiler-pro-league",
                       # Portugal: tournament "Liga Portugal", stage "Primeira Liga" up to 2020/21
-                      "primeira-liga": "liga-portugal", "liga-nos": "liga-portugal"}
+                      "primeira-liga": "liga-portugal", "liga-nos": "liga-portugal",
+                      # Brazil: tournament "Brasileirão", stage "Serie A"
+                      "serie-a": "brasileirao"}
 
 
 class WhoScoredError(RuntimeError):
@@ -872,7 +874,9 @@ class WhoScored:
         added when a tournament has several stages (stage name differs from
         the tournament name: Apertura/Clausura, group stage vs knockout, …)."""
         def slug(v):
-            return re.sub(r"[^a-z0-9]+", "-", str(v).lower()).strip("-") or "unknown"
+            import unicodedata  # strip accents first: "Brasileirão" -> brasileirao, "División" -> division
+            v = unicodedata.normalize("NFKD", str(v)).encode("ascii", "ignore").decode()
+            return re.sub(r"[^a-z0-9]+", "-", v.lower()).strip("-") or "unknown"
         d = Path(root) / slug(meta.get("regionCode") or meta.get("regionId")) \
             / slug(meta.get("tournamentName") or meta.get("tournamentId")) \
             / slug(meta.get("seasonName") or meta.get("seasonId"))
