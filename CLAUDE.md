@@ -53,9 +53,12 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   Championship 2015/16–2025/26 (each season's playoff as its own run), Liga
   Portugal 2016/17–2025/26 (2015/16 has no event data) and Süper Lig
   2015/16–2025/26 — 43 stage runs, 12,852 match centres (+35 no-data), ~19.2 M
-  events, 18 GB, 18 backoffs, 0 errors, no re-runs. Grand total: 11 leagues,
-  150 season/stage folders, 39,083 match centres, ~60 M events, 57 GB,
-  `check_dump.py data` 150/150 OK (22 Sep 2026).
+  events, 18 GB, 18 backoffs, 0 errors, no re-runs.
+* **Plus (22 Sep 2026, `batches/bundesliga2.txt`, 5.0 h):** 2. Bundesliga
+  2015/16–2025/26 — 11 runs, 3,365 match centres (+1 no-data), ~5.1 M events,
+  4.8 GB, 0 backoffs, 0 errors. Grand total: 12 leagues, 161 season/stage
+  folders, 42,448 match centres, ~65 M events, 62 GB, `check_dump.py data`
+  161/161 OK (22 Sep 2026).
 * **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
   0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
   in 90 min with 2 × 502 in total; the 40-season batch then ran 21 h
@@ -293,6 +296,7 @@ such matches across the 55 seasons, all in 2019/20–2023/24 and clustered in
   jupiler-pro-league 2023-2024 playoffs: 23 of 72 matches, almost all rounds 1–3 (29 Mar–14 Apr 2024)
     in all three groups — ids in the three `summary.json` files
   championship 2022-2023: [1648129, 1648159]; 2018-2019: [1290211]
+  2-bundesliga 2023-2024: [1743705]
   super-lig 2021-2022: [1574697, 1574774]
   super-lig 2022-2023: 30 — 29 are the post-earthquake walkovers (Hatayspor and Gaziantep FK
     withdrew in Feb 2023; every remaining fixture is listed as a finished 3-0 that was never
@@ -477,6 +481,18 @@ per-season minimum event count so these stand out; filter on event count or
 | Süper Lig 2016/17 | 13974 / 6447 / 225 / 17 | `data/tr/super-lig/2016-2017` | 306/306, 462,809 events, 10,998 player rows, 421 MB, 27 min | clean |
 | Süper Lig 2015/16 | 12625 / 5915 / 225 / 17 | `data/tr/super-lig/2015-2016` | 306/306, 450,035 events, 10,999 player rows, 412 MB, 27 min | clean |
 
+| 2. Bundesliga 2025/26 | 24479 / 10721 / 81 / 6 | `data/de/2-bundesliga/2025-2026` | 306/306, 460,190 events, 12,198 player rows, 435 MB, 27 min | clean |
+| 2. Bundesliga 2024/25 | 23472 / 10366 / 81 / 6 | `data/de/2-bundesliga/2024-2025` | 306/306, 453,335 events, 12,165 player rows, 429 MB, 27 min | clean |
+| 2. Bundesliga 2023/24 | 22129 / 9650 / 81 / 6 | `data/de/2-bundesliga/2023-2024` | 305/306 + 1 no-data, 467,509 events, 12,122 player rows, 457 MB, 28 min | no data: 1743705 |
+| 2. Bundesliga 2022/23 | 21027 / 9121 / 81 / 6 | `data/de/2-bundesliga/2022-2023` | 306/306, 460,627 events, 12,173 player rows, 447 MB, 27 min | clean |
+| 2. Bundesliga 2021/22 | 19863 / 8668 / 81 / 6 | `data/de/2-bundesliga/2021-2022` | 306/306, 470,681 events, 12,167 player rows, 454 MB, 28 min | clean |
+| 2. Bundesliga 2020/21 | 18763 / 8280 / 81 / 6 | `data/de/2-bundesliga/2020-2021` | 306/306, 469,498 events, 12,179 player rows, 448 MB, 27 min | clean |
+| 2. Bundesliga 2019/20 | 17683 / 7873 / 81 / 6 | `data/de/2-bundesliga/2019-2020` | 306/306, 473,605 events, 12,160 player rows, 437 MB, 28 min | clean |
+| 2. Bundesliga 2018/19 | 16428 / 7406 / 81 / 6 | `data/de/2-bundesliga/2018-2019` | 306/306, 470,089 events, 11,007 player rows, 425 MB, 27 min | clean |
+| 2. Bundesliga 2017/18 | 15244 / 6903 / 81 / 6 | `data/de/2-bundesliga/2017-2018` | 306/306, 461,103 events, 11,007 player rows, 422 MB, 27 min | clean |
+| 2. Bundesliga 2016/17 | 13873 / 6393 / 81 / 6 | `data/de/2-bundesliga/2016-2017` | 306/306, 472,355 events, 10,998 player rows, 430 MB, 27 min | clean |
+| 2. Bundesliga 2015/16 | 12560 / 5871 / 81 / 6 | `data/de/2-bundesliga/2015-2016` | 306/306, 471,493 events, 10,999 player rows, 430 MB, 27 min | clean |
+
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
 needed; on the home server three consecutive runs each minted their own and
 none was refreshed). The only failure mode seen is **the origin answering 502 in bursts**
@@ -580,8 +596,8 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    event stream may thin out at some point). Bundesliga, LaLiga, Ligue 1 and
    Serie A 2015/16–2024/25 are done too (21 Sep 2026) — same completeness.
    Eredivisie 2015/16–2025/26 and Belgium/Scotland 2020/21–2025/26 (their
-   whole Opta era) followed the same day, then Championship, Liga Portugal and
-   Süper Lig on 22 Sep.
+   whole Opta era) followed the same day, then Championship, Liga Portugal,
+   Süper Lig and 2. Bundesliga on 22 Sep.
 6. `--gzip` output option for dump-stage (12× smaller, see "Running on the home
    server"); and eventually a reader that flattens `matches/*_matchcentre.json`
    into one events table (match, team, player, type, outcome, x, y, endX, endY,
@@ -600,7 +616,7 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    | ~~England Championship~~ | 252 / 7 | 2015/16– (all 11) | 6,200 | **done 22 Sep 2026** |
    | ~~Portugal Liga Portugal~~ | 177 / 21 | 2016/17– (10) | 3,060 | **done 22 Sep 2026**; 2015/16 empty |
    | ~~Turkey Süper Lig~~ | 225 / 17 | 2015/16– (11) | 3,600 | **done 22 Sep 2026** |
-   | Germany 2. Bundesliga | 81 / 6 | 2015/16– (11) | 3,370 | |
+   | ~~Germany 2. Bundesliga~~ | 81 / 6 | 2015/16– (11) | 3,370 | **done 22 Sep 2026** |
    | Brazil Brasileirão | 31 / 95 | 2015– (11, calendar years) | 4,180 | |
    | Russia Premier League | 182 / 77 | 2015/16– (11) | 2,640 | |
    | USA MLS | 233 / 85 | 2015– (11) | ~5,000 | 2 stages/season (regular + playoffs); 2020 has 9 (MLS is Back) |
