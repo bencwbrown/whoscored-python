@@ -46,6 +46,8 @@ def check_season(d: Path) -> bool:
             json.loads(p.read_text())
         except Exception as ex:
             bad.append(f"{p.name}: {ex}")
+    if not fixtures:
+        bad.append("no fixtures at all (empty dump — the fixtures feed failed; delete the dir and re-run)")
     size = sum(f.stat().st_size for f in d.rglob("*") if f.is_file()) / 1e6
     ok = not missing and not bad
     print(f"{'OK ' if ok else 'BAD'} {d}  fixtures={len(fixtures)} finished={len(finished)} "

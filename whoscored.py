@@ -515,6 +515,11 @@ class WhoScored:
                 html = self._get_page(f"/regions/{region_id}/tournaments/{tournament_id}/seasons/{season_id}/stages/{stage_id}/fixtures/x")
                 cal = self._parse_tournament_page(html)["calendar"] or {}
                 start, end = cal.get("min", "")[:7], cal.get("max", "")[:7]
+                if not (start and end):
+                    # Seen once (MLS 2020 Grp. E, stage 18545): the fixtures page came back
+                    # without its calendar and the old fallback below then scanned the *current*
+                    # season, found nothing and wrote an empty dump. Fail instead.
+                    raise WhoScoredError(f"stage {stage_id}: fixtures page has no calendar (transient? re-run)")
             if not (start and end):
                 today = dt.date.today()
                 y = today.year if today.month >= 7 else today.year - 1
@@ -907,7 +912,9 @@ class WhoScored:
         meta.json, fixtures.json, team/player season tables, summary.json and
         ``matches/`` with per-match matchcentre (events) + player stats."""
         fixtures = self.stage_fixtures(stage_id, start, end, region_id, tournament_id, season_id)
-        meta = fixtures[0]["_tournament"] if fixtures else {"stageId": stage_id}
+        if not fixtures:
+            raise WhoScoredError(f"stage {stage_id}: no fixtures returned — nothing written (re-run; check the ids)")
+        meta = fixtures[0]["_tournament"]
         out = self.stage_dir(out_dir, meta)
         out.mkdir(parents=True, exist_ok=True)
         (out / "meta.json").write_text(json.dumps(meta, indent=1))
