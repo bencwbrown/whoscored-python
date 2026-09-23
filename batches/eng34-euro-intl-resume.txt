@@ -1,0 +1,445 @@
+# RESUME list for batches/eng34-euro-intl.txt, cut on 23 Sep 2026 20:3x when the batch was stopped for a model switch.
+# The first line was in progress (dump-stage is resumable: files on disk are skipped). Run with:
+#   nohup ./run_batch.sh batches/eng34-euro-intl-resume.txt > batches/eng34-euro-intl-resume.log 2>&1 &
+#   nohup ./verify_batch.sh batches/eng34-euro-intl-resume.log <batch pid> > batches/eng34-euro-intl-resume-verify.log 2>&1 &
+# stage region tournament season label
+24581 252 8 10785 league1-2025-league-one  # League One | 86 match days
+25406 252 8 10785 league1-2025-league-one-playoff  # League One Playoff | 4 match days
+24356 252 8 10342 league1-2024-league-one-playoff  # League One Playoff | 5 match days
+23428 252 8 10342 league1-2024-league-one  # League One | 78 match days
+23161 252 8 9623 league1-2023-league-one-playoff  # League One Playoff | 5 match days
+22081 252 8 9623 league1-2023-league-one  # League One | 74 match days
+21986 252 8 9142 league1-2022-league-one-playoff  # League One Playoff | 5 match days
+21051 252 8 9142 league1-2022-league-one  # League One | 77 match days
+19795 252 8 8620 league1-2021-league-one  # League One | 79 match days
+20803 252 8 8620 league1-2021-league-one-playoff  # League One Playoff | 5 match days
+19705 252 8 8305 league1-2020-league-one-playoff  # League One Playoff | 5 match days
+18826 252 8 8305 league1-2020-league-one  # League One | 75 match days
+17630 252 8 7841 league1-2019-league-one  # League One | 70 match days
+18549 252 8 7841 league1-2019-league-one-playoff  # League One Playoff | 3 match days
+# 16390 252 8 7380 league1-2018  # League One | opta=False
+# 16391 252 8 7380 league1-2018  # League One Playoff | opta=False
+# 15179 252 8 6849 league1-2017  # League One | opta=False
+# 16219 252 8 6849 league1-2017  # League One Playoff | opta=False
+# 13833 252 8 6366 league1-2016  # League One | opta=False
+# 14956 252 8 6366 league1-2016  # League One Playoff | opta=False
+# 12498 252 8 5828 league1-2015  # League One | opta=False
+# 13645 252 8 5828 league1-2015  # League One Playoff | opta=False
+24582 252 9 10786 league2-2025-league-two  # League Two | 77 match days
+25407 252 9 10786 league2-2025-league-two-playoff  # League Two Playoff | 3 match days
+24357 252 9 10344 league2-2024-league-two-playoff  # League Two Playoff | 5 match days
+23429 252 9 10344 league2-2024-league-two  # League Two | 88 match days
+23162 252 9 9621 league2-2023-league-two-playoff  # League Two Playoff | 5 match days
+22079 252 9 9621 league2-2023-league-two  # League Two | 65 match days
+21991 252 9 9143 league2-2022-league-two-playoff  # League Two Playoff | 4 match days
+21052 252 9 9143 league2-2022-league-two  # League Two | 73 match days
+19796 252 9 8621 league2-2021-league-two  # League Two | 76 match days
+20804 252 9 8621 league2-2021-league-two-playoff  # League Two Playoff | 5 match days
+19704 252 9 8306 league2-2020-league-two-playoff  # League Two Playoff | 4 match days
+18827 252 9 8306 league2-2020-league-two  # League Two | 80 match days
+17631 252 9 7842 league2-2019-league-two  # League Two | 45 match days
+18538 252 9 7842 league2-2019-league-two-playoff  # League Two Playoff | 3 match days
+# 16392 252 9 7381 league2-2018  # League Two | opta=False
+# 17396 252 9 7381 league2-2018  # League Two Playoff | opta=False
+# 15180 252 9 6850 league2-2017  # League Two | opta=False
+# 16220 252 9 6850 league2-2017  # League Two Playoff | opta=False
+# 13834 252 9 6367 league2-2016  # League Two | opta=False
+# 15002 252 9 6367 league2-2016  # League Two Playoff | opta=False
+# 12499 252 9 5829 league2-2015  # League Two | opta=False
+# 13646 252 9 5829 league2-2015  # League Two Playoff | opta=False
+24796 250 12 10903 ucl-2025-champions-league  # Champions League | 16 match days
+24797 250 12 10903 ucl-2025-champions-league-final-stage  # Champions League Final Stage | 17 match days
+23663 250 12 10456 ucl-2024-champions-league  # Champions League | 16 match days
+24083 250 12 10456 ucl-2024-champions-league-final-stage  # Champions League Final Stage | 17 match days
+22686 250 12 9664 ucl-2023-champions-league-final-stage  # Champions League Final Stage | 17 match days
+22490 250 12 9664 ucl-2023-champions-league-grp-a  # Champions League Grp. A | 6 match days
+22489 250 12 9664 ucl-2023-champions-league-grp-b  # Champions League Grp. B | 6 match days
+22492 250 12 9664 ucl-2023-champions-league-grp-c  # Champions League Grp. C | 6 match days
+22491 250 12 9664 ucl-2023-champions-league-grp-d  # Champions League Grp. D | 6 match days
+22493 250 12 9664 ucl-2023-champions-league-grp-e  # Champions League Grp. E | 6 match days
+22496 250 12 9664 ucl-2023-champions-league-grp-f  # Champions League Grp. F | 6 match days
+22495 250 12 9664 ucl-2023-champions-league-grp-g  # Champions League Grp. G | 6 match days
+22494 250 12 9664 ucl-2023-champions-league-grp-h  # Champions League Grp. H | 6 match days
+20969 250 12 9086 ucl-2022-champions-league-final-stage  # Champions League Final Stage | 17 match days
+20961 250 12 9086 ucl-2022-champions-league-grp-a  # Champions League Grp. A | 7 match days
+20962 250 12 9086 ucl-2022-champions-league-grp-b  # Champions League Grp. B | 6 match days
+20963 250 12 9086 ucl-2022-champions-league-grp-c  # Champions League Grp. C | 6 match days
+20966 250 12 9086 ucl-2022-champions-league-grp-d  # Champions League Grp. D | 6 match days
+20968 250 12 9086 ucl-2022-champions-league-grp-e  # Champions League Grp. E | 6 match days
+20964 250 12 9086 ucl-2022-champions-league-grp-f  # Champions League Grp. F | 6 match days
+20965 250 12 9086 ucl-2022-champions-league-grp-g  # Champions League Grp. G | 6 match days
+20967 250 12 9086 ucl-2022-champions-league-grp-h  # Champions League Grp. H | 6 match days
+20265 250 12 8623 ucl-2021-champions-league-final-stage  # Champions League Final Stage | 17 match days
+20088 250 12 8623 ucl-2021-champions-league-grp-a  # Champions League Grp. A | 6 match days
+20089 250 12 8623 ucl-2021-champions-league-grp-b  # Champions League Grp. B | 6 match days
+20092 250 12 8623 ucl-2021-champions-league-grp-c  # Champions League Grp. C | 6 match days
+20091 250 12 8623 ucl-2021-champions-league-grp-d  # Champions League Grp. D | 6 match days
+20095 250 12 8623 ucl-2021-champions-league-grp-e  # Champions League Grp. E | 6 match days
+20094 250 12 8623 ucl-2021-champions-league-grp-f  # Champions League Grp. F | 7 match days
+20093 250 12 8623 ucl-2021-champions-league-grp-g  # Champions League Grp. G | 6 match days
+20090 250 12 8623 ucl-2021-champions-league-grp-h  # Champions League Grp. H | 6 match days
+19130 250 12 8177 ucl-2020-champions-league-final-stage  # Champions League Final Stage | 17 match days
+18972 250 12 8177 ucl-2020-champions-league-grp-a  # Champions League Grp. A | 6 match days
+18973 250 12 8177 ucl-2020-champions-league-grp-b  # Champions League Grp. B | 6 match days
+18974 250 12 8177 ucl-2020-champions-league-grp-c  # Champions League Grp. C | 6 match days
+18975 250 12 8177 ucl-2020-champions-league-grp-d  # Champions League Grp. D | 6 match days
+18976 250 12 8177 ucl-2020-champions-league-grp-e  # Champions League Grp. E | 6 match days
+18977 250 12 8177 ucl-2020-champions-league-grp-f  # Champions League Grp. F | 6 match days
+18978 250 12 8177 ucl-2020-champions-league-grp-g  # Champions League Grp. G | 6 match days
+18979 250 12 8177 ucl-2020-champions-league-grp-h  # Champions League Grp. H | 7 match days
+17937 250 12 7804 ucl-2019-champions-league-grp-a  # Champions League Grp. A | 6 match days
+17938 250 12 7804 ucl-2019-champions-league-grp-b  # Champions League Grp. B | 6 match days
+17939 250 12 7804 ucl-2019-champions-league-grp-c  # Champions League Grp. C | 6 match days
+17942 250 12 7804 ucl-2019-champions-league-grp-d  # Champions League Grp. D | 6 match days
+17941 250 12 7804 ucl-2019-champions-league-grp-e  # Champions League Grp. E | 6 match days
+17940 250 12 7804 ucl-2019-champions-league-grp-f  # Champions League Grp. F | 6 match days
+17943 250 12 7804 ucl-2019-champions-league-grp-g  # Champions League Grp. G | 6 match days
+17944 250 12 7804 ucl-2019-champions-league-grp-h  # Champions League Grp. H | 6 match days
+18065 250 12 7804 ucl-2019-champions-league-final-stage  # Champions League Final Stage | 15 match days
+16652 250 12 7352 ucl-2018-champions-league-grp-a  # Champions League Grp. A | 6 match days
+16653 250 12 7352 ucl-2018-champions-league-grp-b  # Champions League Grp. B | 6 match days
+16654 250 12 7352 ucl-2018-champions-league-grp-c  # Champions League Grp. C | 6 match days
+16657 250 12 7352 ucl-2018-champions-league-grp-d  # Champions League Grp. D | 6 match days
+16655 250 12 7352 ucl-2018-champions-league-grp-e  # Champions League Grp. E | 6 match days
+16656 250 12 7352 ucl-2018-champions-league-grp-f  # Champions League Grp. F | 6 match days
+16658 250 12 7352 ucl-2018-champions-league-grp-g  # Champions League Grp. G | 6 match days
+16659 250 12 7352 ucl-2018-champions-league-grp-h  # Champions League Grp. H | 6 match days
+16651 250 12 7352 ucl-2018-champions-league-final-stage  # Champions League Final Stage | 17 match days
+15482 250 12 6842 ucl-2017-champions-league-grp-a  # Champions League Grp. A | 6 match days
+15483 250 12 6842 ucl-2017-champions-league-grp-b  # Champions League Grp. B | 6 match days
+15485 250 12 6842 ucl-2017-champions-league-grp-c  # Champions League Grp. C | 6 match days
+15484 250 12 6842 ucl-2017-champions-league-grp-d  # Champions League Grp. D | 6 match days
+15489 250 12 6842 ucl-2017-champions-league-grp-e  # Champions League Grp. E | 6 match days
+15487 250 12 6842 ucl-2017-champions-league-grp-f  # Champions League Grp. F | 6 match days
+15486 250 12 6842 ucl-2017-champions-league-grp-g  # Champions League Grp. G | 6 match days
+15488 250 12 6842 ucl-2017-champions-league-grp-h  # Champions League Grp. H | 6 match days
+15619 250 12 6842 ucl-2017-champions-league-final-stage  # Champions League Final Stage | 17 match days
+14167 250 12 6349 ucl-2016-champions-league-grp-a  # Champions League Grp. A | 6 match days
+14168 250 12 6349 ucl-2016-champions-league-grp-b  # Champions League Grp. B | 6 match days
+14169 250 12 6349 ucl-2016-champions-league-grp-c  # Champions League Grp. C | 7 match days
+14170 250 12 6349 ucl-2016-champions-league-grp-d  # Champions League Grp. D | 6 match days
+14171 250 12 6349 ucl-2016-champions-league-grp-e  # Champions League Grp. E | 6 match days
+14172 250 12 6349 ucl-2016-champions-league-grp-f  # Champions League Grp. F | 6 match days
+14174 250 12 6349 ucl-2016-champions-league-grp-g  # Champions League Grp. G | 6 match days
+14173 250 12 6349 ucl-2016-champions-league-grp-h  # Champions League Grp. H | 6 match days
+14361 250 12 6349 ucl-2016-champions-league-final-stage  # Champions League Final Stage | 17 match days
+12857 250 12 5848 ucl-2015-champions-league-grp-a  # Champions League grp. A | 6 match days
+12858 250 12 5848 ucl-2015-champions-league-grp-b  # Champions League grp. B | 6 match days
+12859 250 12 5848 ucl-2015-champions-league-grp-c  # Champions League grp. C | 6 match days
+12860 250 12 5848 ucl-2015-champions-league-grp-d  # Champions League grp. D | 6 match days
+12861 250 12 5848 ucl-2015-champions-league-grp-e  # Champions League grp. E | 6 match days
+12862 250 12 5848 ucl-2015-champions-league-grp-f  # Champions League grp. F | 6 match days
+12863 250 12 5848 ucl-2015-champions-league-grp-g  # Champions League grp. G | 6 match days
+12864 250 12 5848 ucl-2015-champions-league-grp-h  # Champions League grp. H | 6 match days
+13185 250 12 5848 ucl-2015-champions-league-final-stage  # Champions League Final Stage | 17 match days
+24798 250 30 10904 uel-2025-europa-league  # Europa League | 9 match days
+24799 250 30 10904 uel-2025-europa-league-final-stage  # Europa League Final Stage | 11 match days
+24084 250 30 10458 uel-2024-europa-league-final-stage  # Europa League Final Stage | 9 match days
+23665 250 30 10458 uel-2024-europa-league  # Europa League | 14 match days
+22687 250 30 9778 uel-2023-europa-league-final-stage  # Europa League Final Stage | 10 match days
+22510 250 30 9778 uel-2023-europa-league-grp-a  # Europa League Grp. A | 6 match days
+22512 250 30 9778 uel-2023-europa-league-grp-b  # Europa League Grp. B | 6 match days
+22511 250 30 9778 uel-2023-europa-league-grp-c  # Europa League Grp. C | 6 match days
+22513 250 30 9778 uel-2023-europa-league-grp-d  # Europa League Grp. D | 6 match days
+22514 250 30 9778 uel-2023-europa-league-grp-e  # Europa League Grp. E | 6 match days
+22517 250 30 9778 uel-2023-europa-league-grp-f  # Europa League Grp. F | 7 match days
+22515 250 30 9778 uel-2023-europa-league-grp-g  # Europa League Grp. G | 6 match days
+22516 250 30 9778 uel-2023-europa-league-grp-h  # Europa League Grp. H | 6 match days
+20979 250 30 9087 uel-2022-europa-league-final-stage  # Europa League Final Stage | 9 match days
+20971 250 30 9087 uel-2022-europa-league-grp-a  # Europa League Grp. A | 7 match days
+20972 250 30 9087 uel-2022-europa-league-grp-b  # Europa League Grp. B | 6 match days
+20978 250 30 9087 uel-2022-europa-league-grp-c  # Europa League Grp. C | 6 match days
+20973 250 30 9087 uel-2022-europa-league-grp-d  # Europa League Grp. D | 6 match days
+20974 250 30 9087 uel-2022-europa-league-grp-e  # Europa League Grp. E | 6 match days
+20977 250 30 9087 uel-2022-europa-league-grp-f  # Europa League Grp. F | 6 match days
+20976 250 30 9087 uel-2022-europa-league-grp-g  # Europa League Grp. G | 6 match days
+20975 250 30 9087 uel-2022-europa-league-grp-h  # Europa League Grp. H | 6 match days
+20266 250 30 8741 uel-2021-europa-league-final-stage  # Europa League Final Stage | 10 match days
+20106 250 30 8741 uel-2021-europa-league-grp-a  # Europa League Grp. A | 6 match days
+20108 250 30 8741 uel-2021-europa-league-grp-b  # Europa League Grp. B | 6 match days
+20113 250 30 8741 uel-2021-europa-league-grp-c  # Europa League Grp. C | 9 match days
+20107 250 30 8741 uel-2021-europa-league-grp-d  # Europa League Grp. D | 6 match days
+20110 250 30 8741 uel-2021-europa-league-grp-e  # Europa League Grp. E | 6 match days
+20109 250 30 8741 uel-2021-europa-league-grp-f  # Europa League Grp. F | 6 match days
+20111 250 30 8741 uel-2021-europa-league-grp-g  # Europa League Grp. G | 7 match days
+20112 250 30 8741 uel-2021-europa-league-grp-h  # Europa League Grp. H | 6 match days
+19164 250 30 8178 uel-2020-europa-league-final-stage  # Europa League Final Stage | 10 match days
+18981 250 30 8178 uel-2020-europa-league-grp-a  # Europa League Grp. A | 6 match days
+18982 250 30 8178 uel-2020-europa-league-grp-b  # Europa League Grp. B | 6 match days
+18983 250 30 8178 uel-2020-europa-league-grp-c  # Europa League Grp. C | 6 match days
+18984 250 30 8178 uel-2020-europa-league-grp-d  # Europa League Grp. D | 6 match days
+18985 250 30 8178 uel-2020-europa-league-grp-e  # Europa League Grp. E | 6 match days
+18986 250 30 8178 uel-2020-europa-league-grp-f  # Europa League Grp. F | 6 match days
+18987 250 30 8178 uel-2020-europa-league-grp-g  # Europa League Grp. G | 6 match days
+18988 250 30 8178 uel-2020-europa-league-grp-h  # Europa League Grp. H | 6 match days
+18989 250 30 8178 uel-2020-europa-league-grp-i  # Europa League Grp. I | 6 match days
+18990 250 30 8178 uel-2020-europa-league-grp-j  # Europa League Grp. J | 6 match days
+18991 250 30 8178 uel-2020-europa-league-grp-k  # Europa League Grp. K | 6 match days
+18992 250 30 8178 uel-2020-europa-league-grp-l  # Europa League Grp. L | 6 match days
+17956 250 30 7805 uel-2019-europa-league-grp-a  # Europa League Grp. A | 6 match days
+17957 250 30 7805 uel-2019-europa-league-grp-b  # Europa League Grp. B | 6 match days
+17958 250 30 7805 uel-2019-europa-league-grp-c  # Europa League Grp. C | 6 match days
+17959 250 30 7805 uel-2019-europa-league-grp-d  # Europa League Grp. D | 6 match days
+17960 250 30 7805 uel-2019-europa-league-grp-e  # Europa League Grp. E | 6 match days
+17961 250 30 7805 uel-2019-europa-league-grp-f  # Europa League Grp. F | 7 match days
+17962 250 30 7805 uel-2019-europa-league-grp-g  # Europa League Grp. G | 6 match days
+17963 250 30 7805 uel-2019-europa-league-grp-h  # Europa League Grp. H | 6 match days
+17964 250 30 7805 uel-2019-europa-league-grp-i  # Europa League Grp. I | 6 match days
+17965 250 30 7805 uel-2019-europa-league-grp-j  # Europa League Grp. J | 6 match days
+17966 250 30 7805 uel-2019-europa-league-grp-k  # Europa League Grp. K | 6 match days
+17967 250 30 7805 uel-2019-europa-league-grp-l  # Europa League Grp. L | 6 match days
+18066 250 30 7805 uel-2019-europa-league-final-stage  # Europa League Final Stage | 13 match days
+16677 250 30 7353 uel-2018-europa-league-grp-a  # Europa League Grp. A | 6 match days
+16678 250 30 7353 uel-2018-europa-league-grp-b  # Europa League Grp. B | 6 match days
+16679 250 30 7353 uel-2018-europa-league-grp-c  # Europa League Grp. C | 6 match days
+16680 250 30 7353 uel-2018-europa-league-grp-d  # Europa League Grp. D | 6 match days
+16681 250 30 7353 uel-2018-europa-league-grp-e  # Europa League Grp. E | 6 match days
+16683 250 30 7353 uel-2018-europa-league-grp-f  # Europa League Grp. F | 6 match days
+16682 250 30 7353 uel-2018-europa-league-grp-g  # Europa League Grp. G | 6 match days
+16684 250 30 7353 uel-2018-europa-league-grp-h  # Europa League Grp. H | 6 match days
+16685 250 30 7353 uel-2018-europa-league-grp-i  # Europa League Grp. I | 6 match days
+16687 250 30 7353 uel-2018-europa-league-grp-j  # Europa League Grp. J | 6 match days
+16686 250 30 7353 uel-2018-europa-league-grp-k  # Europa League Grp. K | 6 match days
+16688 250 30 7353 uel-2018-europa-league-grp-l  # Europa League Grp. L | 6 match days
+16786 250 30 7353 uel-2018-europa-league-final-stage  # Europa League Final Stage | 11 match days
+15490 250 30 6843 uel-2017-europa-league-grp-a  # Europa League Grp. A | 6 match days
+15491 250 30 6843 uel-2017-europa-league-grp-b  # Europa League Grp. B | 6 match days
+15492 250 30 6843 uel-2017-europa-league-grp-c  # Europa League Grp. C | 6 match days
+15493 250 30 6843 uel-2017-europa-league-grp-d  # Europa League Grp. D | 6 match days
+15494 250 30 6843 uel-2017-europa-league-grp-e  # Europa League Grp. E | 6 match days
+15495 250 30 6843 uel-2017-europa-league-grp-f  # Europa League Grp. F | 6 match days
+15498 250 30 6843 uel-2017-europa-league-grp-g  # Europa League Grp. G | 6 match days
+15496 250 30 6843 uel-2017-europa-league-grp-h  # Europa League Grp. H | 6 match days
+15497 250 30 6843 uel-2017-europa-league-grp-i  # Europa League Grp. I | 6 match days
+15501 250 30 6843 uel-2017-europa-league-grp-j  # Europa League Grp. J | 6 match days
+15500 250 30 6843 uel-2017-europa-league-grp-k  # Europa League Grp. K | 6 match days
+15499 250 30 6843 uel-2017-europa-league-grp-l  # Europa League Grp. L | 6 match days
+15617 250 30 6843 uel-2017-europa-league-final-stage  # Europa League Final Stage | 11 match days
+14186 250 30 6275 uel-2016-europa-league-grp-a  # Europa League Grp. A | 6 match days
+14187 250 30 6275 uel-2016-europa-league-grp-b  # Europa League Grp. B | 6 match days
+14184 250 30 6275 uel-2016-europa-league-grp-c  # Europa League Grp. C | 6 match days
+14188 250 30 6275 uel-2016-europa-league-grp-d  # Europa League Grp. D | 6 match days
+14183 250 30 6275 uel-2016-europa-league-grp-e  # Europa League Grp. E | 6 match days
+14182 250 30 6275 uel-2016-europa-league-grp-f  # Europa League Grp. F | 7 match days
+14185 250 30 6275 uel-2016-europa-league-grp-g  # Europa League Grp. G | 6 match days
+14181 250 30 6275 uel-2016-europa-league-grp-h  # Europa League Grp. H | 6 match days
+14180 250 30 6275 uel-2016-europa-league-grp-i  # Europa League Grp. I | 6 match days
+14179 250 30 6275 uel-2016-europa-league-grp-j  # Europa League Grp. J | 6 match days
+14178 250 30 6275 uel-2016-europa-league-grp-k  # Europa League Grp. K | 6 match days
+14177 250 30 6275 uel-2016-europa-league-grp-l  # Europa League Grp. L | 6 match days
+14368 250 30 6275 uel-2016-europa-league-final-stage  # Europa League Final Stage | 11 match days
+12869 250 30 5849 uel-2015-europa-league-grp-a  # Europa League Grp. A | 6 match days
+12870 250 30 5849 uel-2015-europa-league-grp-b  # Europa League Grp. B | 6 match days
+12876 250 30 5849 uel-2015-europa-league-grp-c  # Europa League Grp. C | 6 match days
+12871 250 30 5849 uel-2015-europa-league-grp-d  # Europa League Grp. D | 6 match days
+12872 250 30 5849 uel-2015-europa-league-grp-e  # Europa League Grp. E | 6 match days
+12873 250 30 5849 uel-2015-europa-league-grp-f  # Europa League Grp. F | 6 match days
+12875 250 30 5849 uel-2015-europa-league-grp-g  # Europa League Grp. G | 6 match days
+12874 250 30 5849 uel-2015-europa-league-grp-h  # Europa League Grp. H | 6 match days
+12879 250 30 5849 uel-2015-europa-league-grp-i  # Europa League Grp. I | 6 match days
+12877 250 30 5849 uel-2015-europa-league-grp-j  # Europa League Grp. J | 6 match days
+12880 250 30 5849 uel-2015-europa-league-grp-k  # Europa League Grp. K | 6 match days
+12878 250 30 5849 uel-2015-europa-league-grp-l  # Europa League Grp. L | 6 match days
+13186 250 30 5849 uel-2015-europa-league-final-stages  # Europa League Final Stages | 11 match days
+# 23157 247 124 9299 euro-2024-euro-grp-stages  # EURO Grp. Stages | 13 match days | aggregate umbrella over the groups, skipped
+21399 247 124 9299 euro-2024-euro-grp-a  # EURO Grp. A | 4 match days
+21400 247 124 9299 euro-2024-euro-grp-b  # EURO Grp. B | 4 match days
+21403 247 124 9299 euro-2024-euro-grp-c  # EURO Grp. C | 3 match days
+21401 247 124 9299 euro-2024-euro-grp-d  # EURO Grp. D | 4 match days
+21402 247 124 9299 euro-2024-euro-grp-e  # EURO Grp. E | 4 match days
+21404 247 124 9299 euro-2024-euro-grp-f  # EURO Grp. F | 3 match days
+21415 247 124 9299 euro-2024-euro-final-stage  # EURO Final Stage | 9 match days
+16306 247 124 7329 euro-2020-euro-final-stage  # EURO Final Stage | 9 match days
+16297 247 124 7329 euro-2020-euro-grp-a  # EURO Grp. A | 4 match days
+16298 247 124 7329 euro-2020-euro-grp-b  # EURO Grp. B | 4 match days
+16299 247 124 7329 euro-2020-euro-grp-c  # EURO Grp. C | 3 match days
+16301 247 124 7329 euro-2020-euro-grp-d  # EURO Grp. D | 4 match days
+16300 247 124 7329 euro-2020-euro-grp-e  # EURO Grp. E | 4 match days
+16302 247 124 7329 euro-2020-euro-grp-f  # EURO Grp. F | 3 match days
+8987 247 124 4246 euro-2016-euro-grp-a  # EURO Grp. A | 4 match days
+8988 247 124 4246 euro-2016-euro-grp-b  # EURO Grp. B | 4 match days
+8989 247 124 4246 euro-2016-euro-grp-c  # EURO Grp. C | 3 match days
+8990 247 124 4246 euro-2016-euro-grp-d  # EURO Grp. D | 4 match days
+8991 247 124 4246 euro-2016-euro-grp-e  # EURO Grp. E | 4 match days
+8992 247 124 4246 euro-2016-euro-grp-f  # EURO Grp. F | 3 match days
+8994 247 124 4246 euro-2016-euro-1-8-finals  # EURO 1/8 Finals | 3 match days
+8993 247 124 4246 euro-2016-euro-quarter-finals  # EURO Quarter Finals | 4 match days
+8995 247 124 4246 euro-2016-euro-semi-finals  # EURO Semi Finals | 2 match days
+8996 247 124 4246 euro-2016-euro-final  # EURO Final | 1 match days
+18649 247 36 8213 wc-2022-world-cup-grp-a  # World Cup Grp. A | 4 match days
+18650 247 36 8213 wc-2022-world-cup-grp-b  # World Cup Grp. B | 3 match days
+18651 247 36 8213 wc-2022-world-cup-grp-c  # World Cup Grp. C | 3 match days
+18652 247 36 8213 wc-2022-world-cup-grp-d  # World Cup Grp. D | 3 match days
+18653 247 36 8213 wc-2022-world-cup-grp-e  # World Cup Grp. E | 3 match days
+18656 247 36 8213 wc-2022-world-cup-grp-f  # World Cup Grp. F | 3 match days
+18655 247 36 8213 wc-2022-world-cup-grp-g  # World Cup Grp. G | 3 match days
+18654 247 36 8213 wc-2022-world-cup-grp-h  # World Cup Grp. H | 3 match days
+18657 247 36 8213 wc-2022-world-cup-final-stage  # World Cup Final Stage | 10 match days
+12751 247 36 5967 wc-2018-world-cup-grp-a  # World Cup Grp. A | 5 match days
+12752 247 36 5967 wc-2018-world-cup-grp-b  # World Cup Grp. B | 3 match days
+12753 247 36 5967 wc-2018-world-cup-grp-c  # World Cup Grp. C | 3 match days
+12754 247 36 5967 wc-2018-world-cup-grp-d  # World Cup Grp. D | 4 match days
+12755 247 36 5967 wc-2018-world-cup-grp-e  # World Cup Grp. E | 3 match days
+12756 247 36 5967 wc-2018-world-cup-grp-f  # World Cup Grp. F | 4 match days
+12757 247 36 5967 wc-2018-world-cup-grp-g  # World Cup Grp. G | 4 match days
+12758 247 36 5967 wc-2018-world-cup-grp-h  # World Cup Grp. H | 3 match days
+12759 247 36 5967 wc-2018-world-cup-1-8-finals  # World Cup 1/8 Finals | 4 match days
+12760 247 36 5967 wc-2018-world-cup-quarter-finals  # World Cup Quarter Finals | 2 match days
+12761 247 36 5967 wc-2018-world-cup-semi-finals  # World Cup Semi Finals | 2 match days
+12762 247 36 5967 wc-2018-world-cup-bronze-match  # World Cup Bronze Match | 1 match days
+12763 247 36 5967 wc-2018-world-cup-final  # World Cup Final | 1 match days
+23839 247 683 9980 unl-a-2024-uefa-nations-league-a-champi  # UEFA Nations League A Championship Playoff | 5 match days
+22905 247 683 9980 unl-a-2024-uefa-nations-league-a-grp-1  # UEFA Nations League A Grp. 1 | 6 match days
+22906 247 683 9980 unl-a-2024-uefa-nations-league-a-grp-2  # UEFA Nations League A Grp. 2 | 6 match days
+22907 247 683 9980 unl-a-2024-uefa-nations-league-a-grp-3  # UEFA Nations League A Grp. 3 | 6 match days
+22908 247 683 9980 unl-a-2024-uefa-nations-league-a-grp-4  # UEFA Nations League A Grp. 4 | 6 match days
+20389 247 683 8869 unl-a-2022-uefa-nations-league-a-grp-1  # UEFA Nations League A Grp. 1 | 6 match days
+20390 247 683 8869 unl-a-2022-uefa-nations-league-a-grp-2  # UEFA Nations League A Grp. 2 | 6 match days
+20391 247 683 8869 unl-a-2022-uefa-nations-league-a-grp-3  # UEFA Nations League A Grp. 3 | 6 match days
+20392 247 683 8869 unl-a-2022-uefa-nations-league-a-grp-4  # UEFA Nations League A Grp. 4 | 7 match days
+21378 247 683 8869 unl-a-2022-uefa-nations-league-a-champi  # UEFA Nations League A Championship Playoff | 3 match days
+18457 247 683 8154 unl-a-2020-uefa-nations-league-a-grp-1  # UEFA Nations League A Grp. 1 | 6 match days
+18458 247 683 8154 unl-a-2020-uefa-nations-league-a-grp-2  # UEFA Nations League A Grp. 2 | 6 match days
+18460 247 683 8154 unl-a-2020-uefa-nations-league-a-grp-3  # UEFA Nations League A Grp. 3 | 6 match days
+18459 247 683 8154 unl-a-2020-uefa-nations-league-a-grp-4  # UEFA Nations League A Grp. 4 | 6 match days
+19105 247 683 8154 unl-a-2020-uefa-nations-league-a-champi  # UEFA Nations League A Championship Playoff | 3 match days
+15939 247 683 7213 unl-a-2018-uefa-nations-league-a-grp-1  # UEFA Nations League A Grp. 1 | 6 match days
+15940 247 683 7213 unl-a-2018-uefa-nations-league-a-grp-2  # UEFA Nations League A Grp. 2 | 6 match days
+15941 247 683 7213 unl-a-2018-uefa-nations-league-a-grp-3  # UEFA Nations League A Grp. 3 | 6 match days
+15942 247 683 7213 unl-a-2018-uefa-nations-league-a-grp-4  # UEFA Nations League A Grp. 4 | 6 match days
+16804 247 683 7213 unl-a-2018-uefa-nations-league-a-champi  # UEFA Nations League A Championship Playoff | 3 match days
+22909 247 684 9981 unl-b-2024-uefa-nations-league-b-grp-1  # UEFA Nations League B Grp. 1 | 6 match days
+22910 247 684 9981 unl-b-2024-uefa-nations-league-b-grp-2  # UEFA Nations League B Grp. 2 | 6 match days
+22911 247 684 9981 unl-b-2024-uefa-nations-league-b-grp-3  # UEFA Nations League B Grp. 3 | 6 match days
+22912 247 684 9981 unl-b-2024-uefa-nations-league-b-grp-4  # UEFA Nations League B Grp. 4 | 6 match days
+20400 247 684 8873 unl-b-2022-uefa-nations-league-b-grp-1  # UEFA Nations League B Grp. 1 | 7 match days
+20401 247 684 8873 unl-b-2022-uefa-nations-league-b-grp-2  # UEFA Nations League B Grp. 2 | 6 match days
+20402 247 684 8873 unl-b-2022-uefa-nations-league-b-grp-3  # UEFA Nations League B Grp. 3 | 6 match days
+20399 247 684 8873 unl-b-2022-uefa-nations-league-b-grp-4  # UEFA Nations League B Grp. 4 | 6 match days
+18461 247 684 8155 unl-b-2020-uefa-nations-league-b-grp-1  # UEFA Nations League B Grp. 1 | 6 match days
+18462 247 684 8155 unl-b-2020-uefa-nations-league-b-grp-2  # UEFA Nations League B Grp. 2 | 6 match days
+18463 247 684 8155 unl-b-2020-uefa-nations-league-b-grp-3  # UEFA Nations League B Grp. 3 | 6 match days
+18464 247 684 8155 unl-b-2020-uefa-nations-league-b-grp-4  # UEFA Nations League B Grp. 4 | 6 match days
+15943 247 684 7214 unl-b-2018-uefa-nations-league-b-grp-1  # UEFA Nations League B Grp. 1 | 6 match days
+15944 247 684 7214 unl-b-2018-uefa-nations-league-b-grp-2  # UEFA Nations League B Grp. 2 | 6 match days
+15945 247 684 7214 unl-b-2018-uefa-nations-league-b-grp-3  # UEFA Nations League B Grp. 3 | 6 match days
+15946 247 684 7214 unl-b-2018-uefa-nations-league-b-grp-4  # UEFA Nations League B Grp. 4 | 6 match days
+22914 247 685 9982 unl-c-2024-uefa-nations-league-c-grp-1  # UEFA Nations League C Grp. 1 | 6 match days
+22913 247 685 9982 unl-c-2024-uefa-nations-league-c-grp-2  # UEFA Nations League C Grp. 2 | 6 match days
+22915 247 685 9982 unl-c-2024-uefa-nations-league-c-grp-3  # UEFA Nations League C Grp. 3 | 6 match days
+22916 247 685 9982 unl-c-2024-uefa-nations-league-c-grp-4  # UEFA Nations League C Grp. 4 | 6 match days
+20395 247 685 8872 unl-c-2022-uefa-nations-league-c-grp-1  # UEFA Nations League C Grp. 1 | 6 match days
+20398 247 685 8872 unl-c-2022-uefa-nations-league-c-grp-2  # UEFA Nations League C Grp. 2 | 6 match days
+20397 247 685 8872 unl-c-2022-uefa-nations-league-c-grp-3  # UEFA Nations League C Grp. 3 | 6 match days
+20403 247 685 8872 unl-c-2022-uefa-nations-league-c-grp-4  # UEFA Nations League C Grp. 4 | 6 match days
+# 21377 247 685 8872 unl-c-2022  # UEFA Nations League C Relegation Playoff | opta=False
+18466 247 685 8156 unl-c-2020-uefa-nations-league-c-grp-1  # UEFA Nations League C Grp. 1 | 6 match days
+18467 247 685 8156 unl-c-2020-uefa-nations-league-c-grp-2  # UEFA Nations League C Grp. 2 | 6 match days
+18469 247 685 8156 unl-c-2020-uefa-nations-league-c-grp-3  # UEFA Nations League C Grp. 3 | 6 match days
+18468 247 685 8156 unl-c-2020-uefa-nations-league-c-grp-4  # UEFA Nations League C Grp. 4 | 6 match days
+19111 247 685 8156 unl-c-2020-uefa-nations-league-c-relega  # UEFA Nations League C Relegation Playoff | 2 match days
+15947 247 685 7215 unl-c-2018-uefa-nations-league-c-grp-1  # UEFA Nations League C Grp. 1 | 6 match days
+15948 247 685 7215 unl-c-2018-uefa-nations-league-c-grp-2  # UEFA Nations League C Grp. 2 | 6 match days
+15949 247 685 7215 unl-c-2018-uefa-nations-league-c-grp-3  # UEFA Nations League C Grp. 3 | 6 match days
+15950 247 685 7215 unl-c-2018-uefa-nations-league-c-grp-4  # UEFA Nations League C Grp. 4 | 6 match days
+22917 247 686 9983 unl-d-2024-uefa-nations-league-d-grp-1  # UEFA Nations League D Grp. 1 | 6 match days
+22918 247 686 9983 unl-d-2024-uefa-nations-league-d-grp-2  # UEFA Nations League D Grp. 2 | 6 match days
+20394 247 686 8871 unl-d-2022-uefa-nations-league-d-grp-1  # UEFA Nations League D Grp. 1 | 6 match days
+20396 247 686 8871 unl-d-2022-uefa-nations-league-d-grp-2  # UEFA Nations League D Grp. 2 | 6 match days
+18470 247 686 8157 unl-d-2020-uefa-nations-league-d-grp-1  # UEFA Nations League D Grp. 1 | 6 match days
+18471 247 686 8157 unl-d-2020-uefa-nations-league-d-grp-2  # UEFA Nations League D Grp. 2 | 6 match days
+15951 247 686 7216 unl-d-2018-uefa-nations-league-d-grp-1  # UEFA Nations League D Grp. 1 | 7 match days
+15953 247 686 7216 unl-d-2018-uefa-nations-league-d-grp-2  # UEFA Nations League D Grp. 2 | 6 match days
+15954 247 686 7216 unl-d-2018-uefa-nations-league-d-grp-3  # UEFA Nations League D Grp. 3 | 6 match days
+15955 247 686 7216 unl-d-2018-uefa-nations-league-d-grp-4  # UEFA Nations League D Grp. 4 | 6 match days
+# 25042 247 104 10508 afcon-2025-afcon-grp-stages  # AFCON Grp. Stages | 10 match days | aggregate umbrella over the groups, skipped
+23785 247 104 10508 afcon-2025-africa-cup-of-nations-grp-a  # Africa Cup of Nations Grp. A | 4 match days
+23786 247 104 10508 afcon-2025-africa-cup-of-nations-grp-b  # Africa Cup of Nations Grp. B | 3 match days
+23787 247 104 10508 afcon-2025-africa-cup-of-nations-grp-c  # Africa Cup of Nations Grp. C | 3 match days
+23788 247 104 10508 afcon-2025-africa-cup-of-nations-grp-d  # Africa Cup of Nations Grp. D | 3 match days
+23789 247 104 10508 afcon-2025-africa-cup-of-nations-grp-e  # Africa Cup of Nations Grp. E | 3 match days
+23790 247 104 10508 afcon-2025-africa-cup-of-nations-grp-f  # Africa Cup of Nations Grp. F | 3 match days
+23791 247 104 10508 afcon-2025-africa-cup-of-nations-final-  # Africa Cup of Nations Final Stage | 9 match days
+22637 247 104 9869 afcon-2023-africa-cup-of-nations-grp-a  # Africa Cup of Nations Grp. A | 4 match days
+22638 247 104 9869 afcon-2023-africa-cup-of-nations-grp-b  # Africa Cup of Nations Grp. B | 4 match days
+22640 247 104 9869 afcon-2023-africa-cup-of-nations-grp-c  # Africa Cup of Nations Grp. C | 3 match days
+22639 247 104 9869 afcon-2023-africa-cup-of-nations-grp-d  # Africa Cup of Nations Grp. D | 4 match days
+22641 247 104 9869 afcon-2023-africa-cup-of-nations-grp-e  # Africa Cup of Nations Grp. E | 4 match days
+22642 247 104 9869 afcon-2023-africa-cup-of-nations-grp-f  # Africa Cup of Nations Grp. F | 3 match days
+22672 247 104 9869 afcon-2023-africa-cup-of-nations-final-  # Africa Cup of Nations Final Stage | 9 match days
+20076 247 104 8778 afcon-2021-africa-cup-of-nations-grp-a  # Africa Cup of Nations Grp. A | 3 match days
+20077 247 104 8778 afcon-2021-africa-cup-of-nations-grp-b  # Africa Cup of Nations Grp. B | 3 match days
+20081 247 104 8778 afcon-2021-africa-cup-of-nations-grp-c  # Africa Cup of Nations Grp. C | 3 match days
+20078 247 104 8778 afcon-2021-africa-cup-of-nations-grp-d  # Africa Cup of Nations Grp. D | 3 match days
+20079 247 104 8778 afcon-2021-africa-cup-of-nations-grp-e  # Africa Cup of Nations Grp. E | 4 match days
+20080 247 104 8778 afcon-2021-africa-cup-of-nations-grp-f  # Africa Cup of Nations Grp. F | 3 match days
+20082 247 104 8778 afcon-2021-africa-cup-of-nations-final-  # Africa Cup of Nations Final Stage | 10 match days
+17331 247 104 7707 afcon-2019-africa-cup-of-nations-grp-a  # Africa Cup of Nations Grp. A | 4 match days
+17332 247 104 7707 afcon-2019-africa-cup-of-nations-grp-b  # Africa Cup of Nations Grp. B | 4 match days
+17333 247 104 7707 afcon-2019-africa-cup-of-nations-grp-c  # Africa Cup of Nations Grp. C | 3 match days
+17334 247 104 7707 afcon-2019-africa-cup-of-nations-grp-d  # Africa Cup of Nations Grp. D | 4 match days
+17335 247 104 7707 afcon-2019-africa-cup-of-nations-grp-e  # Africa Cup of Nations Grp. E | 4 match days
+17336 247 104 7707 afcon-2019-africa-cup-of-nations-grp-f  # Africa Cup of Nations Grp. F | 3 match days
+17347 247 104 7707 afcon-2019-africa-cup-of-nations-1-8-fi  # Africa Cup of Nations 1/8 Finals | 4 match days
+17348 247 104 7707 afcon-2019-africa-cup-of-nations-quarte  # Africa Cup of Nations Quarter Finals | 2 match days
+17349 247 104 7707 afcon-2019-africa-cup-of-nations-semi-f  # Africa Cup of Nations Semi Finals | 1 match days
+17350 247 104 7707 afcon-2019-africa-cup-of-nations-bronze  # Africa Cup of Nations Bronze Match | 1 match days
+17351 247 104 7707 afcon-2019-africa-cup-of-nations-final  # Africa Cup of Nations Final | 1 match days
+# 14268 247 104 6557 afcon-2017  # Africa Cup of Nations Grp. A | opta=False
+# 14269 247 104 6557 afcon-2017  # Africa Cup of Nations Grp. B | opta=False
+# 14270 247 104 6557 afcon-2017  # Africa Cup of Nations Grp. C | opta=False
+# 14271 247 104 6557 afcon-2017  # Africa Cup of Nations Grp. D | opta=False
+# 14272 247 104 6557 afcon-2017  # Africa Cup of Nations Quarter Finals | opta=False
+# 14273 247 104 6557 afcon-2017  # Africa Cup of Nations Semi Finals | opta=False
+# 14274 247 104 6557 afcon-2017  # Africa Cup of Nations Bronze Match | opta=False
+# 14275 247 104 6557 afcon-2017  # Africa Cup of Nations Final | opta=False
+11736 247 104 5578 afcon-2015-africa-cup-of-nations-grp-a  # Africa Cup of Nations Grp. A | 3 match days
+11750 247 104 5578 afcon-2015-africa-cup-of-nations-grp-b  # Africa Cup of Nations Grp. B | 3 match days
+11751 247 104 5578 afcon-2015-africa-cup-of-nations-grp-c  # Africa Cup of Nations Grp. C | 3 match days
+11752 247 104 5578 afcon-2015-africa-cup-of-nations-grp-d  # Africa Cup of Nations Grp. D | 3 match days
+11886 247 104 5578 afcon-2015-africa-cup-of-nations-quarte  # Africa Cup of Nations quarter finals | 2 match days
+11887 247 104 5578 afcon-2015-africa-cup-of-nations-semi-f  # Africa Cup of Nations semi finals | 2 match days
+11888 247 104 5578 afcon-2015-africa-cup-of-nations-bronze  # Africa Cup of Nations bronze match | 1 match days
+11889 247 104 5578 afcon-2015-africa-cup-of-nations-final  # Africa Cup of Nations final | 1 match days
+# 23386 247 94 9910 copa-2024-copa-america-grp-stages  # Copa America Grp. Stages | 13 match days | aggregate umbrella over the groups, skipped
+22767 247 94 9910 copa-2024-copa-america-grp-a  # Copa America Grp. A | 5 match days
+22768 247 94 9910 copa-2024-copa-america-grp-b  # Copa America Grp. B | 5 match days
+22769 247 94 9910 copa-2024-copa-america-grp-c  # Copa America Grp. C | 5 match days
+22770 247 94 9910 copa-2024-copa-america-grp-d  # Copa America Grp. D | 5 match days
+22868 247 94 9910 copa-2024-copa-america  # Copa America | 7 match days
+# 18130 247 94 8171 copa-2021  # Copa America Zone South | opta=False
+# 18131 247 94 8171 copa-2021  # Copa America Zone North | opta=False
+# 18164 247 94 8171 copa-2021  # Copa America | opta=False
+17102 247 94 7656 copa-2019-copa-america-grp-a  # Copa America Grp. A | 4 match days
+17103 247 94 7656 copa-2019-copa-america-grp-b  # Copa America Grp. B | 5 match days
+17104 247 94 7656 copa-2019-copa-america-grp-c  # Copa America Grp. C | 5 match days
+17105 247 94 7656 copa-2019-copa-america  # Copa America | 6 match days
+# 13265 247 94 6135 copa-2016  # Copa America Centenario Qualification | opta=False
+# 13266 247 94 6135 copa-2016  # Copa America Centenario Grp. A | opta=False
+# 13267 247 94 6135 copa-2016  # Copa America Centenario Grp. B | opta=False
+# 13268 247 94 6135 copa-2016  # Copa America Centenario Grp. C | opta=False
+# 13269 247 94 6135 copa-2016  # Copa America Centenario Grp. D | opta=False
+# 13272 247 94 6135 copa-2016  # Copa America | opta=False
+11703 247 94 5572 copa-2015-copa-america-grp-a  # Copa America Grp. A | 6 match days
+11704 247 94 5572 copa-2015-copa-america-grp-b  # Copa America Grp. B | 4 match days
+11705 247 94 5572 copa-2015-copa-america-grp-c  # Copa America Grp. C | 4 match days
+11706 247 94 5572 copa-2015-copa-america  # Copa America | 6 match days
+# 24388 247 67 10539 cwc-2025-club-world-cup-grp-stages  # Club World Cup Grp. Stages | 13 match days | aggregate umbrella over the groups, skipped
+23861 247 67 10539 cwc-2025-fifa-club-world-cup-grp-a  # FIFA Club World Cup Grp. A | 3 match days
+23862 247 67 10539 cwc-2025-fifa-club-world-cup-grp-b  # FIFA Club World Cup Grp. B | 5 match days
+23863 247 67 10539 cwc-2025-fifa-club-world-cup-grp-c  # FIFA Club World Cup Grp. C | 5 match days
+23864 247 67 10539 cwc-2025-fifa-club-world-cup-grp-d  # FIFA Club World Cup Grp. D | 5 match days
+23865 247 67 10539 cwc-2025-fifa-club-world-cup-grp-e  # FIFA Club World Cup Grp. E | 5 match days
+23866 247 67 10539 cwc-2025-fifa-club-world-cup-grp-f  # FIFA Club World Cup Grp. F | 4 match days
+23867 247 67 10539 cwc-2025-fifa-club-world-cup-grp-g  # FIFA Club World Cup Grp. G | 5 match days
+23868 247 67 10539 cwc-2025-fifa-club-world-cup-grp-h  # FIFA Club World Cup Grp. H | 3 match days
+23869 247 67 10539 cwc-2025-fifa-club-world-cup-final-st  # FIFA Club World Cup Final Stage | 10 match days
+# 22330 247 67 9763 cwc-2023  # (single) | opta=False
+# 21666 247 67 9389 cwc-2022  # (single) | opta=False
+# 20307 247 67 8852 cwc-2021  # (single) | opta=False
+# 19132 247 67 8415 cwc-2020  # (single) | opta=False
+# 17850 247 67 7937 cwc-2019  # (single) | opta=False
+# 16505 247 67 7453 cwc-2018  # (single) | opta=False
+# 15555 247 67 7097 cwc-2017  # (single) | opta=False
+# 14229 247 67 6537 cwc-2016  # (single) | opta=False
+# 13068 247 67 6094 cwc-2015  # (single) | opta=False

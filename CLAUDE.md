@@ -702,3 +702,42 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    Sizes: ≈ 1.45 MB and 5.4 s per match (34 min per 380). Build each list with
    `list_stages.py`, and for the multi-stage competitions expect one
    sub-folder per group stage.
+
+## In-flight run (23 Sep 2026, 20:36) — read this first if resuming
+
+A 393-run batch (League One / League Two 2019/20–2025/26, Champions League and
+Europa League 2015/16–2025/26, Euros, World Cups, Nations League A–D, AFCON,
+Copa América, Club World Cup 2025; `batches/eng34-euro-intl.txt`) was started
+at 20:00 and **stopped deliberately at 20:36** for a model switch, 36 min into
+its first run. **Nothing is running on the server.** No data was lost: the
+stopped run (League One 2025/26, stage 24581) has 402 of 552 match centres on
+disk and the last files were checked for truncation (none); its partial stderr
+log is `batches/eng34-euro-intl-partial-run-league1-2025.log`.
+
+**To resume** (from the project dir, home server, one process only):
+```
+nohup ./run_batch.sh batches/eng34-euro-intl-resume.txt > batches/eng34-euro-intl-resume.log 2>&1 &
+BP=$(pgrep -of "^/bin/bash ./run_batch.sh batches/eng34-euro-intl-resume.txt")
+nohup ./verify_batch.sh batches/eng34-euro-intl-resume.log $BP > batches/eng34-euro-intl-resume-verify.log 2>&1 &
+```
+`batches/eng34-euro-intl-resume.txt` is the original list cut at the
+in-progress run (all 393 lines, League One 2025/26 first — `dump-stage` skips
+the 402 matches already on disk and fetches the remaining 150). Then watch
+`batches/eng34-euro-intl-resume-verify.log` for `BAD`, and the batch log for a
+non-zero `exit=` or the final `done cwc-2025-fifa-club-world-cup-final-st`.
+Expect ~23 h. The four "Grp. Stages" lines in the list are commented out on
+purpose (aggregate umbrellas that would duplicate every group match).
+
+**Wrap-up when done** (same as the previous batches, see "Runs so far"): move
+each `run-<label>.log` into its season/stage folder as `run.log` (the folder
+is wherever `meta.json` has that stageId: `data/gb-eng/league-one|league-two/`,
+`data/ceu/champions-league|europa-league/<season>/<stage>/`,
+`data/cint/<tournament>/<year>/<stage>/`); re-run any `BAD` line's
+`dump-stage` command from the list (resumable); `python3 check_dump.py data`
+must be all OK (212 folders before this batch, ~605 after); add the rows to
+"Runs so far" (a per-run row is overkill for ~400 tiny stages — one row per
+competition-season with the stage count is fine); update the "Corpus so far"
+totals and strike the competitions in the candidates table; commit and push.
+Expected quirks: many stages have 1–6 matches; cup ties list `ETScore`/`PKScore`;
+Euro 2020 was played in 2021; the World Cup, AFCON and Copa dropdowns include
+non-Opta editions that were left out of the list.
