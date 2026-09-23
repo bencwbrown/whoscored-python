@@ -703,30 +703,63 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    `list_stages.py`, and for the multi-stage competitions expect one
    sub-folder per group stage.
 
-## In-flight run (23 Sep 2026, 20:36) — read this first if resuming
+## In-flight run (resumed 23 Sep 2026, 21:11) — read this first
 
 A 393-run batch (League One / League Two 2019/20–2025/26, Champions League and
 Europa League 2015/16–2025/26, Euros, World Cups, Nations League A–D, AFCON,
 Copa América, Club World Cup 2025; `batches/eng34-euro-intl.txt`) was started
-at 20:00 and **stopped deliberately at 20:36** for a model switch, 36 min into
-its first run. **Nothing is running on the server.** No data was lost: the
-stopped run (League One 2025/26, stage 24581) has 402 of 552 match centres on
-disk and the last files were checked for truncation (none); its partial stderr
-log is `batches/eng34-euro-intl-partial-run-league1-2025.log`.
+at 20:00, stopped deliberately at 20:36 for a model switch (League One 2025/26
+at 402 of 552 match centres, no truncated files; partial stderr log
+`batches/eng34-euro-intl-partial-run-league1-2025.log`), and **resumed at
+21:11 from `batches/eng34-euro-intl-resume.txt`** (the same 393 lines, League
+One 2025/26 first). The resumed run skipped the files already on disk, filled
+the one player-file pair the stop had cut off, and carried on. **It is running
+now: do not start another dump from this IP until it has finished.**
 
-**To resume** (from the project dir, home server, one process only):
+It runs as two systemd user units instead of under nohup, so it survives
+logout (`Linger=yes`) and a Claude Code session restart (the FotMob project
+on this server recorded nohup jobs dying when the session that started them
+restarted):
+
+| unit | runs | log |
+|---|---|---|
+| `whoscored-eng34-resume` | `/bin/bash ./run_batch.sh batches/eng34-euro-intl-resume.txt` | `batches/eng34-euro-intl-resume.log` |
+| `whoscored-eng34-resume-verify` | `/bin/bash ./verify_batch.sh batches/eng34-euro-intl-resume.log <batch MainPID>` | `batches/eng34-euro-intl-resume-verify.log` |
+
+Started from the project dir with
 ```
-nohup ./run_batch.sh batches/eng34-euro-intl-resume.txt > batches/eng34-euro-intl-resume.log 2>&1 &
-BP=$(pgrep -of "^/bin/bash ./run_batch.sh batches/eng34-euro-intl-resume.txt")
-nohup ./verify_batch.sh batches/eng34-euro-intl-resume.log $BP > batches/eng34-euro-intl-resume-verify.log 2>&1 &
+P=/home/benjamin/.pyenv/versions/3.14.5/bin:/usr/local/bin:/usr/bin:/bin
+systemd-run --user --unit=whoscored-eng34-resume --collect -p WorkingDirectory=$PWD -E PATH=$P \
+  -p StandardOutput=append:$PWD/batches/eng34-euro-intl-resume.log \
+  -p StandardError=append:$PWD/batches/eng34-euro-intl-resume.log \
+  /bin/bash ./run_batch.sh batches/eng34-euro-intl-resume.txt
+BP=$(systemctl --user show -p MainPID --value whoscored-eng34-resume)
+systemd-run --user --unit=whoscored-eng34-resume-verify --collect -p WorkingDirectory=$PWD -E PATH=$P \
+  -p StandardOutput=append:$PWD/batches/eng34-euro-intl-resume-verify.log \
+  -p StandardError=append:$PWD/batches/eng34-euro-intl-resume-verify.log \
+  /bin/bash ./verify_batch.sh batches/eng34-euro-intl-resume.log $BP
 ```
-`batches/eng34-euro-intl-resume.txt` is the original list cut at the
-in-progress run (all 393 lines, League One 2025/26 first — `dump-stage` skips
-the 402 matches already on disk and fetches the remaining 150). Then watch
-`batches/eng34-euro-intl-resume-verify.log` for `BAD`, and the batch log for a
-non-zero `exit=` or the final `done cwc-2025-fifa-club-world-cup-final-st`.
-Expect ~23 h. The four "Grp. Stages" lines in the list are commented out on
-purpose (aggregate umbrellas that would duplicate every group match).
+**The `PATH` pin matters.** A user unit's default `PATH` resolves `python3`
+to Debian's `/usr/bin/python3`, which has no `curl_cffi`; the pyenv 3.14.5
+interpreter has `curl_cffi` 0.16.3. Every run log's first line should read
+`DEBUG transport: curl_cffi`.
+
+Status: `systemctl --user is-active whoscored-eng34-resume`. Because of
+`--collect` the unit vanishes when it ends, so `inactive` means finished *or*
+dead; the batch log's last line tells which. Stop with `systemctl --user stop
+whoscored-eng34-resume`; to resume after a stop, cut the list at the
+in-progress line as was done for the resume list (`dump-stage` skips files on
+disk). The verifier does not exit on its own after the final run (it blocks in
+`tail -F`): stop it with `systemctl --user stop whoscored-eng34-resume-verify`
+once the last `check_dump` line is in its log.
+
+Watch `batches/eng34-euro-intl-resume-verify.log` for `BAD`, and the batch log
+for a non-zero `exit=` or the final `done cwc-2025-fifa-club-world-cup-final-st`.
+Inside a run, progress is only visible as file counts
+(`ls <season dir>/matches | grep -c _matchcentre`); run logs stay at one line
+until the closing summary. Expect about 22 h more, i.e. early evening on
+24 Sep. The four "Grp. Stages" lines in the list are commented out on purpose
+(aggregate umbrellas that would duplicate every group match).
 
 **Wrap-up when done** (same as the previous batches, see "Runs so far"): move
 each `run-<label>.log` into its season/stage folder as `run.log` (the folder
