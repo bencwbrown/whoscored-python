@@ -56,9 +56,14 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   events, 18 GB, 18 backoffs, 0 errors, no re-runs.
 * **Plus (22 Sep 2026, `batches/bundesliga2.txt`, 5.0 h):** 2. Bundesliga
   2015/16–2025/26 — 11 runs, 3,365 match centres (+1 no-data), ~5.1 M events,
-  4.8 GB, 0 backoffs, 0 errors. Grand total: 12 leagues, 161 season/stage
-  folders, 42,448 match centres, ~65 M events, 62 GB, `check_dump.py data`
-  161/161 OK (22 Sep 2026).
+  4.8 GB, 0 backoffs, 0 errors.
+* **Plus (23 Sep 2026, `batches/bra-mls-rus.txt`, 17.5 h):** Brazil Série A
+  2015–2025, MLS 2015–2025 (regular season + playoffs each year, plus the 2020
+  MLS-is-Back groups and knockout) and Russia 2015/16–2025/26 — 51 stage runs,
+  11,593 match centres (+23 no-data), ~17.5 M events, 17 GB, ~60 backoffs, one
+  empty dump re-run (see Lessons). Grand total: 15 leagues, 212 season/stage
+  folders, 54,041 match centres, ~82.6 M events, 79 GB, `check_dump.py data`
+  212/212 OK (23 Sep 2026).
 * **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
   0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
   in 90 min with 2 × 502 in total; the 40-season batch then ran 21 h
@@ -141,9 +146,12 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
 | `GET /matchesfeed/{matchId}/incidentssummary/` | `incidents_summary()` | goals/cards rows (columns partly unverified, see `INCIDENT_ROW`) |
 | `GET /teams/{id}/fixtures/{slug}` args `fixtureMatches` | `team_fixtures_page()` | same rows as teamsfeed |
 
-`status` in livescores/tournaments JSON: `1` scheduled, `2` postponed (`elapsed:
-"Post"`), `3` in play, `5` abandoned (`elapsed: "Abd"`, score kept), `6` finished
-(4 and 7 unseen; 2 and 5 seen on Metz–Lyon / Bastia–Lyon in Ligue 1 2016/17,
+`status` in livescores/tournaments JSON: `0` cancelled and never rescheduled
+(`elapsed: "?"`, Chapecoense–Atlético MG Dec 2016), `1` scheduled, `2` postponed
+(`elapsed: "Post"`), `3` in play, `5` abandoned (`elapsed: "Abd"`, score kept), `6`
+finished, `7` cancelled (`elapsed: "Can"`: the 247 COVID-cancelled MLS 2020
+fixtures, Torpedo Moscow's 30 fixtures after expulsion from RPL 2025/26)
+(4 unseen; 2 and 5 seen on Metz–Lyon / Bastia–Lyon in Ligue 1 2016/17,
 5 again on Nice–Nantes 3 Oct 2015 in Ligue 1 2015/16 — abandoned matches keep
 their score at abandonment and the season then lists 381 fixture rows).
 `dump_stage` only pulls `status == 6`, so a postponed match that was later
@@ -297,6 +305,10 @@ such matches across the 55 seasons, all in 2019/20–2023/24 and clustered in
     in all three groups — ids in the three `summary.json` files
   championship 2022-2023: [1648129, 1648159]; 2018-2019: [1290211]
   2-bundesliga 2023-2024: [1743705]
+  premier-league (ru) 2020-2021: [1474617, 1474615]
+  major-league-soccer playoffs: 2025: 9 of 30, 2024: 11 of 29, 2023: 1 of 28 — almost all the
+    first-round (best-of-three) games, and the site lists every one of them as **0-0**, a
+    placeholder, not a result; the regular seasons are complete
   super-lig 2021-2022: [1574697, 1574774]
   super-lig 2022-2023: 30 — 29 are the post-earthquake walkovers (Hatayspor and Gaziantep FK
     withdrew in Feb 2023; every remaining fixture is listed as a finished 3-0 that was never
@@ -320,7 +332,8 @@ events because the match was abandoned at 21'; Liga Portugal 2021/22 1570285
 Belenenses SAD–Benfica: 633 events to minute 47, abandoned with Belenenses
 down to six players, listed 0-0 FT; Süper Lig 2024/25 1843048
 Galatasaray–Adana Demirspor: 460 events to minute 28, Adana walked off,
-listed 3-0 FT). `check_dump.py` prints the
+listed 3-0 FT; RPL 2023/24 1736945 Rostov 2-1 Krasnodar: 552 events with
+`minute` running to 333 — a site glitch, the match was played in full). `check_dump.py` prints the
 per-season minimum event count so these stand out; filter on event count or
 `secondHalfStartedAtUtc` when analysing.
 
@@ -493,6 +506,58 @@ per-season minimum event count so these stand out; filter on event count or
 | 2. Bundesliga 2016/17 | 13873 / 6393 / 81 / 6 | `data/de/2-bundesliga/2016-2017` | 306/306, 472,355 events, 10,998 player rows, 430 MB, 27 min | clean |
 | 2. Bundesliga 2015/16 | 12560 / 5871 / 81 / 6 | `data/de/2-bundesliga/2015-2016` | 306/306, 471,493 events, 10,999 player rows, 430 MB, 27 min | clean |
 
+| Série A 2025 | 24121 / 10621 / 31 / 95 | `data/br/brasileirao/2025` | 380/380, 557,493 events, 17,349 player rows, 541 MB, 34 min | clean |
+| Série A 2024 | 22961 / 10003 / 31 / 95 | `data/br/brasileirao/2024` | 380/380, 565,889 events, 17,282 player rows, 551 MB, 34 min | 6 backoffs |
+| Série A 2023 | 21743 / 9428 / 31 / 95 | `data/br/brasileirao/2023` | 380/380, 583,830 events, 17,407 player rows, 567 MB, 34 min | clean |
+| Série A 2022 | 20566 / 8984 / 31 / 95 | `data/br/brasileirao/2022` | 380/380, 568,142 events, 17,234 player rows, 565 MB, 39 min | 38 backoffs |
+| Série A 2021 | 19551 / 8555 / 31 / 95 | `data/br/brasileirao/2021` | 380/380, 575,129 events, 17,129 player rows, 564 MB, 34 min | 6 backoffs |
+| Série A 2020 | 18472 / 8158 / 31 / 95 | `data/br/brasileirao/2020` | 380/380, 573,319 events, 17,016 player rows, 567 MB, 33 min | clean |
+| Série A 2019 | 17175 / 7683 / 31 / 95 | `data/br/brasileirao/2019` | 380/380, 570,126 events, 16,977 player rows, 536 MB, 33 min | clean |
+| Série A 2018 | 15996 / 7243 / 31 / 95 | `data/br/brasileirao/2018` | 380/380, 583,467 events, 16,802 player rows, 546 MB, 34 min | clean |
+| Série A 2017 | 14746 / 6700 / 31 / 95 | `data/br/brasileirao/2017` | 380/380, 575,169 events, 16,666 player rows, 541 MB, 34 min | clean |
+| Série A 2016 | 13492 / 6242 / 31 / 95 | `data/br/brasileirao/2016` | 379/379, 575,610 events, 16,462 player rows, 537 MB, 34 min | 380 fixture rows (1 not played) |
+| Série A 2015 | 12121 / 5713 / 31 / 95 | `data/br/brasileirao/2015` | 380/380, 571,831 events, 16,138 player rows, 533 MB, 33 min | clean |
+| MLS 2025 — Major League Soccer Playoff | 24891 / 10568 / 233 / 85 | `data/us/major-league-soccer/2025/major-league-soccer-playoff` | 21/30 + 9 no-data, 32,646 events, 840 player rows, 32 MB, 3 min | no data: 9 matches |
+| MLS 2025 | 24001 / 10568 / 233 / 85 | `data/us/major-league-soccer/2025` | 510/510, 782,168 events, 20,253 player rows, 769 MB, 45 min | clean |
+| MLS 2024 — Major League Soccer Playoff | 23794 / 9927 / 233 / 85 | `data/us/major-league-soccer/2024/major-league-soccer-playoff` | 18/29 + 11 no-data, 28,529 events, 720 player rows, 31 MB, 3 min | no data: 11 matches |
+| MLS 2024 | 22796 / 9927 / 233 / 85 | `data/us/major-league-soccer/2024` | 493/493, 759,759 events, 19,448 player rows, 777 MB, 44 min | clean |
+| MLS 2023 — Major League Soccer Playoff | 22666 / 9365 / 233 / 85 | `data/us/major-league-soccer/2023/major-league-soccer-playoff` | 27/28 + 1 no-data, 41,627 events, 1,077 player rows, 44 MB, 3 min | no data: 1784686 |
+| MLS 2023 | 21622 / 9365 / 233 / 85 | `data/us/major-league-soccer/2023` | 493/493, 745,446 events, 19,552 player rows, 770 MB, 44 min | clean |
+| MLS 2022 — Major League Soccer Playoff | 21419 / 8883 / 233 / 85 | `data/us/major-league-soccer/2022/major-league-soccer-playoff` | 13/13, 20,435 events, 520 player rows, 23 MB, 2 min | clean |
+| MLS 2022 | 20434 / 8883 / 233 / 85 | `data/us/major-league-soccer/2022` | 476/476, 713,194 events, 18,774 player rows, 718 MB, 42 min | clean |
+| MLS 2021 — Major League Soccer Playoff | 20272 / 8545 / 233 / 85 | `data/us/major-league-soccer/2021/major-league-soccer-playoff` | 13/13, 22,311 events, 518 player rows, 24 MB, 1 min | clean |
+| MLS 2021 | 19513 / 8545 / 233 / 85 | `data/us/major-league-soccer/2021` | 459/459, 701,783 events, 18,097 player rows, 700 MB, 41 min | clean |
+| MLS 2020 — Major League Soccer Playoff | 19087 / 8055 / 233 / 85 | `data/us/major-league-soccer/2020/major-league-soccer-playoff` | 17/17, 29,538 events, 677 player rows, 29 MB, 2 min | clean |
+| MLS 2020 | 18171 / 8055 / 233 / 85 | `data/us/major-league-soccer/2020` | 255/255, 396,798 events, 9,983 player rows, 490 MB, 23 min | 502 fixture rows (247 not played) |
+| MLS 2020 — Major League Soccer Grp. A | 18541 / 8055 / 233 / 85 | `data/us/major-league-soccer/2020/major-league-soccer-grp-a` | 6/6, 8,728 events, 273 player rows, 9 MB, 1 min | 11 fixture rows (5 not played) |
+| MLS 2020 — Major League Soccer Grp. B | 18542 / 8055 / 233 / 85 | `data/us/major-league-soccer/2020/major-league-soccer-grp-b` | 6/6, 8,759 events, 264 player rows, 9 MB, 1 min | 9 fixture rows (3 not played) |
+| MLS 2020 — Major League Soccer Grp. C | 18543 / 8055 / 233 / 85 | `data/us/major-league-soccer/2020/major-league-soccer-grp-c` | 6/6, 9,257 events, 274 player rows, 9 MB, 1 min | clean |
+| MLS 2020 — Major League Soccer Grp. D | 18544 / 8055 / 233 / 85 | `data/us/major-league-soccer/2020/major-league-soccer-grp-d` | 6/6, 9,162 events, 265 player rows, 9 MB, 1 min | clean |
+| MLS 2020 — Major League Soccer Grp. E | 18545 / 8055 / 233 / 85 | `data/us/major-league-soccer/2020/major-league-soccer-grp-e` | 6/6, 9,067 events, 269 player rows, 9 MB, 0 min | 1 backoff; first run wrote an empty dump (fixtures page served without calendar), re-run on fixed code (`run2.log`) |
+| MLS 2020 — Major League Soccer Grp. F | 18546 / 8055 / 233 / 85 | `data/us/major-league-soccer/2020/major-league-soccer-grp-f` | 6/6, 8,957 events, 267 player rows, 9 MB, 1 min | clean |
+| MLS 2020 — Major League Soccer Championship Playoff | 18547 / 8055 / 233 / 85 | `data/us/major-league-soccer/2020/major-league-soccer-championship-playoff` | 15/15, 22,412 events, 675 player rows, 24 MB, 2 min | clean |
+| MLS 2019 — Major League Soccer Playoff | 18006 / 7609 / 233 / 85 | `data/us/major-league-soccer/2019/major-league-soccer-playoff` | 13/13, 22,015 events, 468 player rows, 22 MB, 1 min | clean |
+| MLS 2019 | 17011 / 7609 / 233 / 85 | `data/us/major-league-soccer/2019` | 408/408, 635,196 events, 14,633 player rows, 598 MB, 37 min | 1 backoff |
+| MLS 2018 — Major League Soccer Playoff | 16768 / 7172 / 233 / 85 | `data/us/major-league-soccer/2018/major-league-soccer-playoff` | 17/17, 27,054 events, 612 player rows, 27 MB, 2 min | clean |
+| MLS 2018 | 15823 / 7172 / 233 / 85 | `data/us/major-league-soccer/2018` | 391/391, 604,503 events, 14,052 player rows, 577 MB, 35 min | clean |
+| MLS 2017 | 14550 / 6620 / 233 / 85 | `data/us/major-league-soccer/2017` | 374/374, 556,409 events, 13,417 player rows, 537 MB, 33 min | clean |
+| MLS 2017 — Major League Soccer Playoff | 15593 / 6620 / 233 / 85 | `data/us/major-league-soccer/2017/major-league-soccer-playoff` | 17/17, 26,943 events, 612 player rows, 27 MB, 2 min | clean |
+| MLS 2016 | 13276 / 6137 / 233 / 85 | `data/us/major-league-soccer/2016` | 340/340, 500,642 events, 12,198 player rows, 484 MB, 30 min | clean |
+| MLS 2016 — Major League Soccer Playoff | 14288 / 6137 / 233 / 85 | `data/us/major-league-soccer/2016/major-league-soccer-playoff` | 17/17, 26,807 events, 612 player rows, 26 MB, 2 min | clean |
+| MLS 2015 | 11890 / 5607 / 233 / 85 | `data/us/major-league-soccer/2015` | 340/340, 502,977 events, 12,210 player rows, 483 MB, 30 min | 2 backoffs |
+| MLS 2015 — Major League Soccer Playoff | 12994 / 5607 / 233 / 85 | `data/us/major-league-soccer/2015/major-league-soccer-playoff` | 17/17, 27,070 events, 610 player rows, 26 MB, 2 min | clean |
+| Premier League (RU) 2025/26 | 24555 / 10764 / 182 / 77 | `data/ru/premier-league/2025-2026` | 240/240, 341,863 events, 10,675 player rows, 329 MB, 22 min | 270 fixture rows (30 not played) |
+| Premier League (RU) 2024/25 | 23417 / 10332 / 182 / 77 | `data/ru/premier-league/2024-2025` | 240/240, 351,250 events, 10,651 player rows, 337 MB, 22 min | clean |
+| Premier League (RU) 2023/24 | 22201 / 9693 / 182 / 77 | `data/ru/premier-league/2023-2024` | 240/240, 339,129 events, 10,632 player rows, 328 MB, 22 min | 3 backoffs |
+| Premier League (RU) 2022/23 | 21079 / 9153 / 182 / 77 | `data/ru/premier-league/2022-2023` | 240/240, 348,300 events, 10,402 player rows, 333 MB, 22 min | 2 backoffs |
+| Premier League (RU) 2021/22 | 19826 / 8639 / 182 / 77 | `data/ru/premier-league/2021-2022` | 240/240, 360,717 events, 10,036 player rows, 338 MB, 22 min | clean |
+| Premier League (RU) 2020/21 | 18707 / 8242 / 182 / 77 | `data/ru/premier-league/2020-2021` | 238/240 + 2 no-data, 353,657 events, 9,928 player rows, 333 MB, 21 min | no data: 1474617, 1474615 |
+| Premier League (RU) 2019/20 | 17565 / 7802 / 182 / 77 | `data/ru/premier-league/2019-2020` | 236/236, 357,675 events, 10,023 player rows, 335 MB, 21 min | 240 fixture rows (4 not played) |
+| Premier League (RU) 2018/19 | 16400 / 7389 / 182 / 77 | `data/ru/premier-league/2018-2019` | 240/240, 357,776 events, 9,921 player rows, 334 MB, 22 min | clean |
+| Premier League (RU) 2017/18 | 15139 / 6819 / 182 / 77 | `data/ru/premier-league/2017-2018` | 240/240, 355,690 events, 10,048 player rows, 333 MB, 23 min | clean |
+| Premier League (RU) 2016/17 | 13823 / 6357 / 182 / 77 | `data/ru/premier-league/2016-2017` | 240/240, 352,400 events, 10,071 player rows, 330 MB, 22 min | clean |
+| Premier League (RU) 2015/16 | 12537 / 5859 / 182 / 77 | `data/ru/premier-league/2015-2016` | 240/240, 357,833 events, 9,833 player rows, 332 MB, 22 min | clean |
+
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
 needed; on the home server three consecutive runs each minted their own and
 none was refreshed). The only failure mode seen is **the origin answering 502 in bursts**
@@ -502,7 +567,13 @@ Cloudflare, not a block; the client now backs off 5/10/15 s on any 5xx and
 keeps the token. Zero matches were lost after that change. The nl-be-sct batch
 (52 runs, 9.9 h) had 9 backoffs and one skipped match, which turned out to be
 the 404-page no-data kind (now handled). The eng2-por-tur batch (43 runs,
-19.2 h, 12,852 matches) had 18 backoffs and nothing else.
+19.2 h, 12,852 matches) had 18 backoffs and nothing else. The bra-mls-rus batch
+(51 runs, 17.5 h) exposed one silent failure: the fixtures page for MLS 2020
+Grp. E was served without its calendar once, `stage_fixtures` fell back to the
+current-season window, found nothing, and `dump_stage` wrote an empty season
+into `data/none/none/none` that `check_dump.py` passed. Both now fail loudly
+(no calendar / no fixtures → `WhoScoredError` before anything is written;
+`check_dump.py` → BAD on zero fixtures); the re-run was fine.
 
 ## Running on the home server
 
@@ -597,7 +668,7 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    Serie A 2015/16–2024/25 are done too (21 Sep 2026) — same completeness.
    Eredivisie 2015/16–2025/26 and Belgium/Scotland 2020/21–2025/26 (their
    whole Opta era) followed the same day, then Championship, Liga Portugal,
-   Süper Lig and 2. Bundesliga on 22 Sep.
+   Süper Lig and 2. Bundesliga on 22 Sep, Brazil, MLS and Russia on 23 Sep.
 6. `--gzip` output option for dump-stage (12× smaller, see "Running on the home
    server"); and eventually a reader that flattens `matches/*_matchcentre.json`
    into one events table (match, team, player, type, outcome, x, y, endX, endY,
@@ -617,9 +688,9 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    | ~~Portugal Liga Portugal~~ | 177 / 21 | 2016/17– (10) | 3,060 | **done 22 Sep 2026**; 2015/16 empty |
    | ~~Turkey Süper Lig~~ | 225 / 17 | 2015/16– (11) | 3,600 | **done 22 Sep 2026** |
    | ~~Germany 2. Bundesliga~~ | 81 / 6 | 2015/16– (11) | 3,370 | **done 22 Sep 2026** |
-   | Brazil Brasileirão | 31 / 95 | 2015– (11, calendar years) | 4,180 | |
-   | Russia Premier League | 182 / 77 | 2015/16– (11) | 2,640 | |
-   | USA MLS | 233 / 85 | 2015– (11) | ~5,000 | 2 stages/season (regular + playoffs); 2020 has 9 (MLS is Back) |
+   | ~~Brazil Brasileirão~~ | 31 / 95 | 2015– (11, calendar years) | 4,180 | **done 23 Sep 2026** |
+   | ~~Russia Premier League~~ | 182 / 77 | 2015/16– (11) | 2,640 | **done 23 Sep 2026** |
+   | ~~USA MLS~~ | 233 / 85 | 2015– (11) | ~5,000 | **done 23 Sep 2026**; 2 stages/season (regular + playoffs), 2020 has 9 (MLS is Back) |
    | England League One / League Two | 252 / 8, 252 / 9 | 2019/20– (7 each) | 3,900 each | |
    | Champions League | 250 / 12 | 2015/16– (11) | 1,500 | 9 stages/season to 2023/24 (each group is a stage), 2 since |
    | Europa League | 250 / 30 | 2015/16– (11) | 2,000 | 13 stages/season to 2020/21, 9 to 2023/24, 2 since |
