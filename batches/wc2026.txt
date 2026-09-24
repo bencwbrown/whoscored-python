@@ -1,0 +1,15 @@
+# 2026 World Cup (48 teams): 12 groups + the knockout Final Stage, every stage Opta (list_stages.py 247 36, 24 Sep 2026).
+# stage region tournament season label
+23752 247 36 10498 wc-2026-world-cup-final-stage  # World Cup Final Stage | opta=True | 2026-06-28..2026-07-19 (18 match days)
+23753 247 36 10498 wc-2026-world-cup-grp-a       # World Cup Grp. A | opta=True | 2026-06-11..2026-06-25 (5 match days)
+23754 247 36 10498 wc-2026-world-cup-grp-b       # World Cup Grp. B | opta=True | 2026-06-12..2026-06-24 (4 match days)
+23755 247 36 10498 wc-2026-world-cup-grp-c       # World Cup Grp. C | opta=True | 2026-06-13..2026-06-24 (5 match days)
+23756 247 36 10498 wc-2026-world-cup-grp-d       # World Cup Grp. D | opta=True | 2026-06-13..2026-06-26 (5 match days)
+23757 247 36 10498 wc-2026-world-cup-grp-e       # World Cup Grp. E | opta=True | 2026-06-14..2026-06-25 (5 match days)
+23762 247 36 10498 wc-2026-world-cup-grp-j       # World Cup Grp. J | opta=True | 2026-06-17..2026-06-28 (4 match days)
+23758 247 36 10498 wc-2026-world-cup-grp-f       # World Cup Grp. F | opta=True | 2026-06-14..2026-06-26 (5 match days)
+23759 247 36 10498 wc-2026-world-cup-grp-g       # World Cup Grp. G | opta=True | 2026-06-15..2026-06-27 (5 match days)
+23760 247 36 10498 wc-2026-world-cup-grp-h       # World Cup Grp. H | opta=True | 2026-06-15..2026-06-27 (3 match days)
+23761 247 36 10498 wc-2026-world-cup-grp-i       # World Cup Grp. I | opta=True | 2026-06-16..2026-06-26 (4 match days)
+23763 247 36 10498 wc-2026-world-cup-grp-k       # World Cup Grp. K | opta=True | 2026-06-17..2026-06-28 (5 match days)
+23764 247 36 10498 wc-2026-world-cup-grp-l       # World Cup Grp. L | opta=True | 2026-06-17..2026-06-27 (5 match days)

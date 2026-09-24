@@ -230,14 +230,23 @@ class HarReplay:
 # Client
 # --------------------------------------------------------------------------
 # stage-name slug -> tournament slug, for seasons whose only stage is named differently
-MAIN_STAGE_ALIASES = {"primera-division": "laliga", "primera-divisi-n": "laliga", "1-bundesliga": "bundesliga",
+MAIN_STAGE_ALIASES = {"primera-division": ("laliga", "liga-profesional"), "primera-divisi-n": ("laliga",),
+                      "1-bundesliga": ("bundesliga",),
                       # Belgium: tournament "Jupiler Pro League", main stage named per era
-                      "jupiler-league": "jupiler-pro-league", "first-division-a": "jupiler-pro-league",
-                      "pro-league": "jupiler-pro-league",
+                      "jupiler-league": ("jupiler-pro-league",), "first-division-a": ("jupiler-pro-league",),
+                      "pro-league": ("jupiler-pro-league",),
                       # Portugal: tournament "Liga Portugal", stage "Primeira Liga" up to 2020/21
-                      "primeira-liga": "liga-portugal", "liga-nos": "liga-portugal",
+                      "primeira-liga": ("liga-portugal",), "liga-nos": ("liga-portugal",),
                       # Brazil: tournament "Brasileirão", stage "Serie A"
-                      "serie-a": "brasileirao"}
+                      "serie-a": ("brasileirao",),
+                      # Argentina: tournament "Liga Profesional", stage "Primera Division" (2016, 2016/17)
+                      # and "Superliga" (2017/18-2019/20)
+                      "superliga": ("liga-profesional",),
+                      # England: tournament "Women's Super League", stage "WSL"
+                      "wsl": ("women-s-super-league",),
+                      # Norway: tournament "Eliteserien", stage "Tippeligaen" up to 2016
+                      "tippeligaen": ("eliteserien",)}
+# stage slug -> the tournament slugs for which that stage is the single main (league) stage
 
 
 class WhoScoredError(RuntimeError):
@@ -891,7 +900,7 @@ class WhoScored:
             # stage, so no stage level.  Real sub-stages (play-offs, Apertura, groups) keep it.
             strip = lambda v: re.sub(r"^\d+[.\s-]*", "", slug(v))
             st, tn = slug(stage), slug(tournament)
-            return st == tn or strip(stage) == tn or MAIN_STAGE_ALIASES.get(st) == tn
+            return st == tn or strip(stage) == tn or tn in MAIN_STAGE_ALIASES.get(st, ())
         if meta.get("stageName") and not main_stage(meta["stageName"], meta.get("tournamentName") or ""):
             d = d / slug(meta["stageName"])
         return d

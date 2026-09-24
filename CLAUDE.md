@@ -77,6 +77,11 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   total: 17 leagues plus 8 cup and international competitions, 605 season/stage
   folders, 66,378 match centres, ~101 M events, ~96 GB, `check_dump.py data`
   605/605 OK (24 Sep 2026).
+* **Plus (24 Sep 2026, `batches/wc2026.txt`, 13 min):** the 2026 World Cup —
+  12 groups and the knockout stage, 104/104 match centres, ~164 K events,
+  167 MB, clean. Grand total: 618 season/stage folders, 66,482 match centres,
+  ~101 M events. A second batch of competitions found on 24 Sep is running
+  (see "In-flight run" at the end).
 * **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
   0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
   in 90 min with 2 × 502 in total; the 40-season batch then ran 21 h
@@ -279,7 +284,11 @@ league stage differently ("1. Bundesliga" 2021/22, "Primera Division" LaLiga
 2015/16): `stage_dir` strips a leading ordinal and consults
 `MAIN_STAGE_ALIASES` so those still land at the season level — extend the
 table if a new league shows the same quirk (a stray `<season>/<stage>/` folder
-with `fixtures.json` in it is the symptom; move its contents up). Inside: `meta.json` (the stage's
+with `fixtures.json` in it is the symptom; move its contents up). Its values
+are tuples, so one stage name can be the main stage of several tournaments
+("Primera Division" is LaLiga's in 2015/16 and Argentina's in 2016 and 2016/17);
+check a new alias against every existing `meta.json` (`stage_dir` must return
+each folder unchanged — 618/618 did when Argentina, WSL and Norway were added). Inside: `meta.json` (the stage's
 `_tournament` block: ids, names, `isOpta`), `fixtures.json`, `teams_*.json`,
 `players_summary_*.json`, `summary.json` (counts, `no_data` matches — see
 below — and `errors`), `matches/{matchId}_matchcentre.json` and
@@ -653,6 +662,7 @@ Rows below are one per competition-season (`batches/eng34-euro-intl.txt`, 23–2
 | Copa America 2019 | 4 stages 17102–17105 / 7656 / 247 / 94 | `data/cint/copa-america/2019` | 26/26, 39,144 events, 1,168 player rows, 65 MB, 3 min | clean |
 | Copa America 2015 | 4 stages 11703–11706 / 5572 / 247 / 94 | `data/cint/copa-america/2015` | 26/26, 39,011 events, 1,173 player rows, 65 MB, 4 min | clean |
 | FIFA Club World Cup 2025 | 9 stages 23861–23869 / 10539 / 247 / 67 | `data/cint/fifa-club-world-cup/2025` | 63/63, 96,924 events, 3,188 player rows, 100 MB, 8 min | clean |
+| FIFA World Cup 2026 | 13 stages 23752–23764 / 10498 / 247 / 36 | `data/cint/fifa-world-cup/2026` | 104/104, 163,707 events, 5,323 player rows, 167 MB, 13 min | `batches/wc2026.txt`, 24 Sep 2026; clean |
 
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
 needed; on the home server three consecutive runs each minted their own and
@@ -789,6 +799,12 @@ exit 1 if anything is missing/corrupt (delete corrupt files, re-run
 dump-stage). Move the nohup log into the season folder to keep runs together
 (the Mac runs kept `run.log` / `run1.log` there).
 
+**Labels must be unique.** Run logs are named `run-<label>.log`, and
+`list_stages.py` cuts a label's stage suffix to 30 characters, so long stage
+names collide (all twelve "World Cup Qualification UEFA 1st Round Grp. X"
+stages got one label). Check a list with
+`awk '!/^#/ && NF {print $5}' LIST | sort | uniq -d` (must print nothing).
+
 **Wrap-up after a batch.** (1) Every label with a `BAD` line in the verify log
 needs a re-run: copy its list lines into `batches/<list>-rerun.txt` with
 `-rerun` appended to each label and run that list the same way (`dump-stage`
@@ -854,3 +870,50 @@ update the totals and the candidates table, commit and push.
    Sizes: ≈ 1.45 MB and 5.4 s per match (34 min per 380). Build each list with
    `list_stages.py`, and for the multi-stage competitions expect one
    sub-folder per group stage.
+
+   **Coverage beyond that scan (24 Sep 2026).** The 21 Sep scan only checked
+   each tournament's current and previous season and skipped women's
+   competitions. A sample of `/livescores/data` on three days a month from Jan
+   2015 to Sep 2026 (423 requests; every tournament block carries `isOpta`)
+   saw 370 tournaments, 41 of them flagged Opta on some day; raw result
+   `batches/opta-livescores-sample-2026-09-24.jsonl.gz`, tournament catalogue
+   `batches/regions-2026-09-24.json`. `list_stages.py` then checked 14
+   competitions the sample could miss (Thursday fixtures, short tournaments),
+   and one finished match of every new find was fetched: all had full event
+   streams (1,358–1,950 events, every one with x/y).
+
+   | competition | ids `r / t` | Opta seasons | ≈ matches | status |
+   |---|---|---|---|---|
+   | ~~World Cup 2026~~ | 247 / 36 | 2026 | 104 | **done 24 Sep 2026** |
+   | Argentina Liga Profesional | 11 / 68 | 2016, 2016/17–2019/20, 2021–2023 | 2,750 | in the running batch |
+   | China Super League | 45 / 162 | 2016–2020 (2020: 2 groups + 2 play-off stages) | 1,100 | in the running batch |
+   | England Women's Super League | 252 / 739 | 2022/23– | 530 + current | in the running batch (to 2025/26) |
+   | Norway Eliteserien, Sweden Allsvenskan | 165 / 41, 212 / 40 | 2016, 2017 | 480 each | in the running batch |
+   | Copa Libertadores | 265 / 105 | 2024 only | 125 | in the running batch |
+   | EURO qualifying | 250 / 751 | 2023 groups + Nations League EURO play-off paths of 2020 and 2024 | 250 | in the running batch |
+   | World Cup qualifying UEFA | 247 / 721 | 2021/22, 2025/26 | 460 | in the running batch |
+   | Women's World Cup, Women's EURO | 247 / 738, 247 / 775 | 2023; 2025 | 64; 31 | in the running batch |
+   | Nations League A/B promotion play-offs | 247 / 768, 769 | Mar 2025 | 16 | in the running batch |
+   | Community Shield | 252 / 96 | the 2022, 2023 and 2024 matches | 3 | in the running batch |
+   | Seasons before 2015/16 | — | big five from 2009/10; Championship, Eredivisie from 2013/14; MLS from 2013; RPL, Süper Lig, UCL 2014/15 at least | ≈ 14,000 | not queued (owner: 2015 on first); 2008/09 and earlier have no events |
+
+   No Opta stage in any season 2015–2026: Conference League, Copa
+   Sudamericana, Women's Champions League, Gold Cup, Asian Cup, Olympics,
+   Recopa, and none of the leagues listed above as scores-only was flagged on
+   any sampled day. Seasons still being played (2026/27, calendar 2026) are not
+   in the corpus. First seasons before 2015/16 come from nine sampled March
+   Saturdays; confirm per league with `list_stages.py` before a batch.
+
+## In-flight run (started 24 Sep 2026, 22:51) — read this first
+
+`batches/arg-chn-wsl-nordic-intl.txt`: 93 stages, ≈ 6,300 matches, about
+10 h (expect it to end around 09:00 on 25 Sep) — every "in the running batch"
+row of the table above. Units `whoscored-arg-chn-wsl-nordic-intl` and
+`whoscored-arg-chn-wsl-nordic-intl-verify`, started with the recipe under
+"Long batches"; logs `batches/arg-chn-wsl-nordic-intl{,-verify}.log`. **Do
+not start another dump from this IP until it has finished.** It runs the fixed
+`run_batch.sh`, so its `exit=` values are real. Labels were written by hand
+(unique), and the two "Grp. Stages" umbrellas (Libertadores 2024, World Cup
+qualifying 2025/26) are left out on purpose. When it ends, follow "Wrap-up
+after a batch", add one runs-table row per competition-season, and turn the
+"in the running batch" rows above into "done".
