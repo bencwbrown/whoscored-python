@@ -8,5 +8,6 @@ grep -v '^\s*#' "$list" | sed 's/[[:space:]]*#.*$//' | while read stage region t
   [ -z "$stage" ] && continue
   echo "=== $(date -Is) start $label (stage $stage)"
   python3 whoscored.py -v --no-cache dump-stage $stage --region $region --tournament $tourn --season $season --dir data > "run-$label.log" 2>&1
-  echo "=== $(date -Is) done $label exit=$?"
+  rc=$?  # capture now: the $(date) below would reset $? to 0
+  echo "=== $(date -Is) done $label exit=$rc"
 done

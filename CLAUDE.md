@@ -574,6 +574,14 @@ current-season window, found nothing, and `dump_stage` wrote an empty season
 into `data/none/none/none` that `check_dump.py` passed. Both now fail loudly
 (no calendar / no fixtures → `WhoScoredError` before anything is written;
 `check_dump.py` → BAD on zero fixtures); the re-run was fine.
+**`run_batch.sh` logged `exit=0` for every run until 24 Sep 2026**: the done
+line was `echo "=== $(date -Is) done $label exit=$?"`, and the `$(date -Is)`
+substitution runs first and resets `$?`. So every batch log before
+`eng34-euro-intl-resume` reports 0 even for a crashed run, and the verifier's
+`check_dump` lines were the only real signal. Fixed by capturing `rc=$?`
+straight after the `python3` call (tested with a stand-in `python3` that exits
+3). The fix was swapped in by rename while the eng34 batch was running, so that
+batch keeps executing its already-open old copy.
 
 ## Running on the home server
 
@@ -753,8 +761,17 @@ disk). The verifier does not exit on its own after the final run (it blocks in
 `tail -F`): stop it with `systemctl --user stop whoscored-eng34-resume-verify`
 once the last `check_dump` line is in its log.
 
-Watch `batches/eng34-euro-intl-resume-verify.log` for `BAD`, and the batch log
-for a non-zero `exit=` or the final `done cwc-2025-fifa-club-world-cup-final-st`.
+Watch `batches/eng34-euro-intl-resume-verify.log` for `BAD` and the batch log
+for the final `done cwc-2025-fifa-club-world-cup-final-st`. **This batch's
+`exit=` values are all 0 whatever happened** (it runs the pre-fix
+`run_batch.sh`, see Lessons), so the verifier is the only signal: a run that
+crashed before writing anything shows as `BAD  no season dir found for stage
+N (label)`, and its run log ends in a traceback. Every label with a `BAD` line
+needs its `dump-stage` re-run after the batch (the wrap-up below); by 10:25 on
+24 Sep that was six stages, all from 502 bursts (League One 2022/23 stage
+21051; Champions League 2025/26 league phase 24796 and final stage 24797;
+2021/22 Grp. H 20090; 2020/21 final stage 19130; 2020/21 Grp. B 18973, the one crash:
+its December fixtures month kept answering 502).
 Inside a run, progress is only visible as file counts
 (`ls <season dir>/matches | grep -c _matchcentre`); run logs stay at one line
 until the closing summary. Expect about 22 h more, i.e. early evening on
