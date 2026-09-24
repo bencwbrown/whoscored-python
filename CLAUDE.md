@@ -64,6 +64,19 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   empty dump re-run (see Lessons). Grand total: 15 leagues, 212 season/stage
   folders, 54,041 match centres, ~82.6 M events, 79 GB, `check_dump.py data`
   212/212 OK (23 Sep 2026).
+* **Plus (23–24 Sep 2026, `batches/eng34-euro-intl.txt`, 21.9 h):** League One
+  and League Two 2019/20–2025/26 (each season's playoff as its own run),
+  Champions League and Europa League 2015/16–2025/26 (one run per group and per
+  final stage; the 2024/25 and 2025/26 league phases are one stage each), Euros
+  2016/2020/2024, World Cups 2018/2022, Nations League A–D 2018/19–2024/25,
+  AFCON 2015/2019/2021/2023/2025, Copa América 2015/2019/2024 and Club World Cup
+  2025 — 393 stage runs, 12,337 match centres (+15 no-data), ~18.5 M events,
+  18 GB. Stopped once for a model switch and resumed as a systemd user unit;
+  three 502 bursts (516 backoffs) and one empty-fixtures glitch left ten stages
+  incomplete, all re-run clean (`batches/eng34-euro-intl-rerun.txt`). Grand
+  total: 17 leagues plus 8 cup and international competitions, 605 season/stage
+  folders, 66,378 match centres, ~101 M events, ~96 GB, `check_dump.py data`
+  605/605 OK (24 Sep 2026).
 * **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
   0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
   in 90 min with 2 × 502 in total; the 40-season batch then ran 21 h
@@ -313,6 +326,12 @@ such matches across the 55 seasons, all in 2019/20–2023/24 and clustered in
   super-lig 2022-2023: 30 — 29 are the post-earthquake walkovers (Hatayspor and Gaziantep FK
     withdrew in Feb 2023; every remaining fixture is listed as a finished 3-0 that was never
     played) plus Beşiktaş 3-3 Konyaspor on the last day (1693842)
+  league-two 2023-2024: [1732997]; 2019-2020: [1382460]
+  europa-league 2020-2021/europa-league-grp-i: [1509039] (Villarreal 0-0 Qarabağ)
+  uefa-nations-league-a 2022-2023: 10 — the whole final group matchday (25–27 Sep 2022) and both
+    Finals games of 18 Jun 2023 (third place, final); ids in the five `summary.json` files
+  uefa-nations-league-a 2020-2021/grp-4: [1457157]; uefa-nations-league-b 2020-2021/grp-1: [1457166]
+    — the Nov 2020 COVID walkovers (Switzerland 3-0 Ukraine, Romania 3-0 Norway), never played
 A second signature (Belgium 2021/22 1547045, OH Leuven–KV Mechelen 15 Jan 2022,
 recorded 0-0 FT): the feeds redirect to `/404.html` even with a fresh token and
 the `/live` page has no data blocks at all. `dump_stage` confirms via the page
@@ -333,7 +352,13 @@ Belenenses SAD–Benfica: 633 events to minute 47, abandoned with Belenenses
 down to six players, listed 0-0 FT; Süper Lig 2024/25 1843048
 Galatasaray–Adana Demirspor: 460 events to minute 28, Adana walked off,
 listed 3-0 FT; RPL 2023/24 1736945 Rostov 2-1 Krasnodar: 552 events with
-`minute` running to 333 — a site glitch, the match was played in full). `check_dump.py` prints the
+`minute` running to 333 — a site glitch, the match was played in full; Europa
+League 2021/22 1592276 West Ham 0-1 Dinamo Zagreb: 9 events with `minute` up to
+1439, and AFCON 2023 1783957 Zambia 1-1 Tanzania: 854 events with minutes up to
+1452 — the same kind of glitch). A different kind: League One and League Two
+2019/20 have 51 matches, almost all between 11 Jan and 8 Feb 2020, whose
+streams span the whole match but carry only ~280–380 events (median ~1,450):
+thin collection, not truncation. `check_dump.py` prints the
 per-season minimum event count so these stand out; filter on event count or
 `secondHalfStartedAtUtc` when analysing.
 
@@ -558,6 +583,77 @@ per-season minimum event count so these stand out; filter on event count or
 | Premier League (RU) 2016/17 | 13823 / 6357 / 182 / 77 | `data/ru/premier-league/2016-2017` | 240/240, 352,400 events, 10,071 player rows, 330 MB, 22 min | clean |
 | Premier League (RU) 2015/16 | 12537 / 5859 / 182 / 77 | `data/ru/premier-league/2015-2016` | 240/240, 357,833 events, 9,833 player rows, 332 MB, 22 min | clean |
 
+Rows below are one per competition-season (`batches/eng34-euro-intl.txt`, 23–24 Sep 2026); ids are `stages / season / region / tournament`, time includes any re-run.
+
+| competition-season | stages / season / region / tournament | dir | result | notes |
+|---|---|---|---|---|
+| League One 2025/26 | 24581 + 25406 / 10785 / 252 / 8 | `data/gb-eng/league-one/2025-2026` | 557/557, 811,683 events, 20,043 player rows, 755 MB, 51 min | resumed after the 20:36 stop with 402 of 552 already on disk; 2 backoffs |
+| League One 2024/25 | 23428 + 24356 / 10342 / 252 / 8 | `data/gb-eng/league-one/2024-2025` | 557/557, 814,696 events, 20,013 player rows, 768 MB, 50 min | clean |
+| League One 2023/24 | 22081 + 23161 / 9623 / 252 / 8 | `data/gb-eng/league-one/2023-2024` | 557/557, 838,192 events, 20,024 player rows, 818 MB, 50 min | clean |
+| League One 2022/23 | 21051 + 21986 / 9142 / 252 / 8 | `data/gb-eng/league-one/2022-2023` | 557/557, 806,967 events, 19,990 player rows, 787 MB, 87 min | the 23:30–00:10 502 burst: 8 matches failed after all back-offs, stage re-run clean; 188 backoffs |
+| League One 2021/22 | 19795 + 20803 / 8620 / 252 / 8 | `data/gb-eng/league-one/2021-2022` | 557/557, 786,689 events, 19,974 player rows, 763 MB, 49 min | clean |
+| League One 2020/21 | 18826 + 19705 / 8305 / 252 / 8 | `data/gb-eng/league-one/2020-2021` | 557/557, 809,706 events, 20,011 player rows, 786 MB, 50 min | clean |
+| League One 2019/20 | 17630 + 18549 / 7841 / 252 / 8 | `data/gb-eng/league-one/2019-2020` | 405/405, 576,848 events, 14,582 player rows, 530 MB, 37 min | curtailed (COVID): 400 of 552 fixture rows finished; 21 matches of 11 Jan–1 Feb 2020 have thin ~280–380-event streams that still span the full match |
+| League Two 2025/26 | 24582 + 25407 / 10786 / 252 / 9 | `data/gb-eng/league-two/2025-2026` | 557/557, 801,368 events, 19,936 player rows, 744 MB, 50 min | clean |
+| League Two 2024/25 | 23429 + 24357 / 10344 / 252 / 9 | `data/gb-eng/league-two/2024-2025` | 557/557, 801,806 events, 20,006 player rows, 756 MB, 50 min | clean |
+| League Two 2023/24 | 22079 + 23162 / 9621 / 252 / 9 | `data/gb-eng/league-two/2023-2024` | 556/557 + 1 no-data, 848,253 events, 19,944 player rows, 824 MB, 51 min | no data: 1732997 (Newport 3-3 Walsall); 3 backoffs |
+| League Two 2022/23 | 21052 + 21991 / 9143 / 252 / 9 | `data/gb-eng/league-two/2022-2023` | 557/557, 796,041 events, 19,940 player rows, 774 MB, 51 min | 6 backoffs |
+| League Two 2021/22 | 19796 + 20804 / 8621 / 252 / 9 | `data/gb-eng/league-two/2021-2022` | 557/557, 804,960 events, 19,849 player rows, 772 MB, 49 min | clean |
+| League Two 2020/21 | 18827 + 19704 / 8306 / 252 / 9 | `data/gb-eng/league-two/2020-2021` | 557/557, 804,720 events, 19,899 player rows, 779 MB, 50 min | clean |
+| League Two 2019/20 | 17631 + 18538 / 7842 / 252 / 9 | `data/gb-eng/league-two/2019-2020` | 444/445 + 1 no-data, 605,256 events, 15,889 player rows, 563 MB, 39 min | curtailed (COVID): 440 of 493 fixture rows finished; no data: 1382460 (Northampton 0-1 Walsall); 30 matches, 28 of them in Jan 2020, have thin ~300–380-event streams |
+| Champions League 2025/26 | 24796 + 24797 / 10903 / 250 / 12 | `data/ceu/champions-league/2025-2026` | 189/189, 294,667 events, 8,245 player rows, 355 MB, 38 min | league phase + final stage; the 08:35 502 burst cost one match in each, both re-run clean; 108 backoffs |
+| Champions League 2024/25 | 23663 + 24083 / 10456 / 250 / 12 | `data/ceu/champions-league/2024-2025` | 189/189, 295,503 events, 8,223 player rows, 299 MB, 17 min | league phase + final stage |
+| Champions League 2023/24 | 9 stages 22489–22686 / 9664 / 250 / 12 | `data/ceu/champions-league/2023-2024` | 125/125, 200,771 events, 5,412 player rows, 202 MB, 15 min | 2 backoffs |
+| Champions League 2022/23 | 9 stages 20961–20969 / 9086 / 250 / 12 | `data/ceu/champions-league/2022-2023` | 125/125, 201,786 events, 5,424 player rows, 202 MB, 14 min | clean |
+| Champions League 2021/22 | 9 stages 20088–20265 / 8623 / 250 / 12 | `data/ceu/champions-league/2021-2022` | 125/125, 201,999 events, 5,422 player rows, 201 MB, 18 min | Grp. H lost one match to 502s, re-run clean; 16 backoffs |
+| Champions League 2020/21 | 9 stages 18972–19130 / 8177 / 250 / 12 | `data/ceu/champions-league/2020-2021` | 117/117, 196,943 events, 5,086 player rows, 194 MB, 44 min | the ~10:00 502 burst: Grp. B and D crashed on a fixtures month, Grp. G and the final stage lost 3 and 1 matches; all four re-run clean; 182 backoffs |
+| Champions League 2019/20 | 9 stages 17937–18065 / 7804 / 250 / 12 | `data/ceu/champions-league/2019-2020` | 119/119, 199,871 events, 4,390 player rows, 184 MB, 14 min | clean |
+| Champions League 2018/19 | 9 stages 16651–16659 / 7352 / 250 / 12 | `data/ceu/champions-league/2018-2019` | 125/125, 205,631 events, 4,510 player rows, 191 MB, 14 min | clean |
+| Champions League 2017/18 | 9 stages 15482–15619 / 6842 / 250 / 12 | `data/ceu/champions-league/2017-2018` | 125/125, 209,799 events, 4,497 player rows, 193 MB, 14 min | clean |
+| Champions League 2016/17 | 9 stages 14167–14361 / 6349 / 250 / 12 | `data/ceu/champions-league/2016-2017` | 125/125, 208,085 events, 4,491 player rows, 192 MB, 14 min | clean |
+| Champions League 2015/16 | 9 stages 12857–13185 / 5848 / 250 / 12 | `data/ceu/champions-league/2015-2016` | 125/125, 206,552 events, 4,490 player rows, 190 MB, 14 min | clean |
+| Europa League 2025/26 | 24798 + 24799 / 10904 / 250 / 30 | `data/ceu/europa-league/2025-2026` | 189/189, 289,078 events, 8,336 player rows, 283 MB, 17 min | league phase + final stage |
+| Europa League 2024/25 | 23665 + 24084 / 10458 / 250 / 30 | `data/ceu/europa-league/2024-2025` | 189/189, 297,885 events, 8,290 player rows, 361 MB, 18 min | league phase + final stage |
+| Europa League 2023/24 | 9 stages 22510–22687 / 9778 / 250 / 30 | `data/ceu/europa-league/2023-2024` | 141/141, 219,883 events, 6,150 player rows, 222 MB, 16 min | clean |
+| Europa League 2022/23 | 9 stages 20971–20979 / 9087 / 250 / 30 | `data/ceu/europa-league/2022-2023` | 141/141, 220,421 events, 6,209 player rows, 222 MB, 15 min | clean |
+| Europa League 2021/22 | 9 stages 20106–20266 / 8741 / 250 / 30 | `data/ceu/europa-league/2021-2022` | 139/139, 223,381 events, 6,072 player rows, 222 MB, 16 min | West Ham 0-1 Dinamo Zagreb (1592276, Grp. H) has a glitched 9-event stream; 4 backoffs |
+| Europa League 2020/21 | 13 stages 18981–19164 / 8178 / 250 / 30 | `data/ceu/europa-league/2020-2021` | 204/205 + 1 no-data, 325,101 events, 8,648 player rows, 322 MB, 22 min | no data: 1509039 (Villarreal 0-0 Qarabağ, Grp. I) |
+| Europa League 2019/20 | 13 stages 17956–18066 / 7805 / 250 / 30 | `data/ceu/europa-league/2019-2020` | 197/197, 313,163 events, 7,213 player rows, 289 MB, 22 min | clean |
+| Europa League 2018/19 | 13 stages 16677–16786 / 7353 / 250 / 30 | `data/ceu/europa-league/2018-2019` | 205/205, 327,122 events, 7,377 player rows, 302 MB, 24 min | 5 backoffs |
+| Europa League 2017/18 | 13 stages 15490–15617 / 6843 / 250 / 30 | `data/ceu/europa-league/2017-2018` | 205/205, 329,604 events, 7,364 player rows, 306 MB, 23 min | Grp. A and B crashed on an empty fixtures list (HTTP 200, no 502); re-run clean |
+| Europa League 2016/17 | 13 stages 14177–14368 / 6275 / 250 / 30 | `data/ceu/europa-league/2016-2017` | 205/205, 327,099 events, 7,363 player rows, 301 MB, 23 min | clean |
+| Europa League 2015/16 | 13 stages 12869–13186 / 5849 / 250 / 30 | `data/ceu/europa-league/2015-2016` | 205/205, 326,058 events, 7,368 player rows, 301 MB, 23 min | clean |
+| European Championship 2024 | 7 stages 21399–21415 / 9299 / 247 / 124 | `data/cint/european-championship/2024` | 51/51, 79,992 events, 2,590 player rows, 85 MB, 6 min | clean |
+| European Championship 2020 | 7 stages 16297–16306 / 7329 / 247 / 124 | `data/cint/european-championship/2020` | 51/51, 83,839 events, 2,345 player rows, 87 MB, 6 min | played in 2021 |
+| European Championship 2016 | 10 stages 8987–8996 / 4246 / 247 / 124 | `data/cint/european-championship/2016` | 51/51, 79,709 events, 2,326 player rows, 85 MB, 7 min | clean |
+| FIFA World Cup 2022 | 9 stages 18649–18657 / 8213 / 247 / 36 | `data/cint/fifa-world-cup/2022` | 64/64, 104,665 events, 3,230 player rows, 110 MB, 8 min | clean |
+| FIFA World Cup 2018 | 13 stages 12751–12763 / 5967 / 247 / 36 | `data/cint/fifa-world-cup/2018` | 64/64, 100,650 events, 2,885 player rows, 110 MB, 9 min | clean |
+| UEFA Nations League A 2024/25 | 5 stages 22905–23839 / 9980 / 247 / 683 | `data/cint/uefa-nations-league-a/2024-2025` | 60/60, 94,241 events, 2,718 player rows, 94 MB, 7 min | clean |
+| UEFA Nations League A 2022/23 | 5 stages 20389–21378 / 8869 / 247 / 683 | `data/cint/uefa-nations-league-a/2022-2023` | 42/52 + 10 no-data, 67,828 events, 1,917 player rows, 69 MB, 6 min | no data: 10 — the whole final group matchday (25–27 Sep 2022) and both Finals games of 18 Jun 2023; ids in `summary.json` |
+| UEFA Nations League A 2020/21 | 5 stages 18457–19105 / 8154 / 247 / 683 | `data/cint/uefa-nations-league-a/2020-2021` | 51/52 + 1 no-data, 83,793 events, 2,301 player rows, 83 MB, 6 min | no data: 1457157 (Switzerland 3-0 Ukraine, a Nov 2020 walkover) |
+| UEFA Nations League A 2018/19 | 5 stages 15939–16804 / 7213 / 247 / 683 | `data/cint/uefa-nations-league-a/2018-2019` | 28/28, 46,470 events, 1,263 player rows, 45 MB, 4 min | clean |
+| UEFA Nations League B 2024/25 | 4 stages 22909–22912 / 9981 / 247 / 684 | `data/cint/uefa-nations-league-b/2024-2025` | 48/48, 72,879 events, 2,186 player rows, 72 MB, 5 min | clean |
+| UEFA Nations League B 2022/23 | 4 stages 20399–20402 / 8873 / 247 / 684 | `data/cint/uefa-nations-league-b/2022-2023` | 42/42, 63,603 events, 1,922 player rows, 65 MB, 5 min | clean |
+| UEFA Nations League B 2020/21 | 4 stages 18461–18464 / 8155 / 247 / 684 | `data/cint/uefa-nations-league-b/2020-2021` | 47/48 + 1 no-data, 74,342 events, 2,095 player rows, 74 MB, 5 min | no data: 1457166 (Romania 3-0 Norway, a Nov 2020 walkover) |
+| UEFA Nations League B 2018/19 | 4 stages 15943–15946 / 7214 / 247 / 684 | `data/cint/uefa-nations-league-b/2018-2019` | 24/24, 37,285 events, 1,089 player rows, 36 MB, 3 min | clean |
+| UEFA Nations League C 2024/25 | 4 stages 22913–22916 / 9982 / 247 / 685 | `data/cint/uefa-nations-league-c/2024-2025` | 48/48, 71,241 events, 2,188 player rows, 70 MB, 5 min | clean |
+| UEFA Nations League C 2022/23 | 4 stages 20395–20403 / 8872 / 247 / 685 | `data/cint/uefa-nations-league-c/2022-2023` | 48/48, 71,393 events, 2,183 player rows, 72 MB, 6 min | clean |
+| UEFA Nations League C 2020/21 | 5 stages 18466–19111 / 8156 / 247 / 685 | `data/cint/uefa-nations-league-c/2020-2021` | 52/52, 81,923 events, 2,293 player rows, 81 MB, 6 min | clean |
+| UEFA Nations League C 2018/19 | 4 stages 15947–15950 / 7215 / 247 / 685 | `data/cint/uefa-nations-league-c/2018-2019` | 42/42, 64,044 events, 1,885 player rows, 60 MB, 5 min | clean |
+| UEFA Nations League D 2024/25 | 22917 + 22918 / 9983 / 247 / 686 | `data/cint/uefa-nations-league-d/2024-2025` | 12/12, 17,279 events, 546 player rows, 17 MB, 2 min | clean |
+| UEFA Nations League D 2022/23 | 20394 + 20396 / 8871 / 247 / 686 | `data/cint/uefa-nations-league-d/2022-2023` | 18/18, 25,539 events, 807 player rows, 26 MB, 2 min | clean |
+| UEFA Nations League D 2020/21 | 18470 + 18471 / 8157 / 247 / 686 | `data/cint/uefa-nations-league-d/2020-2021` | 18/18, 25,300 events, 809 player rows, 26 MB, 2 min | clean |
+| UEFA Nations League D 2018/19 | 4 stages 15951–15955 / 7216 / 247 / 686 | `data/cint/uefa-nations-league-d/2018-2019` | 48/48, 72,192 events, 2,101 player rows, 69 MB, 5 min | clean |
+| Africa Cup of Nations 2025 | 7 stages 23785–23791 / 10508 / 247 / 104 | `data/cint/africa-cup-of-nations/2025` | 52/52, 76,043 events, 2,671 player rows, 80 MB, 7 min | clean |
+| Africa Cup of Nations 2023 | 7 stages 22637–22672 / 9869 / 247 / 104 | `data/cint/africa-cup-of-nations/2023` | 52/52, 72,253 events, 2,374 player rows, 77 MB, 7 min | Zambia 1-1 Tanzania (1783957, Grp. F): 854 events with glitched minutes up to 1452 |
+| Africa Cup of Nations 2021 | 7 stages 20076–20082 / 8778 / 247 / 104 | `data/cint/africa-cup-of-nations/2021` | 52/52, 71,908 events, 2,320 player rows, 76 MB, 7 min | clean |
+| Africa Cup of Nations 2019 | 11 stages 17331–17351 / 7707 / 247 / 104 | `data/cint/africa-cup-of-nations/2019` | 52/52, 73,975 events, 2,327 player rows, 80 MB, 8 min | clean |
+| Africa Cup of Nations 2015 | 8 stages 11736–11889 / 5578 / 247 / 104 | `data/cint/africa-cup-of-nations/2015` | 32/32, 43,132 events, 1,440 player rows, 44 MB, 5 min | clean |
+| Copa America 2024 | 5 stages 22767–22868 / 9910 / 247 / 94 | `data/cint/copa-america/2024` | 32/32, 45,933 events, 1,617 player rows, 83 MB, 4 min | clean |
+| Copa America 2019 | 4 stages 17102–17105 / 7656 / 247 / 94 | `data/cint/copa-america/2019` | 26/26, 39,144 events, 1,168 player rows, 65 MB, 3 min | clean |
+| Copa America 2015 | 4 stages 11703–11706 / 5572 / 247 / 94 | `data/cint/copa-america/2015` | 26/26, 39,011 events, 1,173 player rows, 65 MB, 4 min | clean |
+| FIFA Club World Cup 2025 | 9 stages 23861–23869 / 10539 / 247 / 67 | `data/cint/fifa-club-world-cup/2025` | 63/63, 96,924 events, 3,188 player rows, 100 MB, 8 min | clean |
+
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
 needed; on the home server three consecutive runs each minted their own and
 none was refreshed). The only failure mode seen is **the origin answering 502 in bursts**
@@ -581,7 +677,17 @@ substitution runs first and resets `$?`. So every batch log before
 `check_dump` lines were the only real signal. Fixed by capturing `rc=$?`
 straight after the `python3` call (tested with a stand-in `python3` that exits
 3). The fix was swapped in by rename while the eng34 batch was running, so that
-batch keeps executing its already-open old copy.
+batch kept executing its already-open old copy (its log says `exit=0`
+throughout); the re-run list used the fixed runner.
+The eng34-euro-intl batch (393 runs, 21.9 h, 23–24 Sep) met the 502 bursts
+three times: 23:30–00:10 (League One 2022/23: 188 backoffs, 8 matches lost),
+from 08:35 (Champions League 2025/26) and about 10:00–10:45 (Champions League
+2020/21, where two stages crashed because a fixtures month kept answering
+502); between bursts whole hours passed without one backoff. It also met a new
+transient: Europa League 2017/18 Grp. A and B got an **empty fixtures list with
+HTTP 200** (no 502), so the no-fixtures guard stopped them before anything was
+written, while Grp. C 80 s later was fine. All ten incomplete stages were re-run
+afterwards and came back clean with zero backoffs.
 
 ## Running on the home server
 
@@ -652,10 +758,46 @@ lists skipped matches (re-run the same command to fill them). The run's own
 stderr (~1 line per request); drop it for quieter logs — warnings and errors
 still print.
 
+**Long batches: run them as systemd user units.** A batch started with nohup
+from a Claude Code session can die when that session restarts (seen in the
+FotMob project on this server); a transient user unit survives that and logout
+(`Linger=yes`). A unit's default `PATH` resolves `python3` to Debian's
+`/usr/bin/python3`, which has no `curl_cffi`, so pin the pyenv interpreter:
+```
+P=/home/benjamin/.pyenv/versions/3.14.5/bin:/usr/local/bin:/usr/bin:/bin
+systemd-run --user --unit=whoscored-<list> --collect -p WorkingDirectory=$PWD -E PATH=$P \
+  -p StandardOutput=append:$PWD/batches/<list>.log -p StandardError=append:$PWD/batches/<list>.log \
+  /bin/bash ./run_batch.sh batches/<list>.txt
+BP=$(systemctl --user show -p MainPID --value whoscored-<list>)
+systemd-run --user --unit=whoscored-<list>-verify --collect -p WorkingDirectory=$PWD -E PATH=$P \
+  -p StandardOutput=append:$PWD/batches/<list>-verify.log -p StandardError=append:$PWD/batches/<list>-verify.log \
+  /bin/bash ./verify_batch.sh batches/<list>.log $BP
+```
+Every run log's first line should read `DEBUG transport: curl_cffi`. With
+`--collect` a unit disappears when it ends, so `systemctl --user is-active`
+answering `inactive` means finished *or* dead; the batch log's last line tells
+which. The verifier normally exits by itself after the last check ("batch
+process gone"); if it is still active a minute after the batch, stop it with
+`systemctl --user stop whoscored-<list>-verify`. Inside a run, progress is only
+visible as file counts: a run log holds the transport line, warnings/errors and
+the closing summary. The verifier is the signal to watch: `BAD` means files are
+missing, and `BAD  no season dir found for stage N (label)` means the run
+crashed before writing anything (its run log ends in a traceback).
+
 **Verify** when done: `python3 check_dump.py data` — one line per season,
 exit 1 if anything is missing/corrupt (delete corrupt files, re-run
 dump-stage). Move the nohup log into the season folder to keep runs together
 (the Mac runs kept `run.log` / `run1.log` there).
+
+**Wrap-up after a batch.** (1) Every label with a `BAD` line in the verify log
+needs a re-run: copy its list lines into `batches/<list>-rerun.txt` with
+`-rerun` appended to each label and run that list the same way (`dump-stage`
+skips what is on disk, so it fetches only the gaps, or the whole stage if the
+first pass crashed). Never start it while another batch is running. (2) Move
+each `run-<label>.log` into the folder whose `meta.json` has that stageId, as
+`run.log` for the first pass and `run2.log` for the re-run. (3)
+`python3 check_dump.py data` must be all OK. (4) Add the rows to "Runs so far",
+update the totals and the candidates table, commit and push.
 
 ## Open questions / next steps
 1. ~~Live smoke test from the Mac~~ done (19 Sep 2026).
@@ -676,7 +818,9 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    Serie A 2015/16–2024/25 are done too (21 Sep 2026) — same completeness.
    Eredivisie 2015/16–2025/26 and Belgium/Scotland 2020/21–2025/26 (their
    whole Opta era) followed the same day, then Championship, Liga Portugal,
-   Süper Lig and 2. Bundesliga on 22 Sep, Brazil, MLS and Russia on 23 Sep.
+   Süper Lig and 2. Bundesliga on 22 Sep, Brazil, MLS and Russia on 23 Sep,
+   and League One/Two, the Champions League, the Europa League and the
+   international tournaments on 23–24 Sep.
 6. `--gzip` output option for dump-stage (12× smaller, see "Running on the home
    server"); and eventually a reader that flattens `matches/*_matchcentre.json`
    into one events table (match, team, player, type, outcome, x, y, endX, endY,
@@ -699,95 +843,14 @@ dump-stage). Move the nohup log into the season folder to keep runs together
    | ~~Brazil Brasileirão~~ | 31 / 95 | 2015– (11, calendar years) | 4,180 | **done 23 Sep 2026** |
    | ~~Russia Premier League~~ | 182 / 77 | 2015/16– (11) | 2,640 | **done 23 Sep 2026** |
    | ~~USA MLS~~ | 233 / 85 | 2015– (11) | ~5,000 | **done 23 Sep 2026**; 2 stages/season (regular + playoffs), 2020 has 9 (MLS is Back) |
-   | England League One / League Two | 252 / 8, 252 / 9 | 2019/20– (7 each) | 3,900 each | |
-   | Champions League | 250 / 12 | 2015/16– (11) | 1,500 | 9 stages/season to 2023/24 (each group is a stage), 2 since |
-   | Europa League | 250 / 30 | 2015/16– (11) | 2,000 | 13 stages/season to 2020/21, 9 to 2023/24, 2 since |
-   | Euros / World Cup | 247 / 124, 247 / 36 | 2016, 2020, 2024 / 2018, 2022 | 150 / 130 | groups are stages |
-   | UEFA Nations League A–D | 247 / 683–686 | 2018/19– (4 editions) | ~640 | |
-   | AFCON, Copa América, Club World Cup | 247 / 104, 94, 67 | 2015–2025 (5), 2015/2019/2024, 2025 only | small | Copa 2016 & 2021 and CWC before 2025 empty |
+   | ~~England League One / League Two~~ | 252 / 8, 252 / 9 | 2019/20– (7 each) | 3,900 each | **done 24 Sep 2026** |
+   | ~~Champions League~~ | 250 / 12 | 2015/16– (11) | 1,500 | **done 24 Sep 2026**; 9 stages/season to 2023/24 (each group is a stage), 2 since |
+   | ~~Europa League~~ | 250 / 30 | 2015/16– (11) | 2,000 | **done 24 Sep 2026**; 13 stages/season to 2020/21, 9 to 2023/24, 2 since |
+   | ~~Euros / World Cup~~ | 247 / 124, 247 / 36 | 2016, 2020, 2024 / 2018, 2022 | 150 / 130 | **done 24 Sep 2026**; groups are stages |
+   | ~~UEFA Nations League A–D~~ | 247 / 683–686 | 2018/19– (4 editions) | ~640 | **done 24 Sep 2026** |
+   | ~~AFCON, Copa América, Club World Cup~~ | 247 / 104, 94, 67 | 2015–2025 (5), 2015/2019/2024, 2025 only | small | **done 24 Sep 2026**; Copa 2016 & 2021 and CWC before 2025 empty |
    | England League Cup, UEFA Super Cup | 252 / 29, 250 / 62 | 2021/22– (5), 2021–2024 | 450, 4 | marginal |
 
    Sizes: ≈ 1.45 MB and 5.4 s per match (34 min per 380). Build each list with
    `list_stages.py`, and for the multi-stage competitions expect one
    sub-folder per group stage.
-
-## In-flight run (resumed 23 Sep 2026, 21:11) — read this first
-
-A 393-run batch (League One / League Two 2019/20–2025/26, Champions League and
-Europa League 2015/16–2025/26, Euros, World Cups, Nations League A–D, AFCON,
-Copa América, Club World Cup 2025; `batches/eng34-euro-intl.txt`) was started
-at 20:00, stopped deliberately at 20:36 for a model switch (League One 2025/26
-at 402 of 552 match centres, no truncated files; partial stderr log
-`batches/eng34-euro-intl-partial-run-league1-2025.log`), and **resumed at
-21:11 from `batches/eng34-euro-intl-resume.txt`** (the same 393 lines, League
-One 2025/26 first). The resumed run skipped the files already on disk, filled
-the one player-file pair the stop had cut off, and carried on. **It is running
-now: do not start another dump from this IP until it has finished.**
-
-It runs as two systemd user units instead of under nohup, so it survives
-logout (`Linger=yes`) and a Claude Code session restart (the FotMob project
-on this server recorded nohup jobs dying when the session that started them
-restarted):
-
-| unit | runs | log |
-|---|---|---|
-| `whoscored-eng34-resume` | `/bin/bash ./run_batch.sh batches/eng34-euro-intl-resume.txt` | `batches/eng34-euro-intl-resume.log` |
-| `whoscored-eng34-resume-verify` | `/bin/bash ./verify_batch.sh batches/eng34-euro-intl-resume.log <batch MainPID>` | `batches/eng34-euro-intl-resume-verify.log` |
-
-Started from the project dir with
-```
-P=/home/benjamin/.pyenv/versions/3.14.5/bin:/usr/local/bin:/usr/bin:/bin
-systemd-run --user --unit=whoscored-eng34-resume --collect -p WorkingDirectory=$PWD -E PATH=$P \
-  -p StandardOutput=append:$PWD/batches/eng34-euro-intl-resume.log \
-  -p StandardError=append:$PWD/batches/eng34-euro-intl-resume.log \
-  /bin/bash ./run_batch.sh batches/eng34-euro-intl-resume.txt
-BP=$(systemctl --user show -p MainPID --value whoscored-eng34-resume)
-systemd-run --user --unit=whoscored-eng34-resume-verify --collect -p WorkingDirectory=$PWD -E PATH=$P \
-  -p StandardOutput=append:$PWD/batches/eng34-euro-intl-resume-verify.log \
-  -p StandardError=append:$PWD/batches/eng34-euro-intl-resume-verify.log \
-  /bin/bash ./verify_batch.sh batches/eng34-euro-intl-resume.log $BP
-```
-**The `PATH` pin matters.** A user unit's default `PATH` resolves `python3`
-to Debian's `/usr/bin/python3`, which has no `curl_cffi`; the pyenv 3.14.5
-interpreter has `curl_cffi` 0.16.3. Every run log's first line should read
-`DEBUG transport: curl_cffi`.
-
-Status: `systemctl --user is-active whoscored-eng34-resume`. Because of
-`--collect` the unit vanishes when it ends, so `inactive` means finished *or*
-dead; the batch log's last line tells which. Stop with `systemctl --user stop
-whoscored-eng34-resume`; to resume after a stop, cut the list at the
-in-progress line as was done for the resume list (`dump-stage` skips files on
-disk). The verifier does not exit on its own after the final run (it blocks in
-`tail -F`): stop it with `systemctl --user stop whoscored-eng34-resume-verify`
-once the last `check_dump` line is in its log.
-
-Watch `batches/eng34-euro-intl-resume-verify.log` for `BAD` and the batch log
-for the final `done cwc-2025-fifa-club-world-cup-final-st`. **This batch's
-`exit=` values are all 0 whatever happened** (it runs the pre-fix
-`run_batch.sh`, see Lessons), so the verifier is the only signal: a run that
-crashed before writing anything shows as `BAD  no season dir found for stage
-N (label)`, and its run log ends in a traceback. Every label with a `BAD` line
-needs its `dump-stage` re-run after the batch (the wrap-up below); by 10:25 on
-24 Sep that was six stages, all from 502 bursts (League One 2022/23 stage
-21051; Champions League 2025/26 league phase 24796 and final stage 24797;
-2021/22 Grp. H 20090; 2020/21 final stage 19130; 2020/21 Grp. B 18973, the one crash:
-its December fixtures month kept answering 502).
-Inside a run, progress is only visible as file counts
-(`ls <season dir>/matches | grep -c _matchcentre`); run logs stay at one line
-until the closing summary. Expect about 22 h more, i.e. early evening on
-24 Sep. The four "Grp. Stages" lines in the list are commented out on purpose
-(aggregate umbrellas that would duplicate every group match).
-
-**Wrap-up when done** (same as the previous batches, see "Runs so far"): move
-each `run-<label>.log` into its season/stage folder as `run.log` (the folder
-is wherever `meta.json` has that stageId: `data/gb-eng/league-one|league-two/`,
-`data/ceu/champions-league|europa-league/<season>/<stage>/`,
-`data/cint/<tournament>/<year>/<stage>/`); re-run any `BAD` line's
-`dump-stage` command from the list (resumable); `python3 check_dump.py data`
-must be all OK (212 folders before this batch, ~605 after); add the rows to
-"Runs so far" (a per-run row is overkill for ~400 tiny stages — one row per
-competition-season with the stage count is fine); update the "Corpus so far"
-totals and strike the competitions in the candidates table; commit and push.
-Expected quirks: many stages have 1–6 matches; cup ties list `ETScore`/`PKScore`;
-Euro 2020 was played in 2021; the World Cup, AFCON and Copa dropdowns include
-non-Opta editions that were left out of the list.

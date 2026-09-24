@@ -1,0 +1,13 @@
+# Re-run of the stages whose check was BAD in batches/eng34-euro-intl-resume-verify.log (24 Sep 2026).
+# All were transient: 502 bursts or empty fixture lists. dump-stage skips files already on disk.
+# Labels carry -rerun so the first pass's run-<label>.log is kept. stage region tournament season label
+21051 252 8 9142 league1-2022-league-one-rerun  # League One | 77 match days
+24796 250 12 10903 ucl-2025-champions-league-rerun  # Champions League | 16 match days
+24797 250 12 10903 ucl-2025-champions-league-final-stage-rerun  # Champions League Final Stage | 17 match days
+20090 250 12 8623 ucl-2021-champions-league-grp-h-rerun  # Champions League Grp. H | 6 match days
+19130 250 12 8177 ucl-2020-champions-league-final-stage-rerun  # Champions League Final Stage | 17 match days
+18973 250 12 8177 ucl-2020-champions-league-grp-b-rerun  # Champions League Grp. B | 6 match days
+18975 250 12 8177 ucl-2020-champions-league-grp-d-rerun  # Champions League Grp. D | 6 match days
+18978 250 12 8177 ucl-2020-champions-league-grp-g-rerun  # Champions League Grp. G | 6 match days
+15490 250 30 6843 uel-2017-europa-league-grp-a-rerun  # Europa League Grp. A | 6 match days
+15491 250 30 6843 uel-2017-europa-league-grp-b-rerun  # Europa League Grp. B | 6 match days
