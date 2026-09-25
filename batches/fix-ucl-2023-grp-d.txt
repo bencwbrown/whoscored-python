@@ -1,0 +1,2 @@
+# Repair: Champions League 2023/24 Grp. D lost its xG team table to a timeout (summary.json errors); re-run to refetch it.
+22491 250 12 9664 ucl-2023-champions-league-grp-d-fix  # Champions League Grp. D | 6 match days

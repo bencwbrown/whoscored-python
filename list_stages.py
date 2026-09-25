@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List every stage of a tournament over a range of seasons, with its Opta flag.
 
-    python3 list_stages.py REGION TOURNAMENT [--from 2015/2016] [--to 2025/2026] [--label eredivisie]
+    python3 list_stages.py REGION TOURNAMENT [--from 2015/2016] [--to 2025/2026] [--label eredivisie] [--no-cache]
 
 Prints one "stage region tournament season label  # stage name | opta | dates" line per
 stage, ready to paste into a run_batch.sh list (comment out the non-Opta stages).
@@ -15,8 +15,11 @@ def main():
     ap.add_argument("region", type=int); ap.add_argument("tournament", type=int)
     ap.add_argument("--from", dest="lo", default="2015/2016"); ap.add_argument("--to", dest="hi", default="2025/2026")
     ap.add_argument("--label", default=None)
+    ap.add_argument("--no-cache", action="store_true",
+                    help="fetch every page live; the default reuses cache/ (entries never expire), which can hide "
+                         "stages created since, so use this for seasons still being played")
     a = ap.parse_args()
-    ws = WhoScored()
+    ws = WhoScored(cache_dir=None) if a.no_cache else WhoScored()
     tp = ws.tournament_page((a.region, a.tournament))
     label = a.label or f"t{a.tournament}"
     seasons = [s for s in tp["seasons"] if a.lo <= s["name"] <= a.hi]

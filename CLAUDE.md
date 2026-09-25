@@ -14,7 +14,15 @@ CLI + this file).
 | `test_offline.py` | replays the HAR through every client method — `python3 test_offline.py path/to.har` (all pass as of writing; the HAR lives at `~/Downloads/whoscored-web-filtered.har` on the Mac, 62 MB, not needed for live use) |
 | `check_dump.py` | verifies dump output: `python3 check_dump.py data` (every season) or one season dir; exit 1 if anything is missing/corrupt |
 | `run_batch.sh` / `verify_batch.sh` | sequential batch runner (`nohup ./run_batch.sh batches/<list>.txt > batches/<list>.log &`) and its companion that runs `check_dump.py` on each season as it finishes (`./verify_batch.sh batches/<list>.log <batch pid>`); list lines are `stage region tournament season label`, `#` comments allowed anywhere |
-| `list_stages.py` | `python3 list_stages.py REGION TOURNAMENT --label x [--from 2015/2016 --to 2025/2026]` prints one batch-list line per stage of every season with its Opta flag and date range — the way to build a new list (non-Opta stages come out commented) |
+| `list_stages.py` | `python3 list_stages.py REGION TOURNAMENT --label x [--from 2015/2016 --to 2025/2026] [--no-cache]` prints one batch-list line per stage of every season with its Opta flag and date range — the way to build a new list (non-Opta stages come out commented). Without `--no-cache` it reads pages from `cache/`, whose entries never expire, so use `--no-cache` for seasons still being played |
+| `start_batch.sh` | starts a batch list as two systemd user units (`run_batch.sh` + `verify_batch.sh`) with the pyenv interpreter pinned; refuses while another `whoscored-*` unit runs, on repeated labels, on a leftover `run-<label>.log` of the list, or without `curl_cffi`; rotates an older log of the same list; `--dry-run` only checks |
+| `batch_status.py` | progress of a batch (`python3 batch_status.py batches/<list>.txt`): runs done, the run in progress, BAD checks and their cause (`transient` = 5xx after all back-offs or an empty fixtures response) |
+| `wrapup_batch.py` | after a batch: writes `batches/<list>-rerun.txt` for every stage not OK, files each `run-<label>.log` into its stage folder (`run.log`, then `run2.log`, …), prints the runs-table rows; pass the list and its re-run list(s) together, later results win; dry run unless `--execute`. `batchlib.py` holds the shared parsing |
+| `build_current_list.py` | writes the batch list of the seasons in progress for every competition in `data/` (`--from 2026 --to 2027 --out batches/current-2026.txt`), live pages only |
+| `inventory.py` | coverage table per competition (Markdown, the one in `README.md`) or per stage folder (`--csv`); `--check-log` adds event counts |
+| `scan_opta_coverage.py` | `sample` the daily livescores feed (three days a month) for `isOpta` flags, `report` what is flagged but not in `data/` |
+| `README.md` | the corpus for consumers (the football-dashboard): layout, file schemas, identifiers, coverage, quirks, scripts and the maintenance routine |
+| `reference/` | `satisfied-event-types.json` (219 `satisfiedEventsTypes` ids → names) and `formations.json` (`formationId` → name), from a match page's `args` block |
 | `batches/` | the lists used so far and their logs |
 | `cache/` | on-disk response cache for ad-hoc calls (created on first live run; `--no-cache` to bypass — always for bulk dumps) |
 | `data/<region>/<tournament>/<season>/` | dump-stage output (see "Corpus-building recipe"); **not** part of the code, ~550 MB per 380-match season |
@@ -363,7 +371,9 @@ such matches across the 55 seasons, all in 2019/20–2023/24 and clustered in
   liga-profesional (ar) 2023: [1730736] (River Plate 1-0 Defensa y Justicia)
   copa-libertadores 2024: 15 — São Paulo 2-0 Cobresal (Grp. B, 1811519) and all 14 first legs from
     the round of 16 to the semi-finals, every one listed **0-0** (placeholders, as in the MLS
-    play-offs); the second legs and the final have data
+    play-offs); the second legs have data. The final (1871166, Atlético MG–Botafogo, 30 Nov
+    2024) is still listed as scheduled (status 1, no score), so it is not downloaded, and its
+    match centre answers `null` too
 A second signature (Belgium 2021/22 1547045, OH Leuven–KV Mechelen 15 Jan 2022,
 recorded 0-0 FT): the feeds redirect to `/404.html` even with a fresh token and
 the `/live` page has no data blocks at all. `dump_stage` confirms via the page
@@ -715,7 +725,7 @@ Rows below are one per competition-season (`batches/eng34-euro-intl.txt`, 23–2
 | Eliteserien 2016 | 13179 / 6115 / 165 / 41 | `data/no/eliteserien/2016` | 240/240, 352,184 events, 8,555 player rows, 324 MB, 22 min | clean |
 | Allsvenskan 2017 | 14410 / 6594 / 212 / 40 | `data/se/allsvenskan/2017` | 240/240, 374,592 events, 8,603 player rows, 342 MB, 22 min | clean |
 | Allsvenskan 2016 | 13224 / 6127 / 212 / 40 | `data/se/allsvenskan/2016` | 238/238, 370,764 events, 8,536 player rows, 339 MB, 21 min | 240 fixture rows, 2 abandoned (status 5, not dumped): IFK Göteborg–Malmö, Jönköpings Södra–Östersund |
-| Copa Libertadores 2024 | 9 stages 23024–23361 / 9923 / 265 / 105 | `data/csa/copa-libertadores/2024` | 109/124 + 15 no-data, 156,362 events, 4,979 player rows, 155 MB, 13 min | 8 groups + final stage (umbrella left out); no data: 15 — São Paulo 2-0 Cobresal (Grp. B) and every first leg from the round of 16 to the semi-finals, listed 0-0 (placeholders, as in the MLS play-offs) |
+| Copa Libertadores 2024 | 9 stages 23024–23361 / 9923 / 265 / 105 | `data/csa/copa-libertadores/2024` | 109/124 + 15 no-data, 156,362 events, 4,979 player rows, 155 MB, 13 min | 8 groups + final stage (umbrella left out); no data: 15 — São Paulo 2-0 Cobresal (Grp. B) and every first leg from the round of 16 to the semi-finals, listed 0-0 (placeholders, as in the MLS play-offs); the final (1871166) is still listed as scheduled and its match centre is `null` |
 | Nations League A/B promotion play-off 2024/25 | 24238 / 10654 / 247 / 768 | `data/cint/uefa-nations-league-a-qualification/2024-2025` | 8/8, 12,240 events, 365 player rows, 12 MB, 1 min | Mar 2025 |
 | Nations League B/C promotion play-off 2024/25 | 24239 / 10655 / 247 / 769 | `data/cint/uefa-nations-league-b-qualification/2024-2025` | 8/8, 12,524 events, 366 player rows, 13 MB, 1 min | Mar 2025 |
 | FIFA Women's World Cup 2023 | 9 stages 22278–22286 / 9745 / 247 / 738 | `data/cint/fifa-women-s-world-cup/2023` | 64/64, 104,015 events, 2,905 player rows, 100 MB, 8 min | clean |
@@ -789,6 +799,14 @@ written, while Grp. C 80 s later was fine. All ten incomplete stages were re-run
 afterwards and came back clean with zero backoffs. The next batch
 (arg-chn-wsl-nordic-intl, 93 runs, 9.8 h overnight 24–25 Sep) had no backoff at
 all, so the bursts come and go rather than being a steady rate.
+**Season-table failures were invisible until 25 Sep 2026.** `dump-stage` records a
+failed team/player season-table request only in `summary.json` `errors`, and
+`check_dump.py` did not look at those files, so Champions League 2023/24 Grp. D
+passed every check without `teams_xg-teamstats_summary.json` (a 30 s timeout).
+`check_dump.py` now requires all eight season tables; that folder was the only
+one affected and was repaired by re-running its stage
+(`batches/fix-ucl-2023-grp-d.txt`, the first batch run through `start_batch.sh`
+and `wrapup_batch.py`).
 
 ## Running on the home server
 
@@ -859,7 +877,8 @@ lists skipped matches (re-run the same command to fill them). The run's own
 stderr (~1 line per request); drop it for quieter logs — warnings and errors
 still print.
 
-**Long batches: run them as systemd user units.** A batch started with nohup
+**Long batches: run them as systemd user units** — `./start_batch.sh batches/<list>.txt`
+does all of the following. A batch started with nohup
 from a Claude Code session can die when that session restarts (seen in the
 FotMob project on this server); a transient user unit survives that and logout
 (`Linger=yes`). A unit's default `PATH` resolves `python3` to Debian's
@@ -896,7 +915,8 @@ names collide (all twelve "World Cup Qualification UEFA 1st Round Grp. X"
 stages got one label). Check a list with
 `awk '!/^#/ && NF {print $5}' LIST | sort | uniq -d` (must print nothing).
 
-**Wrap-up after a batch.** (1) Every label with a `BAD` line in the verify log
+**Wrap-up after a batch** — `python3 wrapup_batch.py batches/<list>.txt [--execute]`
+does steps 1–2 and prints the rows for step 4. (1) Every label with a `BAD` line in the verify log
 needs a re-run: copy its list lines into `batches/<list>-rerun.txt` with
 `-rerun` appended to each label and run that list the same way (`dump-stage`
 skips what is on disk, so it fetches only the gaps, or the whole stage if the
@@ -906,7 +926,8 @@ each `run-<label>.log` into the folder whose `meta.json` has that stageId, as
 `python3 check_dump.py data` must be all OK. (4) Add the rows to "Runs so far",
 update the totals and the candidates table, commit and push.
 
-**Current seasons.** `batches/current-2026.txt` lists the seasons in progress
+**Current seasons** (rebuild the list with `build_current_list.py` when knockout
+rounds or next seasons appear). `batches/current-2026.txt` lists the seasons in progress
 (2026/27, and calendar 2026 for Brazil and MLS) of every corpus competition
 that is Opta this season. `dump-stage` only takes finished matches and skips
 files on disk, so a top-up is re-running that list as a batch (recipe above):

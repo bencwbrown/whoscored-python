@@ -10,6 +10,10 @@ a re-run:  python3 check_dump.py data || python3 whoscored.py dump-stage ...
 import json, os, sys, statistics as st
 from pathlib import Path
 
+SEASON_TABLES = ["teams_summaryteam_all.json", "teams_summaryteam_offensive.json", "teams_summaryteam_defensive.json",
+                 "teams_xg-teamstats_summary.json", "players_summary_all.json", "players_summary_offensive.json",
+                 "players_summary_defensive.json", "players_summary_passing.json"]
+
 
 def check_season(d: Path) -> bool:
     fixtures = json.loads((d / "fixtures.json").read_text())
@@ -48,6 +52,11 @@ def check_season(d: Path) -> bool:
             bad.append(f"{p.name}: {ex}")
     if not fixtures:
         bad.append("no fixtures at all (empty dump — the fixtures feed failed; delete the dir and re-run)")
+    # The season tables are written by every dump-stage run; a request that failed is only
+    # recorded in summary.json "errors", so check that each file is there (re-run to refetch).
+    for name in SEASON_TABLES:
+        if not (d / name).exists():
+            missing.append(name)
     size = sum(f.stat().st_size for f in d.rglob("*") if f.is_file()) / 1e6
     ok = not missing and not bad
     print(f"{'OK ' if ok else 'BAD'} {d}  fixtures={len(fixtures)} finished={len(finished)} "
