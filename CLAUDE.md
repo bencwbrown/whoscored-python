@@ -958,3 +958,18 @@ update the totals and the candidates table, commit and push.
    any sampled day. Seasons still being played (2026/27, calendar 2026) are not
    in the corpus. First seasons before 2015/16 come from nine sampled March
    Saturdays; confirm per league with `list_stages.py` before a batch.
+
+## In-flight run (started 25 Sep 2026, 11:23) — read this first
+
+`batches/current-2026.txt`: the current seasons (2026/27 and calendar 2026)
+of every corpus competition that is Opta this season — 34 stages: 16 domestic
+leagues including the WSL, the Champions League and Europa League league
+phases, the 14 new Nations League groups (started 24 Sep), Brasileirão and MLS
+2026. Roughly 1,700 finished matches, about 3 h. Units
+`whoscored-current-2026` and `whoscored-current-2026-verify` (recipe under
+"Long batches"). **Do not start another dump from this IP until it has
+finished.** These seasons are partial: `dump-stage` takes finished matches
+only, so re-running the same list later tops them up (only new matches are
+fetched; `fixtures.json` and the season tables are refreshed). Not Opta this
+season, so not in the list: Argentina, China, Eliteserien, Allsvenskan,
+Libertadores 2026.
