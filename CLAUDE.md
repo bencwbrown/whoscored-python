@@ -80,8 +80,18 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
 * **Plus (24 Sep 2026, `batches/wc2026.txt`, 13 min):** the 2026 World Cup —
   12 groups and the knockout stage, 104/104 match centres, ~164 K events,
   167 MB, clean. Grand total: 618 season/stage folders, 66,482 match centres,
-  ~101 M events. A second batch of competitions found on 24 Sep is running
-  (see "In-flight run" at the end).
+  ~101 M events.
+* **Plus (24–25 Sep 2026, `batches/arg-chn-wsl-nordic-intl.txt`, 9.8 h):**
+  Argentina Liga Profesional 2016–2023, China Super League 2016–2020, Women's
+  Super League 2022/23–2025/26, Eliteserien and Allsvenskan 2016–2017, Copa
+  Libertadores 2024, Women's World Cup 2023, Women's EURO 2025, EURO 2024
+  qualifying and the Nations League EURO play-off paths (2020, 2024), UEFA World
+  Cup qualifying 2021/22 and 2025/26, the March 2025 Nations League promotion
+  play-offs and the 2022–2024 Community Shields — 93 stage runs, 6,292 match
+  centres (+16 no-data), ~9.3 M events, 8.8 GB; zero backoffs, zero errors, no
+  re-runs. Grand total: 22 leagues plus 14 cup and international competitions,
+  711 season/stage folders, 72,774 match centres, ~111 M events, ~105 GB,
+  `check_dump.py data` 711/711 OK (25 Sep 2026).
 * **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
   0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
   in 90 min with 2 × 502 in total; the 40-season batch then ran 21 h
@@ -341,6 +351,10 @@ such matches across the 55 seasons, all in 2019/20–2023/24 and clustered in
     Finals games of 18 Jun 2023 (third place, final); ids in the five `summary.json` files
   uefa-nations-league-a 2020-2021/grp-4: [1457157]; uefa-nations-league-b 2020-2021/grp-1: [1457166]
     — the Nov 2020 COVID walkovers (Switzerland 3-0 Ukraine, Romania 3-0 Norway), never played
+  liga-profesional (ar) 2023: [1730736] (River Plate 1-0 Defensa y Justicia)
+  copa-libertadores 2024: 15 — São Paulo 2-0 Cobresal (Grp. B, 1811519) and all 14 first legs from
+    the round of 16 to the semi-finals, every one listed **0-0** (placeholders, as in the MLS
+    play-offs); the second legs and the final have data
 A second signature (Belgium 2021/22 1547045, OH Leuven–KV Mechelen 15 Jan 2022,
 recorded 0-0 FT): the feeds redirect to `/404.html` even with a fresh token and
 the `/live` page has no data blocks at all. `dump_stage` confirms via the page
@@ -367,7 +381,12 @@ League 2021/22 1592276 West Ham 0-1 Dinamo Zagreb: 9 events with `minute` up to
 1452 — the same kind of glitch). A different kind: League One and League Two
 2019/20 have 51 matches, almost all between 11 Jan and 8 Feb 2020, whose
 streams span the whole match but carry only ~280–380 events (median ~1,450):
-thin collection, not truncation. `check_dump.py` prints the
+thin collection, not truncation. Later finds: Argentina 2016/17 1122127
+Belgrano 0-1 Defensa y Justicia stops at minute 5 (107 events); EURO 2024
+qualifying 1691295 Belgium 1-1 Sweden stops at minute 47 because it was
+abandoned at half-time after the Brussels shooting (result kept); the Aug 2023
+Community Shield 1727102 Arsenal 1-1 Man City has 256 events over the whole
+match. `check_dump.py` prints the
 per-season minimum event count so these stand out; filter on event count or
 `secondHalfStartedAtUtc` when analysing.
 
@@ -663,6 +682,40 @@ Rows below are one per competition-season (`batches/eng34-euro-intl.txt`, 23–2
 | Copa America 2015 | 4 stages 11703–11706 / 5572 / 247 / 94 | `data/cint/copa-america/2015` | 26/26, 39,011 events, 1,173 player rows, 65 MB, 4 min | clean |
 | FIFA Club World Cup 2025 | 9 stages 23861–23869 / 10539 / 247 / 67 | `data/cint/fifa-club-world-cup/2025` | 63/63, 96,924 events, 3,188 player rows, 100 MB, 8 min | clean |
 | FIFA World Cup 2026 | 13 stages 23752–23764 / 10498 / 247 / 36 | `data/cint/fifa-world-cup/2026` | 104/104, 163,707 events, 5,323 player rows, 167 MB, 13 min | `batches/wc2026.txt`, 24 Sep 2026; clean |
+| Argentina Liga Profesional 2023 | 21480 / 9326 / 11 / 68 | `data/ar/liga-profesional/2023` | 378/379 + 1 no-data, 565,222 events, 17,278 player rows, 554 MB, 34 min | no data: 1730736 (River Plate 1-0 Defensa y Justicia) |
+| Argentina Liga Profesional 2022 | 20951 / 9081 / 11 / 68 | `data/ar/liga-profesional/2022` | 378/378, 565,604 events, 17,081 player rows, 553 MB, 34 min | clean |
+| Argentina Liga Profesional 2021 | 19893 / 8679 / 11 / 68 | `data/ar/liga-profesional/2021` | 325/325, 498,829 events, 14,549 player rows, 486 MB, 29 min | clean |
+| Argentina Liga Profesional 2019/20 | 17737 / 7905 / 11 / 68 | `data/ar/liga-profesional/2019-2020` | 276/276, 418,843 events, 9,936 player rows, 379 MB, 24 min | clean |
+| Argentina Liga Profesional 2018/19 | 16537 / 7460 / 11 / 68 | `data/ar/liga-profesional/2018-2019` | 325/325, 488,382 events, 11,708 player rows, 442 MB, 29 min | clean |
+| Argentina Liga Profesional 2017/18 | 15436 / 6995 / 11 / 68 | `data/ar/liga-profesional/2017-2018` | 378/378, 566,074 events, 13,608 player rows, 515 MB, 33 min | clean |
+| Argentina Liga Profesional 2016/17 | 14066 / 6484 / 11 / 68 | `data/ar/liga-profesional/2016-2017` | 450/450, 653,609 events, 16,207 player rows, 598 MB, 40 min | Belgrano 0-1 Defensa y Justicia (1122127): 107 events, stream stops at minute 5 |
+| Argentina Liga Profesional 2016 | 13288 / 6144 / 11 / 68 | `data/ar/liga-profesional/2016` | 240/240, 351,840 events, 8,640 player rows, 321 MB, 21 min | the 2016 transition tournament (30 teams, two zones), stage "Primera Division" |
+| China Super League 2020 | 4 stages 18518–18964 / 8122 / 45 / 162 | `data/cn/super-league/2020` | 160/160, 227,024 events, 7,282 player rows, 224 MB, 15 min | COVID format: 2 groups + championship play-off + placement matches |
+| China Super League 2019 | 17135 / 7667 / 45 / 162 | `data/cn/super-league/2019` | 240/240, 335,120 events, 8,635 player rows, 312 MB, 22 min | clean |
+| China Super League 2018 | 15995 / 7242 / 45 / 162 | `data/cn/super-league/2018` | 240/240, 324,101 events, 8,631 player rows, 304 MB, 22 min | clean |
+| China Super League 2017 | 14726 / 6685 / 45 / 162 | `data/cn/super-league/2017` | 240/240, 331,355 events, 8,639 player rows, 309 MB, 22 min | clean |
+| China Super League 2016 | 13418 / 6213 / 45 / 162 | `data/cn/super-league/2016` | 240/240, 327,492 events, 8,637 player rows, 306 MB, 21 min | clean |
+| Women's Super League 2025/26 | 24715 / 10859 / 252 / 739 | `data/gb-eng/women-s-super-league/2025-2026` | 132/132, 201,120 events, 5,159 player rows, 187 MB, 12 min | clean |
+| Women's Super League 2024/25 | 23583 / 10423 / 252 / 739 | `data/gb-eng/women-s-super-league/2024-2025` | 132/132, 202,581 events, 5,166 player rows, 188 MB, 12 min | clean |
+| Women's Super League 2023/24 | 22348 / 9772 / 252 / 739 | `data/gb-eng/women-s-super-league/2023-2024` | 132/132, 205,335 events, 5,102 player rows, 191 MB, 12 min | clean |
+| Women's Super League 2022/23 | 22334 / 9767 / 252 / 739 | `data/gb-eng/women-s-super-league/2022-2023` | 132/132, 189,173 events, 4,940 player rows, 177 MB, 12 min | clean |
+| Eliteserien 2017 | 14501 / 6609 / 165 / 41 | `data/no/eliteserien/2017` | 240/240, 346,654 events, 8,560 player rows, 319 MB, 22 min | clean |
+| Eliteserien 2016 | 13179 / 6115 / 165 / 41 | `data/no/eliteserien/2016` | 240/240, 352,184 events, 8,555 player rows, 324 MB, 22 min | clean |
+| Allsvenskan 2017 | 14410 / 6594 / 212 / 40 | `data/se/allsvenskan/2017` | 240/240, 374,592 events, 8,603 player rows, 342 MB, 22 min | clean |
+| Allsvenskan 2016 | 13224 / 6127 / 212 / 40 | `data/se/allsvenskan/2016` | 238/238, 370,764 events, 8,536 player rows, 339 MB, 21 min | 240 fixture rows, 2 abandoned (status 5, not dumped): IFK Göteborg–Malmö, Jönköpings Södra–Östersund |
+| Copa Libertadores 2024 | 9 stages 23024–23361 / 9923 / 265 / 105 | `data/csa/copa-libertadores/2024` | 109/124 + 15 no-data, 156,362 events, 4,979 player rows, 155 MB, 13 min | 8 groups + final stage (umbrella left out); no data: 15 — São Paulo 2-0 Cobresal (Grp. B) and every first leg from the round of 16 to the semi-finals, listed 0-0 (placeholders, as in the MLS play-offs) |
+| Nations League A/B promotion play-off 2024/25 | 24238 / 10654 / 247 / 768 | `data/cint/uefa-nations-league-a-qualification/2024-2025` | 8/8, 12,240 events, 365 player rows, 12 MB, 1 min | Mar 2025 |
+| Nations League B/C promotion play-off 2024/25 | 24239 / 10655 / 247 / 769 | `data/cint/uefa-nations-league-b-qualification/2024-2025` | 8/8, 12,524 events, 366 player rows, 13 MB, 1 min | Mar 2025 |
+| FIFA Women's World Cup 2023 | 9 stages 22278–22286 / 9745 / 247 / 738 | `data/cint/fifa-women-s-world-cup/2023` | 64/64, 104,015 events, 2,905 player rows, 100 MB, 8 min | clean |
+| UEFA Women's EURO 2025 | 5 stages 24604–24608 / 10791 / 247 / 775 | `data/cint/uefa-women-s-euro/2025` | 31/31, 47,358 events, 1,413 player rows, 49 MB, 4 min | clean |
+| EURO qualifying 2023 | 10 stages 21405–21414 / 10118 / 250 / 751 | `data/ceu/european-championship-qualification/2023` | 230/230, 352,308 events, 10,514 player rows, 355 MB, 25 min | EURO 2024 qualifying, 10 groups; Belgium 1-1 Sweden (1691295) stops at minute 47: abandoned at half-time after the Brussels shooting, result kept |
+| EURO qualifying 2022/23 | 3 stages 22712–22715 / 10295 / 250 / 751 | `data/ceu/european-championship-qualification/2022-2023` | 9/9, 14,172 events, 414 player rows, 15 MB, 2 min | Nations League A–C play-off paths for EURO 2024 (Mar 2024) |
+| EURO qualifying 2018/19 | 4 stages 16805–18101 / 10296 / 250 / 751 | `data/ceu/european-championship-qualification/2018-2019` | 12/12, 21,430 events, 540 player rows, 22 MB, 2 min | Nations League A–D play-off paths for EURO 2020 (Oct–Nov 2020) |
+| World Cup qualifying UEFA 2025/26 | 13 stages 23968–24949 / 10555 / 247 / 721 | `data/cint/world-cup-qualification-uefa/2025-2026` | 204/204, 305,101 events, 9,332 player rows, 303 MB, 23 min | 12 groups + 2nd round (umbrella left out) |
+| World Cup qualifying UEFA 2021/22 | 11 stages 19177–20312 / 8943 / 247 / 721 | `data/cint/world-cup-qualification-uefa/2021-2022` | 258/258, 406,817 events, 11,679 player rows, 403 MB, 28 min | 10 groups + 2nd round |
+| Community Shield 2023/24 | 23318 / 10275 / 252 / 96 | `data/gb-eng/community-shield/2023-2024` | 1/1, 1,427 events, 40 player rows, 2 MB, <1 min | the Aug 2024 match |
+| Community Shield 2022/23 | 22096 / 9631 / 252 / 96 | `data/gb-eng/community-shield/2022-2023` | 1/1, 256 events, 40 player rows, 1 MB, <1 min | the Aug 2023 match: Arsenal 1-1 Man City (1727102), a thin 256-event stream over the full match |
+| Community Shield 2021/22 | 20923 / 9068 / 252 / 96 | `data/gb-eng/community-shield/2021-2022` | 1/1, 1,507 events, 40 player rows, 2 MB, <1 min | the Jul 2022 match |
 
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
 needed; on the home server three consecutive runs each minted their own and
@@ -697,7 +750,9 @@ from 08:35 (Champions League 2025/26) and about 10:00–10:45 (Champions League
 transient: Europa League 2017/18 Grp. A and B got an **empty fixtures list with
 HTTP 200** (no 502), so the no-fixtures guard stopped them before anything was
 written, while Grp. C 80 s later was fine. All ten incomplete stages were re-run
-afterwards and came back clean with zero backoffs.
+afterwards and came back clean with zero backoffs. The next batch
+(arg-chn-wsl-nordic-intl, 93 runs, 9.8 h overnight 24–25 Sep) had no backoff at
+all, so the bursts come and go rather than being a steady rate.
 
 ## Running on the home server
 
@@ -885,16 +940,16 @@ update the totals and the candidates table, commit and push.
    | competition | ids `r / t` | Opta seasons | ≈ matches | status |
    |---|---|---|---|---|
    | ~~World Cup 2026~~ | 247 / 36 | 2026 | 104 | **done 24 Sep 2026** |
-   | Argentina Liga Profesional | 11 / 68 | 2016, 2016/17–2019/20, 2021–2023 | 2,750 | in the running batch |
-   | China Super League | 45 / 162 | 2016–2020 (2020: 2 groups + 2 play-off stages) | 1,100 | in the running batch |
-   | England Women's Super League | 252 / 739 | 2022/23– | 530 + current | in the running batch (to 2025/26) |
-   | Norway Eliteserien, Sweden Allsvenskan | 165 / 41, 212 / 40 | 2016, 2017 | 480 each | in the running batch |
-   | Copa Libertadores | 265 / 105 | 2024 only | 125 | in the running batch |
-   | EURO qualifying | 250 / 751 | 2023 groups + Nations League EURO play-off paths of 2020 and 2024 | 250 | in the running batch |
-   | World Cup qualifying UEFA | 247 / 721 | 2021/22, 2025/26 | 460 | in the running batch |
-   | Women's World Cup, Women's EURO | 247 / 738, 247 / 775 | 2023; 2025 | 64; 31 | in the running batch |
-   | Nations League A/B promotion play-offs | 247 / 768, 769 | Mar 2025 | 16 | in the running batch |
-   | Community Shield | 252 / 96 | the 2022, 2023 and 2024 matches | 3 | in the running batch |
+   | ~~Argentina Liga Profesional~~ | 11 / 68 | 2016, 2016/17–2019/20, 2021–2023 | 2,750 | **done 25 Sep 2026** |
+   | ~~China Super League~~ | 45 / 162 | 2016–2020 (2020: 2 groups + 2 play-off stages) | 1,100 | **done 25 Sep 2026** |
+   | ~~England Women's Super League~~ | 252 / 739 | 2022/23– | 530 + current | **done 25 Sep 2026** (WSL to 2025/26) |
+   | ~~Norway Eliteserien, Sweden Allsvenskan~~ | 165 / 41, 212 / 40 | 2016, 2017 | 480 each | **done 25 Sep 2026** |
+   | ~~Copa Libertadores~~ | 265 / 105 | 2024 only | 125 | **done 25 Sep 2026** |
+   | ~~EURO qualifying~~ | 250 / 751 | 2023 groups + Nations League EURO play-off paths of 2020 and 2024 | 250 | **done 25 Sep 2026** |
+   | ~~World Cup qualifying UEFA~~ | 247 / 721 | 2021/22, 2025/26 | 460 | **done 25 Sep 2026** |
+   | ~~Women's World Cup, Women's EURO~~ | 247 / 738, 247 / 775 | 2023; 2025 | 64; 31 | **done 25 Sep 2026** |
+   | ~~Nations League A/B promotion play-offs~~ | 247 / 768, 769 | Mar 2025 | 16 | **done 25 Sep 2026** |
+   | ~~Community Shield~~ | 252 / 96 | the 2022, 2023 and 2024 matches | 3 | **done 25 Sep 2026** |
    | Seasons before 2015/16 | — | big five from 2009/10; Championship, Eredivisie from 2013/14; MLS from 2013; RPL, Süper Lig, UCL 2014/15 at least | ≈ 14,000 | not queued (owner: 2015 on first); 2008/09 and earlier have no events |
 
    No Opta stage in any season 2015–2026: Conference League, Copa
@@ -903,17 +958,3 @@ update the totals and the candidates table, commit and push.
    any sampled day. Seasons still being played (2026/27, calendar 2026) are not
    in the corpus. First seasons before 2015/16 come from nine sampled March
    Saturdays; confirm per league with `list_stages.py` before a batch.
-
-## In-flight run (started 24 Sep 2026, 22:51) — read this first
-
-`batches/arg-chn-wsl-nordic-intl.txt`: 93 stages, ≈ 6,300 matches, about
-10 h (expect it to end around 09:00 on 25 Sep) — every "in the running batch"
-row of the table above. Units `whoscored-arg-chn-wsl-nordic-intl` and
-`whoscored-arg-chn-wsl-nordic-intl-verify`, started with the recipe under
-"Long batches"; logs `batches/arg-chn-wsl-nordic-intl{,-verify}.log`. **Do
-not start another dump from this IP until it has finished.** It runs the fixed
-`run_batch.sh`, so its `exit=` values are real. Labels were written by hand
-(unique), and the two "Grp. Stages" umbrellas (Libertadores 2024, World Cup
-qualifying 2025/26) are left out on purpose. When it ends, follow "Wrap-up
-after a batch", add one runs-table row per competition-season, and turn the
-"in the running batch" rows above into "done".
