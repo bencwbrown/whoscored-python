@@ -92,6 +92,15 @@ Dependencies: stdlib only for offline replay. Live: `pip install curl_cffi`
   re-runs. Grand total: 22 leagues plus 14 cup and international competitions,
   711 season/stage folders, 72,774 match centres, ~111 M events, ~105 GB,
   `check_dump.py data` 711/711 OK (25 Sep 2026).
+* **Plus (25 Sep 2026, `batches/current-2026.txt`, 2.7 h):** the seasons in
+  progress — 2026/27 of the 16 domestic leagues (with the WSL), the Champions
+  League and Europa League league phases and the new Nations League A–D, and
+  Brasileirão and MLS 2026 — 34 stage runs, 1,652 finished matches as of
+  25 Sep 2026, ~2.5 M events, 2.4 GB, 8 backoffs, no re-runs. These seasons are
+  partial; top them up by re-running the list (see "Current seasons" under
+  "Running on the home server"). Grand total: 745 season/stage folders, 74,426
+  match centres, ~113.5 M events, ~108 GB, `check_dump.py data` 745/745 OK
+  (25 Sep 2026).
 * **Home server verified 20 Sep 2026** (Debian, Python 3.14.5, `curl_cffi`
   0.16.3, residential IP): no Cloudflare challenge, three seasons back to back
   in 90 min with 2 × 502 in total; the 40-season batch then ran 21 h
@@ -386,7 +395,10 @@ Belgrano 0-1 Defensa y Justicia stops at minute 5 (107 events); EURO 2024
 qualifying 1691295 Belgium 1-1 Sweden stops at minute 47 because it was
 abandoned at half-time after the Brussels shooting (result kept); the Aug 2023
 Community Shield 1727102 Arsenal 1-1 Man City has 256 events over the whole
-match. `check_dump.py` prints the
+match. In the current seasons: 2. Bundesliga 2026/27 1995702 Karlsruher SC 2-1
+Arminia Bielefeld stops at minute 49 (743 events), and Brasileirão 2026 1955886
+Red Bull Bragantino 3-1 Internacional has 704 events with minutes up to 5258.
+`check_dump.py` prints the
 per-season minimum event count so these stand out; filter on event count or
 `secondHalfStartedAtUtc` when analysing.
 
@@ -716,6 +728,30 @@ Rows below are one per competition-season (`batches/eng34-euro-intl.txt`, 23–2
 | Community Shield 2023/24 | 23318 / 10275 / 252 / 96 | `data/gb-eng/community-shield/2023-2024` | 1/1, 1,427 events, 40 player rows, 2 MB, <1 min | the Aug 2024 match |
 | Community Shield 2022/23 | 22096 / 9631 / 252 / 96 | `data/gb-eng/community-shield/2022-2023` | 1/1, 256 events, 40 player rows, 1 MB, <1 min | the Aug 2023 match: Arsenal 1-1 Man City (1727102), a thin 256-event stream over the full match |
 | Community Shield 2021/22 | 20923 / 9068 / 252 / 96 | `data/gb-eng/community-shield/2021-2022` | 1/1, 1,507 events, 40 player rows, 2 MB, <1 min | the Jul 2022 match |
+| Premier League 2026/27 (in progress) | 25544 / 11141 / 252 / 2 | `data/gb-eng/premier-league/2026-2027` | 50/50 finished of 380 fixtures on 25 Sep 2026, 76,538 events, 2,000 player rows, 74 MB, 5 min | clean |
+| Championship 2026/27 (in progress) | 25588 / 11184 / 252 / 7 | `data/gb-eng/championship/2026-2027` | 95/95 finished of 552 fixtures on 25 Sep 2026, 140,862 events, 3,798 player rows, 136 MB, 9 min | clean |
+| League One 2026/27 (in progress) | 25589 / 11185 / 252 / 8 | `data/gb-eng/league-one/2026-2027` | 83/83 finished of 552 fixtures on 25 Sep 2026, 122,522 events, 2,987 player rows, 116 MB, 8 min | clean |
+| League Two 2026/27 (in progress) | 25590 / 11186 / 252 / 9 | `data/gb-eng/league-two/2026-2027` | 84/84 finished of 552 fixtures on 25 Sep 2026, 122,315 events, 3,022 player rows, 116 MB, 8 min | clean |
+| Women's Super League 2026/27 (in progress) | 25567 / 11163 / 252 / 739 | `data/gb-eng/women-s-super-league/2026-2027` | 21/21 finished of 182 fixtures on 25 Sep 2026, 32,743 events, 831 player rows, 32 MB, 2 min | 14 teams from 2026/27 (182 fixtures) |
+| Bundesliga 2026/27 (in progress) | 25666 / 11217 / 81 / 3 | `data/de/bundesliga/2026-2027` | 36/36 finished of 306 fixtures on 25 Sep 2026, 57,133 events, 1,440 player rows, 55 MB, 4 min | clean |
+| 2. Bundesliga 2026/27 (in progress) | 25667 / 11218 / 81 / 6 | `data/de/2-bundesliga/2026-2027` | 54/54 finished of 306 fixtures on 25 Sep 2026, 82,525 events, 2,159 player rows, 80 MB, 5 min | Karlsruher SC 2-1 Arminia Bielefeld (1995702, 8 Aug 2026) stops at minute 49 (743 events) |
+| LaLiga 2026/27 (in progress) | 25662 / 11213 / 206 / 4 | `data/es/laliga/2026-2027` | 69/69 finished of 380 fixtures on 25 Sep 2026, 107,027 events, 3,147 player rows, 105 MB, 7 min | clean |
+| Serie A 2026/27 (in progress) | 25518 / 11126 / 108 / 5 | `data/it/serie-a/2026-2027` | 50/50 finished of 380 fixtures on 25 Sep 2026, 76,833 events, 2,399 player rows, 77 MB, 5 min | clean |
+| Ligue 1 2026/27 (in progress) | 25554 / 11150 / 74 / 22 | `data/fr/ligue-1/2026-2027` | 45/45 finished of 306 fixtures on 25 Sep 2026, 71,770 events, 1,800 player rows, 69 MB, 5 min | clean |
+| Eredivisie 2026/27 (in progress) | 25537 / 11135 / 155 / 13 | `data/nl/eredivisie/2026-2027` | 63/63 finished of 306 fixtures on 25 Sep 2026, 96,319 events, 2,796 player rows, 94 MB, 6 min | clean |
+| Jupiler Pro League 2026/27 (in progress) | 25564 / 11160 / 22 / 18 | `data/be/jupiler-pro-league/2026-2027` | 63/63 finished of 306 fixtures on 25 Sep 2026, 100,181 events, 2,518 player rows, 95 MB, 6 min | clean |
+| Premiership 2026/27 (in progress) | 25545 / 11142 / 253 / 20 | `data/gb-sct/premiership/2026-2027` | 42/42 finished of 198 fixtures on 25 Sep 2026, 66,289 events, 1,680 player rows, 63 MB, 4 min | clean |
+| Liga Portugal 2026/27 (in progress) | 25672 / 11222 / 177 / 21 | `data/pt/liga-portugal/2026-2027` | 62/62 finished of 306 fixtures on 25 Sep 2026, 92,100 events, 2,801 player rows, 91 MB, 6 min | clean |
+| Premier League (RU) 2026/27 (in progress) | 25631 / 11195 / 182 / 77 | `data/ru/premier-league/2026-2027` | 72/72 finished of 240 fixtures on 25 Sep 2026, 105,965 events, 3,209 player rows, 103 MB, 7 min | clean |
+| Super Lig 2026/27 (in progress) | 25681 / 11231 / 225 / 17 | `data/tr/super-lig/2026-2027` | 54/54 finished of 306 fixtures on 25 Sep 2026, 79,175 events, 2,243 player rows, 78 MB, 5 min | clean |
+| Champions League 2026/27 (in progress) | 25800 / 11295 / 250 / 12 | `data/ceu/champions-league/2026-2027` | 18/18 finished of 144 fixtures on 25 Sep 2026, 28,481 events, 798 player rows, 30 MB, 2 min | clean |
+| Europa League 2026/27 (in progress) | 25801 / 11294 / 250 / 30 | `data/ceu/europa-league/2026-2027` | 18/18 finished of 144 fixtures on 25 Sep 2026, 28,303 events, 795 player rows, 29 MB, 2 min | clean |
+| UEFA Nations League A 2026/27 (in progress) | 4 stages 25163–25166 / 11033 / 247 / 683 | `data/cint/uefa-nations-league-a/2026-2027` | 4/4 finished of 48 fixtures on 25 Sep 2026, 6,217 events, 183 player rows, 6 MB, 2 min | clean |
+| UEFA Nations League B 2026/27 (in progress) | 4 stages 25167–25170 / 11034 / 247 / 684 | `data/cint/uefa-nations-league-b/2026-2027` | 2/2 finished of 48 fixtures on 25 Sep 2026, 3,038 events, 92 player rows, 3 MB, 3 min | 6 backoffs |
+| UEFA Nations League C 2026/27 (in progress) | 4 stages 25171–25174 / 11035 / 247 / 685 | `data/cint/uefa-nations-league-c/2026-2027` | 0/0 finished of 48 fixtures on 25 Sep 2026, 0 events, 0 player rows, 0 MB, 1 min | no group had played yet: folders hold fixtures and tables only |
+| UEFA Nations League D 2026/27 (in progress) | 25175 + 25176 / 11036 / 247 / 686 | `data/cint/uefa-nations-league-d/2026-2027` | 2/2 finished of 12 fixtures on 25 Sep 2026, 3,088 events, 92 player rows, 4 MB, 1 min | clean |
+| Brasileirão 2026 (in progress) | 25039 / 10980 / 31 / 95 | `data/br/brasileirao/2026` | 277/277 finished of 380 fixtures on 25 Sep 2026, 405,937 events, 12,691 player rows, 396 MB, 25 min | Red Bull Bragantino 3-1 Internacional (1955886, 31 May 2026): 704 events with minutes up to 5258 |
+| Major League Soccer 2026 (in progress) | 24960 / 10957 / 233 / 85 | `data/us/major-league-soccer/2026` | 388/388 finished of 510 fixtures on 25 Sep 2026, 598,402 events, 15,452 player rows, 566 MB, 35 min | 2 backoffs |
 
 Lessons: one token from `/statistics` lasted each whole run (no refresh ever
 needed; on the home server three consecutive runs each minted their own and
@@ -870,6 +906,21 @@ each `run-<label>.log` into the folder whose `meta.json` has that stageId, as
 `python3 check_dump.py data` must be all OK. (4) Add the rows to "Runs so far",
 update the totals and the candidates table, commit and push.
 
+**Current seasons.** `batches/current-2026.txt` lists the seasons in progress
+(2026/27, and calendar 2026 for Brazil and MLS) of every corpus competition
+that is Opta this season. `dump-stage` only takes finished matches and skips
+files on disk, so a top-up is re-running that list as a batch (recipe above):
+each stage costs its fixture months and season tables (~10–15 requests) plus
+the newly finished matches, and `fixtures.json` and the season tables are
+replaced by fresh snapshots. `check_dump.py` compares against the saved
+`fixtures.json`, so it stays OK between top-ups. Move the new run logs to the
+next free `runN.log`. A match on disk is never re-fetched: matches fetched ~15 h
+after full time were complete (Nations League 24 Sep, ~1,550 events each), but
+one fetched minutes after the final whistle is untested, so delete its files if
+in doubt. Drop a season from the list when it ends; knockout stages (Champions
+League / Europa League final stage, MLS play-offs) and next seasons (2027/28,
+Brazil and MLS 2027) appear only later and need `list_stages.py` again.
+
 ## Open questions / next steps
 1. ~~Live smoke test from the Mac~~ done (19 Sep 2026).
 2. ~~Token scope/lifetime~~ settled enough: see "Token rule" (≥ 50 min, self-heals).
@@ -958,18 +1009,3 @@ update the totals and the candidates table, commit and push.
    any sampled day. Seasons still being played (2026/27, calendar 2026) are not
    in the corpus. First seasons before 2015/16 come from nine sampled March
    Saturdays; confirm per league with `list_stages.py` before a batch.
-
-## In-flight run (started 25 Sep 2026, 11:23) — read this first
-
-`batches/current-2026.txt`: the current seasons (2026/27 and calendar 2026)
-of every corpus competition that is Opta this season — 34 stages: 16 domestic
-leagues including the WSL, the Champions League and Europa League league
-phases, the 14 new Nations League groups (started 24 Sep), Brasileirão and MLS
-2026. Roughly 1,700 finished matches, about 3 h. Units
-`whoscored-current-2026` and `whoscored-current-2026-verify` (recipe under
-"Long batches"). **Do not start another dump from this IP until it has
-finished.** These seasons are partial: `dump-stage` takes finished matches
-only, so re-running the same list later tops them up (only new matches are
-fetched; `fixtures.json` and the season tables are refreshed). Not Opta this
-season, so not in the list: Argentina, China, Eliteserien, Allsvenskan,
-Libertadores 2026.
